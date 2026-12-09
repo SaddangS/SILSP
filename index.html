@@ -6,20 +6,18 @@
   <title>Sistem Informasi UJK — LSP P2 BPVP Ternate</title>
   <style>
     :root {
-      --bg: #f6f8fb;
-      --surface: #ffffff;
-      --surface-alt: #eef3f8;
-      --ink: #0f243e;
-      --muted: #52677d;
-      --navy: #0b396b;
-      --navy-deep: #072546;
-      --gold: #d49b1a;
-      --gold-soft: #fef6e4;
-      --line: #dce5ef;
-      --radius-lg: 18px;
-      --radius-md: 14px;
-      --shadow-sm: 0 4px 16px rgba(11, 57, 107, 0.05);
-      --shadow-hover: 0 12px 28px rgba(11, 57, 107, 0.10);
+      --sky-top: #cfece6;
+      --sky-mid: #e6f3ee;
+      --cream: #fbf6e8;
+      --teal-dark: #064e45;
+      --teal-main: #0b7a6b;
+      --teal-bright: #129482;
+      --gold: #f4b400;
+      --gold-warm: #e09b00;
+      --ink: #0a2429;
+      --card-bg: rgba(252, 250, 244, 0.92);
+      --card-border: rgba(11, 122, 107, 0.14);
+      --pill-bg: #cce8c7;
     }
 
     * {
@@ -30,61 +28,51 @@
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
       color: var(--ink);
-      line-height: 1.55;
       min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(251, 240, 210, 0.85), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(255, 255, 255, 0.7), transparent 38%),
+        linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 56%, #d5ece6 100%);
       display: flex;
       flex-direction: column;
-      background-image:
-        radial-gradient(circle at 92% 6%, rgba(11, 57, 107, 0.06), transparent 36%),
-        radial-gradient(circle at 8% 88%, rgba(212, 155, 26, 0.07), transparent 38%);
-    }
-
-    /* Ornamen garis geometris halus bernuansa tenun pesisir Maluku Utara */
-    .motif-strip {
-      height: 5px;
-      width: 100%;
-      background:
-        repeating-linear-gradient(
-          90deg,
-          var(--navy) 0px,
-          var(--navy) 18px,
-          var(--gold) 18px,
-          var(--gold) 24px,
-          #1e6091 24px,
-          #1e6091 42px,
-          var(--gold) 42px,
-          var(--gold) 48px
-        );
-    }
-
-    .wrap {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Header */
-    header {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 14px 0;
     }
 
-    .brand {
+    /* Ilustrasi latar belakang gunung, pesisir laut, motif tenun & rempah */
+    .scenery-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 28px 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      justify-content: space-between;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo-brand {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -92,405 +80,445 @@
       color: inherit;
     }
 
-    /* Slot Logo LSP P2 BPVP Ternate di pojok kiri */
-    .logo-slot {
-      width: 52px;
-      height: 52px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--gold-soft);
+    .logo-img-wrap {
+      height: 54px;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
     }
 
-    .logo-slot img {
-      width: 100%;
-      height: 100%;
+    .logo-img-wrap img {
+      max-height: 54px;
+      width: auto;
       object-fit: contain;
-      padding: 4px;
+      display: block;
     }
 
-    .brand-meta {
+    /* Fallback emblem jika file logo belum diletakkan */
+    .logo-fallback {
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 48px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #0b5d9b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .logo-text-group {
       display: flex;
       flex-direction: column;
+      line-height: 1.15;
     }
 
-    .brand-title {
-      font-size: 0.98rem;
+    .logo-lsp {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #094b78;
+    }
+
+    .logo-bpvp {
       font-weight: 700;
-      color: var(--navy);
-      letter-spacing: -0.01em;
-    }
-
-    .brand-sub {
       font-size: 0.78rem;
-      font-weight: 600;
-      color: #9a6b06;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      color: #0b6e62;
     }
 
-    .region-pill {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--navy);
-      background: var(--surface-alt);
-      border: 1px solid var(--line);
-      padding: 6px 12px;
-      border-radius: 999px;
-      white-space: nowrap;
+    .logo-divider {
+      width: 1.5px;
+      height: 36px;
+      background: rgba(10, 36, 41, 0.25);
     }
 
-    /* Hero */
-    .hero {
-      padding: 40px 0 28px;
-      display: grid;
-      grid-template-columns: 1.4fr 0.6fr;
-      gap: 24px;
-      align-items: center;
+    .logo-malut {
+      font-weight: 900;
+      font-size: 0.85rem;
+      line-height: 1.05;
+      color: #0b6e62;
+      border-bottom: 3px solid var(--gold);
+      padding-bottom: 2px;
+      letter-spacing: 0.02em;
     }
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #8f6204;
-      background: var(--gold-soft);
-      border: 1px solid #f2dc9b;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+    /* Hero Title */
+    .hero-center {
+      text-align: center;
+      margin-top: -12px;
+      margin-bottom: 18px;
     }
 
     h1 {
-      font-size: clamp(1.6rem, 3vw, 2.25rem);
-      line-height: 1.2;
-      color: var(--navy-deep);
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 0.98rem;
-      max-width: 62ch;
-    }
-
-    /* Siluet minimalis gunung & ombak Maluku Utara */
-    .backdrop-card {
-      background: linear-gradient(160deg, var(--navy) 0%, #145388 100%);
-      color: #ffffff;
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .backdrop-card .tag {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #f8d57e;
-      font-weight: 700;
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    .backdrop-card .quote {
-      font-size: 0.95rem;
-      font-style: italic;
-      color: #f1f5f9;
-      margin-bottom: 14px;
-    }
-
-    .backdrop-card svg {
-      width: 100%;
-      height: 54px;
-      display: block;
-      opacity: 0.85;
-    }
-
-    /* Menu Grid */
-    main {
-      flex: 1;
-      padding-bottom: 44px;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-
-    .section-head h2 {
-      font-size: 1.05rem;
-      font-weight: 700;
+      font-size: clamp(1.7rem, 3.3vw, 2.75rem);
+      font-weight: 850;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
       color: var(--ink);
     }
 
-    .section-head span {
-      font-size: 0.85rem;
-      color: var(--muted);
+    h1 .org-highlight {
+      display: block;
+      color: #0b7a6b;
+      font-weight: 800;
     }
 
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .subtitle-pill {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--pill-bg);
+      color: var(--teal-dark);
+      font-weight: 700;
+      font-size: clamp(0.85rem, 1.35vw, 1.05rem);
+      padding: 6px 22px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(6, 78, 69, 0.08);
+    }
+
+    /* Menu Cards (5 atas + 4 bawah di desktop) */
+    .menu-board {
+      display: flex;
+      flex-direction: column;
       gap: 16px;
+      align-items: center;
+      margin: 6px auto 14px;
+      width: 100%;
+    }
+
+    .menu-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      width: 100%;
     }
 
     .menu-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 20px;
+      width: 186px;
+      min-height: 132px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 16px 12px;
       text-decoration: none;
-      color: inherit;
+      color: var(--ink);
       display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      box-shadow: var(--shadow-sm);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(8, 56, 52, 0.09);
+      backdrop-filter: blur(6px);
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
 
     .menu-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-hover);
-      border-color: var(--gold);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 26px rgba(8, 56, 52, 0.15);
+      border-color: rgba(11, 122, 107, 0.35);
     }
 
-    .icon-box {
+    .menu-card.active {
+      background: linear-gradient(160deg, #139683 0%, #076c5e 100%);
+      color: #ffffff;
+      border-color: #20b49e;
+      box-shadow: 0 12px 26px rgba(7, 108, 94, 0.28);
+    }
+
+    .menu-icon {
       width: 44px;
       height: 44px;
-      border-radius: 11px;
-      background: var(--surface-alt);
-      color: var(--navy);
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      border: 1px solid #d2deea;
     }
 
-    .menu-card:hover .icon-box {
-      background: var(--gold-soft);
-      color: #8f6204;
-      border-color: #ebd082;
+    .menu-icon svg {
+      width: 40px;
+      height: 40px;
+      display: block;
     }
 
-    .icon-box svg {
-      width: 22px;
-      height: 22px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.9;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+    .menu-label {
+      font-size: 0.96rem;
+      font-weight: 750;
+      line-height: 1.22;
+      max-width: 150px;
     }
 
-    .menu-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--navy-deep);
-      margin-bottom: 4px;
-    }
-
-    .menu-desc {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--line);
-      background: var(--surface);
-      padding: 18px 0;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .footer-inner {
+    /* Footer Tagline */
+    .footer-tagline {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: 12px;
+      margin-top: 8px;
+      padding-bottom: 6px;
     }
 
-    @media (max-width: 900px) {
-      .hero {
-        grid-template-columns: 1fr;
-      }
-      .menu-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+    .tagline-line {
+      height: 3px;
+      width: 34px;
+      border-radius: 999px;
+      background: var(--gold);
     }
 
-    @media (max-width: 580px) {
-      .menu-grid {
-        grid-template-columns: 1fr;
+    .tagline-pill {
+      background: linear-gradient(90deg, #0b6b5e 0%, #0d7e6f 50%, #0b6b5e 100%);
+      color: #ffffff;
+      font-size: clamp(0.84rem, 1.3vw, 1rem);
+      font-weight: 600;
+      font-style: italic;
+      padding: 7px 26px;
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(6, 78, 69, 0.16);
+    }
+
+    @media (max-width: 640px) {
+      .page-wrapper {
+        padding: 16px 16px 24px;
       }
-      .region-pill {
+      .hero-center {
+        margin-top: 16px;
+      }
+      .menu-card {
+        width: calc(50% - 8px);
+        min-height: 122px;
+      }
+      .tagline-line {
         display: none;
       }
     }
   </style>
 </head>
 <body>
-  <div class="motif-strip" aria-hidden="true"></div>
+  <!-- Latar belakang Gunung Gamalama, pesisir laut, motif tenun Maluku Utara & cengkih -->
+  <svg class="scenery-bg" viewBox="0 0 1440 810" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <!-- Awan lembut -->
+    <path d="M980,140 Q1050,95 1140,120 Q1220,90 1300,130 Q1380,120 1440,150 L1440,210 L950,210 Z" fill="#ffffff" opacity="0.55" />
+    <path d="M120,455 Q175,420 245,445 Q310,430 365,460 L120,460 Z" fill="#ffffff" opacity="0.5" />
 
-  <header>
-    <div class="wrap header-inner">
-      <a class="brand" href="#beranda">
-        <!-- Ganti src="assets/logo-lsp.png" sesuai lokasi file logo LSP P2 BPVP Ternate Anda -->
-        <div class="logo-slot" title="Logo LSP P2 BPVP Ternate">
+    <!-- Gunung Gamalama di sisi kanan -->
+    <path d="M1040,565 Q1200,455 1295,315 Q1322,276 1350,276 Q1378,276 1440,365 L1440,565 Z" fill="#4f8b85" opacity="0.72" />
+    <path d="M1295,315 Q1322,276 1350,276 Q1378,276 1410,320 Q1370,335 1335,325 Z" fill="#d99b26" opacity="0.55" />
+
+    <!-- Bukit pesisir kiri -->
+    <path d="M0,565 Q160,475 340,535 Q450,555 560,565 Z" fill="#2c7a72" opacity="0.65" />
+
+    <!-- Permukaan laut & pantai -->
+    <rect x="0" y="555" width="1440" height="255" fill="#77c2ba" opacity="0.45" />
+    <path d="M0,620 Q360,595 720,625 T1440,615 L1440,810 L0,810 Z" fill="#18786e" opacity="0.35" />
+
+    <!-- Pasir pantai kanan bawah -->
+    <path d="M950,810 Q1140,675 1440,665 L1440,810 Z" fill="#f3dfb3" opacity="0.88" />
+
+    <!-- Area hijau bawah kiri -->
+    <path d="M0,665 Q250,650 470,810 L0,810 Z" fill="#0d5c52" opacity="0.88" />
+
+    <!-- Motif geometris / tenun di bagian bawah -->
+    <g transform="translate(115, 756)" stroke="#e5a93c" stroke-width="2.4" fill="none" opacity="0.85">
+      <path d="M22,0 L44,22 L22,44 L0,22 Z" />
+      <path d="M22,8 L36,22 L22,36 L8,22 Z" />
+      <circle cx="22" cy="22" r="4" fill="#e5a93c" />
+    </g>
+    <g transform="translate(198, 762)" stroke="#f4b400" stroke-width="2.2" fill="none" opacity="0.9">
+      <rect x="0" y="0" width="148" height="32" rx="3" />
+      <path d="M18,6 L34,26 M34,6 L18,26 M56,6 L72,26 M72,6 L56,26 M94,6 L110,26 M110,6 L94,26" />
+    </g>
+    <g transform="translate(1190, 764)" stroke="#c88a2b" stroke-width="2.2" fill="none" opacity="0.75">
+      <rect x="0" y="0" width="68" height="30" rx="2" />
+      <path d="M14,5 L26,25 M26,5 L14,25 M42,5 L54,25 M54,5 L42,25" />
+    </g>
+
+    <!-- Ilustrasi daun & bunga cengkih kiri bawah -->
+    <g transform="translate(26, 520)">
+      <path d="M45,260 Q35,150 68,40" stroke="#1f7a4c" stroke-width="4" fill="none" />
+      <ellipse cx="32" cy="185" rx="26" ry="11" transform="rotate(-28 32 185)" fill="#29945d" />
+      <ellipse cx="78" cy="165" rx="26" ry="11" transform="rotate(24 78 165)" fill="#29945d" />
+      <ellipse cx="38" cy="120" rx="24" ry="10" transform="rotate(-32 38 120)" fill="#f2a93b" />
+      <ellipse cx="82" cy="105" rx="24" ry="10" transform="rotate(28 82 105)" fill="#f2a93b" />
+      <circle cx="68" cy="36" r="7" fill="#d94e28" />
+      <circle cx="55" cy="46" r="6" fill="#f4b400" />
+      <circle cx="80" cy="48" r="6" fill="#f4b400" />
+    </g>
+
+    <!-- Ilustrasi daun & bunga cengkih kanan bawah -->
+    <g transform="translate(1275, 535)">
+      <path d="M60,245 Q65,140 38,45" stroke="#1f7a4c" stroke-width="4" fill="none" />
+      <ellipse cx="28" cy="160" rx="25" ry="11" transform="rotate(-25 28 160)" fill="#29945d" />
+      <ellipse cx="78" cy="145" rx="25" ry="11" transform="rotate(25 78 145)" fill="#29945d" />
+      <ellipse cx="32" cy="95" rx="22" ry="10" transform="rotate(-28 32 95)" fill="#f2a93b" />
+      <ellipse cx="74" cy="88" rx="22" ry="10" transform="rotate(26 74 88)" fill="#f2a93b" />
+      <circle cx="38" cy="40" r="7" fill="#d94e28" />
+      <circle cx="24" cy="50" r="6" fill="#f4b400" />
+      <circle cx="52" cy="52" r="6" fill="#f4b400" />
+    </g>
+  </svg>
+
+  <div class="page-wrapper">
+    <!-- Header Logo Pojok Kiri Atas -->
+    <header class="top-bar">
+      <a class="logo-brand" href="#beranda">
+        <div class="logo-img-wrap">
+          <!-- Letakkan file logo LSP P2 BPVP Ternate pada path berikut -->
           <img
-            src="assets/logo-lsp.png"
-            alt="Logo LSP P2 BPVP Ternate"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            src="assets/logo-lsp-bpvp-ternate.png"
+            alt="Logo LSP P2 BPVP Ternate Maluku Utara"
+            onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';"
           />
-          <span style="display:none; font-size:0.72rem; font-weight:700; color:#0b396b; text-align:center; padding:4px;">LSP P2</span>
-        </div>
-        <div class="brand-meta">
-          <span class="brand-title">LSP P2 BPVP Ternate</span>
-          <span class="brand-sub">Maluku Utara</span>
-        </div>
-      </a>
-      <div class="region-pill">Ternate • Maluku Utara</div>
-    </div>
-  </header>
-
-  <section class="wrap hero" id="beranda">
-    <div>
-      <div class="eyebrow">Platform Digital Manajemen Uji Kompetensi</div>
-      <h1>Sistem Informasi UJK LSP P2 BPVP Ternate</h1>
-      <p>
-        Portal terpadu pengelolaan data uji kompetensi, asesi, asesor, skema sertifikasi,
-        pelaporan hasil, serta administrasi layanan sertifikasi kompetensi.
-      </p>
-    </div>
-
-    <aside class="backdrop-card" aria-label="Semangat Layanan">
-      <span class="tag">Kearifan Lokal &amp; Mutu</span>
-      <p class="quote">“Meningkatkan Kualitas dan Layanan Uji Kompetensi”</p>
-      <svg viewBox="0 0 320 60" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,48 Q55,14 115,44 T235,40 T320,24 L320,60 L0,60 Z" fill="rgba(255,255,255,0.14)" />
-        <path d="M0,54 Q80,34 160,52 T320,46 L320,60 L0,60 Z" fill="rgba(248,213,126,0.28)" />
-      </svg>
-    </aside>
-  </section>
-
-  <main class="wrap">
-    <div class="section-head">
-      <h2>Layanan Utama UJK</h2>
-      <span>9 Modul Manajemen</span>
-    </div>
-
-    <div class="menu-grid">
-      <a class="menu-card" href="#data-ujk">
-        <div class="icon-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M9 5h6m-6 4h6m-6 4h4M9 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/></svg>
-        </div>
-        <div>
-          <div class="menu-title">Data Uji Kompetensi</div>
-          <div class="menu-desc">Rekapitulasi dan pemantauan pelaksanaan UJK.</div>
+          <div id="logoFallback" class="logo-fallback">
+            <div class="logo-mark">LSP</div>
+            <div class="logo-text-group">
+              <span class="logo-lsp">LSP P2</span>
+              <span class="logo-bpvp">BPVP Ternate</span>
+            </div>
+            <div class="logo-divider"></div>
+            <div class="logo-malut">MALUKU<br />UTARA</div>
+          </div>
         </div>
       </a>
+    </header>
 
-      <a class="menu-card" href="#data-asesi">
-        <div class="icon-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-        </div>
-        <div>
-          <div class="menu-title">Data Asesi</div>
-          <div class="menu-desc">Basis data peserta uji kompetensi dan status berkas.</div>
-        </div>
-      </a>
+    <!-- Judul Utama -->
+    <section class="hero-center" id="beranda">
+      <h1>
+        Sistem Informasi UJK
+        <span class="org-highlight">LSP P2 BPVP Ternate</span>
+      </h1>
+      <div class="subtitle-pill">Platform Digital Manajemen Uji Kompetensi</div>
+    </section>
 
-      <a class="menu-card" href="#data-asesor">
-        <div class="icon-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M15 20a4.5 4.5 0 0 1 6 0"/></svg>
-        </div>
-        <div>
-          <div class="menu-title">Data Asesor</div>
-          <div class="menu-desc">Daftar asesor kompetensi dan penugasan asesmen.</div>
-        </div>
-      </a>
+    <!-- 9 Menu Utama: 5 di atas, 4 di bawah -->
+    <main class="menu-board" aria-label="Menu Utama Sistem Informasi UJK">
+      <div class="menu-row">
+        <a class="menu-card active" href="#data-ujk">
+          <div class="menu-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <rect x="11" y="7" width="26" height="35" rx="4" fill="#fff8e1" stroke="#f4b400" stroke-width="2.5"/>
+              <path d="M18 7h12v5H18z" fill="#f4b400"/>
+              <path d="M17 20l2.5 2.5L24 18M17 28l2.5 2.5L24 26M17 36l2.5 2.5L24 34" stroke="#064e45" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="27" y1="20" x2="32" y2="20" stroke="#064e45" stroke-width="2.3" stroke-linecap="round"/>
+              <line x1="27" y1="28" x2="32" y2="28" stroke="#064e45" stroke-width="2.3" stroke-linecap="round"/>
+              <line x1="27" y1="36" x2="32" y2="36" stroke="#064e45" stroke-width="2.3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="menu-label">Data Uji Kompetensi</span>
+        </a>
 
-      <a class="menu-card" href="#data-skema">
-        <div class="icon-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
-        </div>
-        <div>
-          <div class="menu-title">Data Skema</div>
-          <div class="menu-desc">Skema sertifikasi dan unit kompetensi yang tersedia.</div>
-        </div>
-      </a>
+        <a class="menu-card" href="#data-asesi">
+          <div class="menu-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <circle cx="28" cy="17" r="7" fill="#f4b400" opacity="0.85"/>
+              <path d="M19 39c0-6 4-10 9-10s9 4 9 10" fill="#f4b400" opacity="0.85"/>
+              <circle cx="22" cy="16" r="6.5" fill="none" stroke="#0b6e62" stroke-width="2.6"/>
+              <path d="M11 39c0-6.2 4.8-10.5 11-10.5s11 4.3 11 10.5" fill="none" stroke="#0b6e62" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="menu-label">Data Asesi</span>
+        </a>
 
-      <a class="menu-card" href="#perubahan-data-asesi">
-        <div class="icon-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/></svg>
-        </div>
-        <div>
-          <div class="menu-title">Perubahan Data Asesi</div>
-          <div class="menu-desc">Pengajuan pembaruan identitas atau data peserta.</div>
-        </div>
-      </a>
+        <a class="menu-card" href="#data-asesor">
+          <div class="menu-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <circle cx="34" cy="19" r="5" fill="#f4b400"/>
+              <path d="M27 38c0-4.2 3-7 7-7s7 2.8 7 7" fill="#f4b400"/>
+              <circle cx="15" cy="19" r="5" fill="#0b6e62"/>
+              <path d="M7 38c0-4.2 3.2-7 8-7s8 2.8 8 7" fill="#0b6e62"/>
+              <circle cx="24" cy="15" r="6.2" fill="#0d8a79"/>
+              <path d="M14 39c0-5.5 4.4-9 10-9s10 3.5 10 9" fill="#0d8a79"/>
+            </svg>
+          </div>
+          <span class="menu-label">Data Asesor</span>
+        </a>
 
-      <a class="menu-card" href="#lapor-hasil-ujk">
-        <div class="icon-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M6 20V10m6 10V4m6 16v-7"/></svg>
-        </div>
-        <div>
-          <div class="menu-title">Lapor Hasil UJK</div>
-          <div class="menu-desc">Pelaporan kelulusan dan rekap hasil uji kompetensi.</div>
-        </div>
-      </a>
+        <a class="menu-card" href="#data-skema">
+          <div class="menu-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <polygon points="24,10 39,17 24,24 9,17" fill="#f4b400"/>
+              <polyline points="9,25 24,32 39,25" fill="none" stroke="#0b6e62" stroke-width="3" stroke-linejoin="round"/>
+              <polyline points="9,33 24,40 39,33" fill="none" stroke="#064e45" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="menu-label">Data Skema</span>
+        </a>
 
-      <a class="menu-card" href="#lapor-masalah-teknis">
-        <div class="icon-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="13" width="4" height="6" rx="2"/><rect x="18" y="13" width="4" height="6" rx="2"/><path d="M18 19a3 3 0 0 1-3 3h-2"/></svg>
-        </div>
-        <div>
-          <div class="menu-title">Lapor Masalah Teknis UJK</div>
-          <div class="menu-desc">Bantuan kendala teknis sistem dan pelaksanaan UJK.</div>
-        </div>
-      </a>
+        <a class="menu-card" href="#perubahan-data-asesi">
+          <div class="menu-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <rect x="10" y="8" width="22" height="30" rx="3" fill="#ffffff" stroke="#0b6e62" stroke-width="2.5"/>
+              <line x1="15" y1="16" x2="27" y2="16" stroke="#0b6e62" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="15" y1="22" x2="25" y2="22" stroke="#0b6e62" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M25 35l11-11 4 4-11 11-5 1z" fill="#f4b400" stroke="#b87d00" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="menu-label">Perubahan Data Asesi</span>
+        </a>
+      </div>
 
-      <a class="menu-card" href="#rencana-ujk">
-        <div class="icon-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
-        </div>
-        <div>
-          <div class="menu-title">Rencana UJK</div>
-          <div class="menu-desc">Penjadwalan dan rencana pelaksanaan uji kompetensi.</div>
-        </div>
-      </a>
+      <div class="menu-row">
+        <a class="menu-card" href="#lapor-hasil-ujk">
+          <div class="menu-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <rect x="11" y="25" width="6" height="14" rx="2" fill="#0b6e62"/>
+              <rect x="21" y="19" width="6" height="20" rx="2" fill="#139683"/>
+              <rect x="31" y="12" width="6" height="27" rx="2" fill="#f4b400"/>
+            </svg>
+          </div>
+          <span class="menu-label">Lapor Hasil UJK</span>
+        </a>
 
-      <a class="menu-card" href="#persuratan">
-        <div class="icon-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        </div>
-        <div>
-          <div class="menu-title">Persuratan</div>
-          <div class="menu-desc">Administrasi surat menyurat dan dokumen resmi.</div>
-        </div>
-      </a>
-    </div>
-  </main>
+        <a class="menu-card" href="#lapor-masalah-teknis">
+          <div class="menu-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M12 25v-2a12 12 0 0 1 24 0v2" fill="none" stroke="#0b6e62" stroke-width="3"/>
+              <rect x="9" y="24" width="6" height="10" rx="3" fill="#0b6e62"/>
+              <rect x="33" y="24" width="6" height="10" rx="3" fill="#0b6e62"/>
+              <path d="M36 34a7 7 0 0 1-7 5h-3" fill="none" stroke="#f4b400" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="menu-label">Lapor Masalah Teknis UJK</span>
+        </a>
 
-  <footer>
-    <div class="wrap footer-inner">
-      <span>© LSP P2 BPVP Ternate — Sistem Informasi UJK</span>
-      <span>Meningkatkan Kualitas dan Layanan Uji Kompetensi</span>
-    </div>
-  </footer>
+        <a class="menu-card" href="#rencana-ujk">
+          <div class="menu-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <rect x="9" y="11" width="30" height="28" rx="4" fill="#ffffff" stroke="#0b6e62" stroke-width="2.5"/>
+              <path d="M9 19h30" stroke="#0b6e62" stroke-width="2.5"/>
+              <line x1="16" y1="8" x2="16" y2="14" stroke="#f4b400" stroke-width="3" stroke-linecap="round"/>
+              <line x1="32" y1="8" x2="32" y2="14" stroke="#f4b400" stroke-width="3" stroke-linecap="round"/>
+              <rect x="15" y="24" width="5" height="4" rx="1" fill="#f4b400"/>
+              <rect x="22" y="24" width="5" height="4" rx="1" fill="#0b6e62"/>
+              <rect x="29" y="24" width="4" height="4" rx="1" fill="#0b6e62"/>
+            </svg>
+          </div>
+          <span class="menu-label">Rencana UJK</span>
+        </a>
+
+        <a class="menu-card" href="#persuratan">
+          <div class="menu-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <rect x="8" y="12" width="32" height="24" rx="3.5" fill="#f4b400"/>
+              <path d="M9 14l15 11 15-11" fill="none" stroke="#064e45" stroke-width="2.6" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="menu-label">Persuratan</span>
+        </a>
+      </div>
+    </main>
+
+    <!-- Tagline Bawah -->
+    <footer class="footer-tagline">
+      <span class="tagline-line" aria-hidden="true"></span>
+      <div class="tagline-pill">“Meningkatkan Kualitas dan Layanan Uji Kompetensi”</div>
+      <span class="tagline-line" aria-hidden="true"></span>
+    </footer>
+  </div>
 </body>
 </html>
