@@ -245,6 +245,18 @@
       color: var(--text);
     }
 
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .field-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .field input,
     .field select {
       width: 100%;
@@ -586,6 +598,17 @@
                   </select>
                 </div>
 
+                <div class="field field-row-2">
+                  <div>
+                    <label for="tglMulaiUjk">Tanggal Mulai UJK</label>
+                    <input type="date" id="tglMulaiUjk" />
+                  </div>
+                  <div>
+                    <label for="tglSelesaiUjk">Tanggal Selesai UJK</label>
+                    <input type="date" id="tglSelesaiUjk" />
+                  </div>
+                </div>
+
                 <div class="field">
                   <label for="keteranganUjk">Keterangan UJK</label>
                   <input type="text" id="keteranganUjk" placeholder="Tambahkan keterangan jika diperlukan" />
@@ -668,6 +691,8 @@
                   <th>Pelaksana</th>
                   <th>Jenis</th>
                   <th>Status</th>
+                  <th>Tanggal Mulai UJK</th>
+                  <th>Tanggal Selesai UJK</th>
                   <th>Keterangan UJK</th>
                   <th>No. UJK</th>
                   <th>Lokasi UJK</th>
@@ -836,6 +861,8 @@
                   <th>Program Pelatihan</th>
                   <th>Pelaksana</th>
                   <th>Jenis</th>
+                  <th>Tanggal Mulai UJK</th>
+                  <th>Tanggal Selesai UJK</th>
                   <th>Lokasi UJK</th>
                   <th>Skema</th>
                   <th>Jumlah Peserta</th>
@@ -844,7 +871,7 @@
               </thead>
               <tbody id="detailAsesorBody">
                 <tr>
-                  <td colspan="11" style="text-align:center; padding:24px; color:#5c6d69;">
+                  <td colspan="13" style="text-align:center; padding:24px; color:#5c6d69;">
                     Belum ada asesor yang dipilih. Klik nama asesor pada tabel Rekap Uji Asesor.
                   </td>
                 </tr>
@@ -1094,6 +1121,8 @@
         pelaksana: "BPVP Ternate",
         jenis: "Institusional",
         status: "Selesai UJK",
+        tglMulaiUjk: "",
+        tglSelesaiUjk: "",
         keteranganUjk: "",
         noUjk: "UJK-001",
         lokasiUjk: "TUK BPVP Ternate",
@@ -1134,6 +1163,15 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function formatTanggal(val) {
+      if (!val) return "-";
+      const parts = String(val).split("-");
+      if (parts.length === 3) {
+        return `${parts[2]}-${parts[1]}-${parts[0]}`;
+      }
+      return val;
     }
 
     function getFilteredKegiatan() {
@@ -1183,7 +1221,7 @@
       const list = getFilteredKegiatan();
       const body = document.getElementById("kegiatanBody");
       if (!list.length) {
-        body.innerHTML = `<tr><td colspan="14" style="text-align:center; padding:20px; color:#5c6d69;">Tidak ada data kegiatan UJK.</td></tr>`;
+        body.innerHTML = `<tr><td colspan="16" style="text-align:center; padding:20px; color:#5c6d69;">Tidak ada data kegiatan UJK.</td></tr>`;
         return;
       }
 
@@ -1195,6 +1233,8 @@
           <td>${esc(r.pelaksana)}</td>
           <td>${esc(r.jenis)}</td>
           <td>${esc(r.status)}</td>
+          <td>${esc(formatTanggal(r.tglMulaiUjk))}</td>
+          <td>${esc(formatTanggal(r.tglSelesaiUjk))}</td>
           <td>${esc(r.keteranganUjk)}</td>
           <td>${esc(r.noUjk)}</td>
           <td>${esc(r.lokasiUjk)}</td>
@@ -1223,6 +1263,8 @@
       document.getElementById("pelaksanaSelect").value = item.pelaksana || "";
       document.getElementById("jenisSelect").value = item.jenis || "";
       document.getElementById("statusUjk").value = item.status || "";
+      document.getElementById("tglMulaiUjk").value = item.tglMulaiUjk || "";
+      document.getElementById("tglSelesaiUjk").value = item.tglSelesaiUjk || "";
       document.getElementById("keteranganUjk").value = item.keteranganUjk || "";
       document.getElementById("noUjk").value = item.noUjk === "-" ? "" : item.noUjk;
       document.getElementById("lokasiUjk").value = item.lokasiUjk === "-" ? "" : item.lokasiUjk;
@@ -1415,7 +1457,7 @@
         countEl.style.display = "none";
         bodyEl.innerHTML = `
           <tr>
-            <td colspan="11" style="text-align:center; padding:24px; color:#5c6d69;">
+            <td colspan="13" style="text-align:center; padding:24px; color:#5c6d69;">
               Belum ada asesor yang dipilih. Klik nama asesor pada tabel Rekap Uji Asesor.
             </td>
           </tr>
@@ -1439,7 +1481,7 @@
       if (!selesaiList.length) {
         bodyEl.innerHTML = `
           <tr>
-            <td colspan="11" style="text-align:center; padding:24px; color:#5c6d69;">
+            <td colspan="13" style="text-align:center; padding:24px; color:#5c6d69;">
               Belum ada kegiatan berstatus Selesai UJK untuk asesor ini.
             </td>
           </tr>
@@ -1460,6 +1502,8 @@
             <td>${esc(r.program)}</td>
             <td>${esc(r.pelaksana)}</td>
             <td>${esc(r.jenis)}</td>
+            <td>${esc(formatTanggal(r.tglMulaiUjk))}</td>
+            <td>${esc(formatTanggal(r.tglSelesaiUjk))}</td>
             <td>${esc(r.lokasiUjk)}</td>
             <td>${esc(r.skema)}</td>
             <td>${esc(r.jumlahPeserta)}</td>
@@ -1549,6 +1593,14 @@
 
     document.getElementById("kegiatanForm").addEventListener("submit", e => {
       e.preventDefault();
+      const tglMulai = document.getElementById("tglMulaiUjk").value;
+      const tglSelesai = document.getElementById("tglSelesaiUjk").value;
+
+      if (tglMulai && tglSelesai && tglSelesai < tglMulai) {
+        alert("Tanggal Selesai UJK tidak boleh lebih awal dari Tanggal Mulai UJK.");
+        return;
+      }
+
       const editId = document.getElementById("editId").value;
       const list = loadKegiatan();
 
@@ -1559,6 +1611,8 @@
         pelaksana: document.getElementById("pelaksanaSelect").value,
         jenis: document.getElementById("jenisSelect").value,
         status: document.getElementById("statusUjk").value,
+        tglMulaiUjk: tglMulai,
+        tglSelesaiUjk: tglSelesai,
         keteranganUjk: document.getElementById("keteranganUjk").value.trim(),
         noUjk: document.getElementById("noUjk").value.trim() || "-",
         lokasiUjk: document.getElementById("lokasiUjk").value.trim() || "-",
@@ -1601,6 +1655,8 @@
         "Pelaksana": r.pelaksana ?? "",
         "Jenis": r.jenis ?? "",
         "Status": r.status ?? "",
+        "Tanggal Mulai UJK": formatTanggal(r.tglMulaiUjk),
+        "Tanggal Selesai UJK": formatTanggal(r.tglSelesaiUjk),
         "Keterangan UJK": r.keteranganUjk ?? "",
         "No. UJK": r.noUjk ?? "",
         "Lokasi UJK": r.lokasiUjk ?? "",
@@ -1612,8 +1668,8 @@
 
       const headers = [
         "No", "Nomor Program", "Program Pelatihan", "Pelaksana", "Jenis",
-        "Status", "Keterangan UJK", "No. UJK", "Lokasi UJK", "Skema",
-        "Jumlah Peserta", "Asesor 1", "Asesor 2"
+        "Status", "Tanggal Mulai UJK", "Tanggal Selesai UJK", "Keterangan UJK",
+        "No. UJK", "Lokasi UJK", "Skema", "Jumlah Peserta", "Asesor 1", "Asesor 2"
       ];
 
       const ws = XLSX.utils.json_to_sheet(dataRows, { header: headers });
@@ -1624,6 +1680,8 @@
         { wch: 18 },
         { wch: 15 },
         { wch: 15 },
+        { wch: 18 },
+        { wch: 19 },
         { wch: 24 },
         { wch: 14 },
         { wch: 24 },
@@ -1643,14 +1701,15 @@
       if (!rows.length) return;
       const headers = [
         "No", "Nomor Program", "Program Pelatihan", "Pelaksana", "Jenis",
-        "Status", "Keterangan UJK", "No. UJK", "Lokasi UJK", "Skema",
-        "Jumlah Peserta", "Asesor 1", "Asesor 2", "Aksi"
+        "Status", "Tanggal Mulai UJK", "Tanggal Selesai UJK", "Keterangan UJK",
+        "No. UJK", "Lokasi UJK", "Skema", "Jumlah Peserta", "Asesor 1", "Asesor 2", "Aksi"
       ];
       const csv = [
         headers.join(","),
         ...rows.map((r, i) => [
           i + 1, r.nomorProgram, r.program, r.pelaksana, r.jenis,
-          r.status, r.keteranganUjk, r.noUjk, r.lokasiUjk, r.skema,
+          r.status, formatTanggal(r.tglMulaiUjk), formatTanggal(r.tglSelesaiUjk),
+          r.keteranganUjk, r.noUjk, r.lokasiUjk, r.skema,
           r.jumlahPeserta, r.asesor1, r.asesor2, ""
         ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))
       ].join("\n");
