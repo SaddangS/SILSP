@@ -41,7 +41,7 @@
 
     /* Top Header Banner */
     .topbar-wrap {
-      padding: 14px 18px 0;
+      padding: 10px 16px 0;
       max-width: 1540px;
       margin: 0 auto;
     }
@@ -51,13 +51,13 @@
       overflow: hidden;
       background: linear-gradient(100deg, #062547 0%, #0a427a 55%, #0f5da8 100%);
       color: #ffffff;
-      border-radius: 16px;
-      padding: 14px 22px;
+      border-radius: 14px;
+      padding: 10px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
-      box-shadow: 0 6px 18px rgba(7, 37, 71, 0.14);
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(7, 37, 71, 0.12);
     }
 
     .topbar::after {
@@ -66,7 +66,7 @@
       right: -28px;
       top: 0;
       bottom: 0;
-      width: 110px;
+      width: 105px;
       background: linear-gradient(135deg, rgba(242, 169, 0, 0.95) 0%, rgba(242, 169, 0, 0.95) 42%, rgba(24, 128, 224, 0.75) 42%, rgba(24, 128, 224, 0.75) 100%);
       transform: skewX(-24deg);
       pointer-events: none;
@@ -75,50 +75,37 @@
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       z-index: 1;
     }
 
     .logo-box {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding-right: 16px;
+      gap: 9px;
+      padding-right: 14px;
       border-right: 1px solid rgba(255, 255, 255, 0.25);
     }
 
     .logo-icon {
-      width: 34px;
-      height: 34px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.14);
       display: grid;
       place-items: center;
       font-weight: 800;
       color: #ffd056;
-      font-size: 1rem;
-    }
-
-    .logo-text {
-      line-height: 1.15;
-    }
-
-    .logo-text strong {
-      display: block;
       font-size: 0.92rem;
-      font-weight: 800;
-      letter-spacing: 0.01em;
     }
 
-    .logo-text span {
-      font-size: 0.74rem;
-      color: rgba(255, 255, 255, 0.85);
-      font-weight: 600;
-    }
+    .logo-text { line-height: 1.15; }
+    .logo-text strong { display: block; font-size: 0.88rem; font-weight: 800; }
+    .logo-text span { font-size: 0.72rem; color: rgba(255, 255, 255, 0.85); font-weight: 600; }
 
     .topbar-title {
       margin: 0;
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       font-weight: 800;
       letter-spacing: -0.01em;
     }
@@ -126,73 +113,63 @@
     .topbar-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       z-index: 2;
-      margin-right: 54px;
+      margin-right: 52px;
     }
 
     .btn-portal {
       text-decoration: none;
       background: rgba(255, 255, 255, 0.95);
       color: var(--navy-dark);
-      padding: 7px 13px;
-      border-radius: 9px;
-      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
       font-weight: 700;
-      transition: transform 0.15s ease, background 0.15s ease;
     }
 
-    .btn-portal:hover {
-      background: #fff1c4;
-      transform: translateY(-1px);
-    }
+    .btn-portal:hover { background: #fff1c4; }
 
     /* Main Shell */
     .shell {
       max-width: 1540px;
       margin: 0 auto;
-      padding: 16px 18px 36px;
+      padding: 12px 16px 24px;
       display: grid;
-      grid-template-columns: 205px minmax(0, 1fr);
-      gap: 18px;
+      grid-template-columns: 198px minmax(0, 1fr);
+      gap: 14px;
       align-items: start;
     }
 
     @media (max-width: 960px) {
-      .shell {
-        grid-template-columns: 1fr;
-      }
-      .topbar-right {
-        margin-right: 0;
-      }
-      .topbar::after {
-        display: none;
-      }
+      .shell { grid-template-columns: 1fr; }
+      .topbar-right { margin-right: 0; }
+      .topbar::after { display: none; }
     }
 
     /* Sidebar */
     .sidebar {
       background: var(--bg-sidebar);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 10px;
+      border-radius: 14px;
+      padding: 10px 8px;
       position: sticky;
-      top: 16px;
+      top: 12px;
     }
 
     .nav-item {
       width: 100%;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       text-align: left;
       background: transparent;
       border: none;
-      border-radius: 11px;
-      padding: 11px 12px;
-      margin-bottom: 6px;
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 4px;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--text);
       cursor: pointer;
@@ -200,83 +177,70 @@
     }
 
     .nav-item:last-child { margin-bottom: 0; }
-
-    .nav-item:hover {
-      background: rgba(13, 99, 184, 0.1);
-    }
-
+    .nav-item:hover { background: rgba(13, 99, 184, 0.1); }
     .nav-item.active {
       background: var(--blue);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(13, 99, 184, 0.28);
+      box-shadow: 0 3px 10px rgba(13, 99, 184, 0.25);
     }
 
-    .nav-ico {
-      width: 18px;
-      text-align: center;
-      font-size: 0.95rem;
-      flex-shrink: 0;
-    }
+    .nav-ico { width: 16px; text-align: center; font-size: 0.9rem; flex-shrink: 0; }
 
     /* Content */
     .content { min-width: 0; }
 
     .page-head {
-      margin-bottom: 14px;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
     }
 
     .page-head h2 {
       margin: 0;
-      font-size: 1.55rem;
+      font-size: 1.3rem;
       font-weight: 800;
       color: var(--navy-dark);
     }
 
     .page-head p {
-      margin: 4px 0 0;
-      font-size: 0.88rem;
+      margin: 0;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
     /* Top Dashboard Row: Filter + 4 KPI Cards */
     .dash-top-grid {
       display: grid;
-      grid-template-columns: 270px repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
+      grid-template-columns: 265px repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
       align-items: stretch;
     }
 
     @media (max-width: 1240px) {
-      .dash-top-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .filter-card {
-        grid-column: 1 / -1;
-      }
+      .dash-top-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filter-card { grid-column: 1 / -1; }
     }
 
     @media (max-width: 600px) {
-      .dash-top-grid {
-        grid-template-columns: 1fr;
-      }
+      .dash-top-grid { grid-template-columns: 1fr; }
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 20px;
-      box-shadow: 0 3px 12px rgba(11, 70, 130, 0.04);
-      margin-bottom: 16px;
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: 0 2px 10px rgba(11, 70, 130, 0.04);
+      margin-bottom: 10px;
     }
 
-    .dash-top-grid .card {
-      margin-bottom: 0;
-    }
+    .dash-top-grid .card { margin-bottom: 0; }
 
     .filter-card {
-      padding: 15px 16px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -284,35 +248,35 @@
 
     .filter-title {
       text-align: center;
-      font-size: 0.9rem;
+      font-size: 0.8rem;
       font-weight: 800;
       color: var(--navy-dark);
-      margin: 0 0 10px;
+      margin: 0 0 6px;
     }
 
     .date-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 6px;
+      margin-bottom: 6px;
     }
 
     .date-field label {
       display: block;
       text-align: center;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .date-field input {
       width: 100%;
-      padding: 6px 8px;
+      padding: 4px 6px;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 7px;
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: var(--text);
       background: #ffffff;
     }
@@ -322,21 +286,18 @@
       border: none;
       background: var(--blue);
       color: #ffffff;
-      padding: 8px 12px;
-      border-radius: 9px;
+      padding: 6px 10px;
+      border-radius: 8px;
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s ease;
     }
 
-    .btn-apply:hover {
-      background: var(--blue-hover);
-    }
+    .btn-apply:hover { background: var(--blue-hover); }
 
     .kpi-box {
-      padding: 16px 14px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -344,50 +305,36 @@
       text-align: center;
     }
 
-    .kpi-icon {
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-    }
-
-    .kpi-label {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .kpi-num {
-      font-size: 1.75rem;
-      font-weight: 800;
-      line-height: 1.1;
-      color: var(--navy-dark);
-    }
-
+    .kpi-icon { font-size: 0.92rem; margin-bottom: 2px; }
+    .kpi-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .kpi-num { font-size: 1.45rem; font-weight: 800; line-height: 1.05; color: var(--navy-dark); }
     .kpi-num.green { color: var(--green); }
     .kpi-num.red { color: var(--red); }
 
     /* Komposisi Hasil Uji */
+    .comp-card { padding: 10px 16px; }
+
     .sec-heading {
-      margin: 0 0 12px;
-      font-size: 1rem;
+      margin: 0 0 6px;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--navy-dark);
     }
 
     .sec-sub {
-      margin: -6px 0 14px;
-      font-size: 0.83rem;
+      margin: -2px 0 8px;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
     .comp-bar {
       width: 100%;
-      height: 12px;
+      height: 9px;
       border-radius: 999px;
       background: #f3a4a6;
       overflow: hidden;
       display: flex;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
 
     .comp-fill-kompeten {
@@ -397,75 +344,65 @@
     }
 
     .comp-caption {
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: #3b6998;
     }
 
     /* Chart Card */
+    .chart-card {
+      padding: 12px 16px 10px;
+      margin-bottom: 6px;
+    }
+
     .chart-toolbar {
       display: flex;
       align-items: flex-end;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .ctrl-group label {
       display: block;
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .ctrl-select {
-      padding: 6px 10px;
+      padding: 4px 8px;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 7px;
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--text);
       background: #ffffff;
     }
 
     .ctrl-note {
-      font-size: 0.78rem;
+      font-size: 0.73rem;
       color: var(--muted);
-      padding-bottom: 6px;
+      padding-bottom: 4px;
     }
 
     .chart-box {
       position: relative;
-      height: 330px;
+      height: clamp(210px, 31vh, 300px);
       width: 100%;
     }
 
     .chart-footer-note {
-      margin-top: 10px;
-      font-size: 0.76rem;
+      margin-top: 6px;
+      font-size: 0.72rem;
       color: #4f78a6;
-    }
-
-    /* Ringkasan Operasional */
-    .ops-meta {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin: 0 0 6px;
-    }
-
-    .ops-updated {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--navy-dark);
-      margin: 0;
     }
 
     .live-footer {
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       color: #4f78a6;
-      margin-top: 8px;
       padding-left: 4px;
     }
 
@@ -495,15 +432,8 @@
     }
 
     .btn:hover { background: var(--surface-soft); }
-
-    .btn-primary {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #ffffff;
-    }
-
+    .btn-primary { background: var(--blue); border-color: var(--blue); color: #ffffff; }
     .btn-primary:hover { background: var(--blue-hover); }
-
     .btn-sm { padding: 4px 8px; font-size: 0.74rem; }
     .btn-danger { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
 
@@ -515,35 +445,11 @@
       border-radius: 10px;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 9px 11px; border-bottom: 1px solid #e6eff8; text-align: left; white-space: nowrap; }
+    th { position: sticky; top: 0; background: var(--surface-soft); color: var(--navy-dark); font-weight: 800; }
 
-    th, td {
-      padding: 9px 11px;
-      border-bottom: 1px solid #e6eff8;
-      text-align: left;
-      white-space: nowrap;
-    }
-
-    th {
-      position: sticky;
-      top: 0;
-      background: var(--surface-soft);
-      color: var(--navy-dark);
-      font-weight: 800;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.73rem;
-      font-weight: 700;
-    }
-
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; }
     .badge-ok { background: #dcfce7; color: #15803d; }
     .badge-no { background: #fee2e2; color: #b91c1c; }
 
@@ -578,17 +484,9 @@
       gap: 12px;
     }
 
-    @media (max-width: 580px) {
-      .form-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 580px) { .form-grid { grid-template-columns: 1fr; } }
 
-    .f-field label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
+    .f-field label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; }
     .f-field input, .f-field select {
       width: 100%;
       padding: 8px 10px;
@@ -684,15 +582,15 @@
           </div>
         </div>
 
-        <div class="card">
+        <div class="card comp-card">
           <h3 class="sec-heading">Komposisi Hasil Uji</h3>
           <div class="comp-bar">
-            <div class="comp-fill-kompeten" id="compBarKompeten" style="width: 56.88%;"></div>
+            <div class="comp-fill-kompeten" id="compBarKompeten" style="width: 57.38%;"></div>
           </div>
-          <div class="comp-caption" id="compText">Kompeten 56.88% · Belum Kompeten 43.12%</div>
+          <div class="comp-caption" id="compText">Kompeten 57.38% · Belum Kompeten 42.62%</div>
         </div>
 
-        <div class="card">
+        <div class="card chart-card">
           <h3 class="sec-heading">Grafik Kinerja UJK per Bulan</h3>
           <p class="sec-sub">Grafik mengikuti rentang tanggal Dashboard dan dapat difilter berdasarkan tahun serta indikator.</p>
 
@@ -726,12 +624,6 @@
           <div class="chart-footer-note" id="chartFooterNote">
             Data grafik diperbarui · 2026 · mengikuti filter tanggal Dashboard.
           </div>
-        </div>
-
-        <div class="card">
-          <h3 class="sec-heading">Ringkasan Operasional</h3>
-          <p class="ops-meta">Jumlah asesor/TUK akan ditambahkan setelah kolom sumber dipetakan.</p>
-          <p class="ops-updated" id="lastUpdatedText">Terakhir diperbarui 15.38.59</p>
         </div>
 
         <div class="live-footer">
@@ -1018,10 +910,11 @@
               labels: {
                 usePointStyle: true,
                 pointStyle: "circle",
-                padding: 18,
+                padding: 12,
+                boxWidth: 8,
                 font: {
                   family: "'Plus Jakarta Sans', sans-serif",
-                  size: 11.5,
+                  size: 11,
                   weight: "600"
                 }
               }
@@ -1038,7 +931,7 @@
             x: {
               grid: { display: false },
               ticks: {
-                font: { family: "'Plus Jakarta Sans', sans-serif", size: 11 }
+                font: { family: "'Plus Jakarta Sans', sans-serif", size: 10.5 }
               }
             },
             y: {
@@ -1046,7 +939,7 @@
               border: { display: false },
               grid: { color: "#e8eff6" },
               ticks: {
-                font: { family: "'Plus Jakarta Sans', sans-serif", size: 11 }
+                font: { family: "'Plus Jakarta Sans', sans-serif", size: 10.5 }
               }
             }
           }
@@ -1072,20 +965,14 @@
       document.getElementById("kpiBelum").textContent = totalBelum.toLocaleString("id-ID");
 
       const denom = totalKompeten + totalBelum;
-      const pctKompeten = denom > 0 ? ((totalKompeten / denom) * 100) : 56.88;
-      const pctBelum = denom > 0 ? (100 - pctKompeten) : 43.12;
+      const pctKompeten = denom > 0 ? ((totalKompeten / denom) * 100) : 57.38;
+      const pctBelum = denom > 0 ? (100 - pctKompeten) : 42.62;
 
       document.getElementById("compBarKompeten").style.width = `${pctKompeten.toFixed(2)}%`;
       document.getElementById("compText").textContent =
         `Kompeten ${pctKompeten.toFixed(2)}% · Belum Kompeten ${pctBelum.toFixed(2)}%`;
 
       renderChart(filtered);
-
-      const now = new Date();
-      const jam = [now.getHours(), now.getMinutes(), now.getSeconds()]
-        .map(n => String(n).padStart(2, "0"))
-        .join(".");
-      document.getElementById("lastUpdatedText").textContent = `Terakhir diperbarui ${jam}`;
 
       const q = document.getElementById("searchKegiatan").value.trim().toLowerCase();
       const listK = all.filter(r => !q || Object.values(r).join(" ").toLowerCase().includes(q));
@@ -1106,14 +993,14 @@
         </tr>
       `).join("");
 
-      const s2026 = buildMonthlySeries(all, document.getElementById("tahunSelect").value);
+      const sYear = buildMonthlySeries(all, document.getElementById("tahunSelect").value);
       document.getElementById("rekapBulananBody").innerHTML = BULAN_LABELS.map((b, i) => `
         <tr>
           <td><strong>${b}</strong></td>
-          <td>${s2026.kegiatan[i]}</td>
-          <td>${s2026.asesi[i]}</td>
-          <td>${s2026.kompeten[i]}</td>
-          <td>${s2026.belum[i]}</td>
+          <td>${sYear.kegiatan[i]}</td>
+          <td>${sYear.asesi[i]}</td>
+          <td>${sYear.kompeten[i]}</td>
+          <td>${sYear.belum[i]}</td>
         </tr>
       `).join("");
 
