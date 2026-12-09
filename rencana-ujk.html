@@ -164,7 +164,6 @@
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    /* Tata letak Input Kegiatan UJK di atas, Database Kegiatan UJK di bawah */
     .layout-kegiatan-stack {
       display: flex;
       flex-direction: column;
@@ -207,15 +206,22 @@
       min-width: 0;
     }
 
-    .layout-kegiatan-stack .card {
+    .layout-kegiatan-stack .card,
+    .grid-rekap .card {
       margin-bottom: 0;
     }
 
     .card h2 {
-      margin: 0 0 14px;
+      margin: 0 0 6px;
       font-size: 1rem;
       font-weight: 800;
       color: var(--teal-dark);
+    }
+
+    .card-desc {
+      margin: 0 0 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
     }
 
     .section-label {
@@ -337,7 +343,7 @@
 
     .table-scroll {
       width: 100%;
-      overflow-x: auto;
+      overflow: auto;
       max-height: 540px;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -377,6 +383,70 @@
 
     tbody tr:hover {
       background: #faf7ef;
+    }
+
+    .num-col {
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+
+    /* Layout 2 kolom pada Rekap Uji Asesor */
+    .grid-rekap {
+      display: grid;
+      grid-template-columns: minmax(380px, 460px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 1020px) {
+      .grid-rekap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .asesor-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      font-weight: 700;
+      color: var(--teal);
+      text-align: left;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .asesor-link:hover {
+      color: var(--teal-dark);
+    }
+
+    .rekap-row.selected {
+      background: var(--amber-soft);
+    }
+
+    .rekap-row.selected td:first-child {
+      box-shadow: inset 3px 0 0 var(--amber);
+    }
+
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .role-badge {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: #7c4107;
+      border: 1px solid #f2cfa0;
     }
 
     .aksi-group {
@@ -467,7 +537,6 @@
     <!-- TAB 1: KEGIATAN UJK -->
     <section id="tab-kegiatan" class="tab-panel active">
       <div class="layout-kegiatan-stack">
-        <!-- BAGIAN ATAS: INPUT KEGIATAN UJK -->
         <div class="card">
           <h2 id="formTitle">Input Kegiatan UJK</h2>
           <form id="kegiatanForm">
@@ -576,7 +645,6 @@
           </form>
         </div>
 
-        <!-- BAGIAN BAWAH: DATABASE KEGIATAN UJK -->
         <div class="card">
           <div class="db-header">
             <h2 style="margin:0;">Database Kegiatan UJK</h2>
@@ -622,7 +690,7 @@
     <section id="tab-master" class="tab-panel">
       <div class="card">
         <h2>Master Data</h2>
-        <p style="margin:0 0 14px; font-size:0.86rem; color:var(--muted);">
+        <p class="card-desc">
           Daftar master utama tersimpan lokal di browser. Anda dapat menambah, mengubah (Edit), atau menghapus (Hapus) data program, skema, dan asesor.
         </p>
 
@@ -723,21 +791,67 @@
 
     <!-- TAB 3: REKAP UJI ASESOR -->
     <section id="tab-rekap" class="tab-panel">
-      <div class="card">
-        <h2>Rekap Uji Asesor</h2>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>No</th>
-                <th>Nama Asesor</th>
-                <th>No. Registrasi</th>
-                <th>Bidang Kompetensi</th>
-                <th>Jumlah Penugasan UJK</th>
-              </tr>
-            </thead>
-            <tbody id="rekapBody"></tbody>
-          </table>
+      <div class="grid-rekap">
+        <!-- PANEL KIRI: REKAP UJI ASESOR -->
+        <div class="card">
+          <h2>Rekap Uji Asesor</h2>
+          <p class="card-desc">
+            Jumlah kegiatan UJK berstatus Selesai UJK yang melibatkan masing-masing asesor. Klik nama asesor untuk melihat data uji.
+          </p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:52px;">No</th>
+                  <th>Nama Asesor</th>
+                  <th>Jumlah UJK</th>
+                  <th>Asesor 1</th>
+                  <th>Asesor 2</th>
+                </tr>
+              </thead>
+              <tbody id="rekapBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PANEL KANAN: DATA UJI ASESOR -->
+        <div class="card">
+          <div class="detail-header">
+            <div>
+              <h2 id="detailAsesorTitle" style="margin:0 0 4px;">Data Uji Asesor</h2>
+              <p class="card-desc" id="detailAsesorDesc" style="margin:0;">
+                Klik salah satu nama asesor di sebelah kiri untuk menampilkan data uji berstatus Selesai UJK yang telah dilaksanakan.
+              </p>
+            </div>
+            <span class="chip" id="detailAsesorCount" style="display:none;">0 Kegiatan</span>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:52px;">No</th>
+                  <th>Peran</th>
+                  <th>No. UJK</th>
+                  <th>Nomor Program</th>
+                  <th>Program Pelatihan</th>
+                  <th>Pelaksana</th>
+                  <th>Jenis</th>
+                  <th>Lokasi UJK</th>
+                  <th>Skema</th>
+                  <th>Jumlah Peserta</th>
+                  <th>Keterangan UJK</th>
+                </tr>
+              </thead>
+              <tbody id="detailAsesorBody">
+                <tr>
+                  <td colspan="11" style="text-align:center; padding:24px; color:#5c6d69;">
+                    Belum ada asesor yang dipilih. Klik nama asesor pada tabel Rekap Uji Asesor.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
@@ -750,6 +864,7 @@
     let editProgramIndex = null;
     let editSkemaIndex = null;
     let editAsesorIndex = null;
+    let selectedAsesorNama = null;
 
     const defaultMaster = {
       "programs": [
@@ -1227,6 +1342,7 @@
       const target = m.asesor[idx];
       if (!target) return;
       if (!confirm(`Hapus asesor "${target.nama}"?`)) return;
+      if (selectedAsesorNama === target.nama) selectedAsesorNama = null;
       m.asesor.splice(idx, 1);
       saveMaster(m);
       if (editAsesorIndex === idx) resetAsesorForm();
@@ -1284,21 +1400,120 @@
       `).join("");
     }
 
-    function renderRekap() {
+    function renderDetailAsesor(namaAsesor) {
+      const titleEl = document.getElementById("detailAsesorTitle");
+      const descEl = document.getElementById("detailAsesorDesc");
+      const countEl = document.getElementById("detailAsesorCount");
+      const bodyEl = document.getElementById("detailAsesorBody");
+
+      if (!namaAsesor) {
+        titleEl.textContent = "Data Uji Asesor";
+        descEl.textContent = "Klik salah satu nama asesor di sebelah kiri untuk menampilkan data uji berstatus Selesai UJK yang telah dilaksanakan.";
+        countEl.style.display = "none";
+        bodyEl.innerHTML = `
+          <tr>
+            <td colspan="11" style="text-align:center; padding:24px; color:#5c6d69;">
+              Belum ada asesor yang dipilih. Klik nama asesor pada tabel Rekap Uji Asesor.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
       const m = loadMaster();
-      const k = loadKegiatan();
-      document.getElementById("rekapBody").innerHTML = m.asesor.map((a, idx) => {
-        const count = k.filter(item => item.asesor1 === a.nama || item.asesor2 === a.nama).length;
+      const masterInfo = m.asesor.find(a => a.nama === namaAsesor);
+      const noregText = masterInfo && masterInfo.noreg ? ` · No. Reg: ${masterInfo.noreg}` : "";
+
+      const selesaiList = loadKegiatan().filter(
+        item => item.status === "Selesai UJK" && (item.asesor1 === namaAsesor || item.asesor2 === namaAsesor)
+      );
+
+      titleEl.textContent = `Data Uji Asesor — ${namaAsesor}`;
+      descEl.textContent = `Kegiatan berstatus Selesai UJK yang telah dilaksanakan${noregText}`;
+      countEl.style.display = "inline-block";
+      countEl.textContent = `${selesaiList.length} Kegiatan`;
+
+      if (!selesaiList.length) {
+        bodyEl.innerHTML = `
+          <tr>
+            <td colspan="11" style="text-align:center; padding:24px; color:#5c6d69;">
+              Belum ada kegiatan berstatus Selesai UJK untuk asesor ini.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      bodyEl.innerHTML = selesaiList.map((r, idx) => {
+        const roles = [];
+        if (r.asesor1 === namaAsesor) roles.push("Asesor 1");
+        if (r.asesor2 === namaAsesor) roles.push("Asesor 2");
         return `
           <tr>
             <td>${idx + 1}</td>
-            <td>${esc(a.nama)}</td>
-            <td>${esc(a.noreg || "-")}</td>
-            <td>${esc(a.bidang || "-")}</td>
-            <td>${count}</td>
+            <td><span class="role-badge">${esc(roles.join(" & "))}</span></td>
+            <td>${esc(r.noUjk)}</td>
+            <td>${esc(r.nomorProgram)}</td>
+            <td>${esc(r.program)}</td>
+            <td>${esc(r.pelaksana)}</td>
+            <td>${esc(r.jenis)}</td>
+            <td>${esc(r.lokasiUjk)}</td>
+            <td>${esc(r.skema)}</td>
+            <td>${esc(r.jumlahPeserta)}</td>
+            <td>${esc(r.keteranganUjk || "-")}</td>
           </tr>
         `;
       }).join("");
+    }
+
+    window.pilihAsesorRekap = function(namaEncoded) {
+      selectedAsesorNama = decodeURIComponent(namaEncoded);
+      renderRekap();
+      renderDetailAsesor(selectedAsesorNama);
+    };
+
+    function renderRekap() {
+      const m = loadMaster();
+      const selesaiList = loadKegiatan().filter(item => item.status === "Selesai UJK");
+
+      const rekapRows = m.asesor.map(a => {
+        const asAsesor1 = selesaiList.filter(item => item.asesor1 === a.nama).length;
+        const asAsesor2 = selesaiList.filter(item => item.asesor2 === a.nama).length;
+        const jumlahUjk = asAsesor1 + asAsesor2;
+        return {
+          nama: a.nama,
+          jumlahUjk,
+          asAsesor1,
+          asAsesor2
+        };
+      });
+
+      rekapRows.sort((a, b) => {
+        if (b.jumlahUjk !== a.jumlahUjk) return b.jumlahUjk - a.jumlahUjk;
+        if (b.asAsesor1 !== a.asAsesor1) return b.asAsesor1 - a.asAsesor1;
+        return a.nama.localeCompare(b.nama, "id");
+      });
+
+      document.getElementById("rekapBody").innerHTML = rekapRows.map((r, idx) => {
+        const isSelected = selectedAsesorNama === r.nama;
+        return `
+          <tr class="rekap-row ${isSelected ? "selected" : ""}">
+            <td>${idx + 1}</td>
+            <td>
+              <button type="button" class="asesor-link" onclick="pilihAsesorRekap('${encodeURIComponent(r.nama)}')">
+                ${esc(r.nama)}
+              </button>
+            </td>
+            <td class="num-col">${r.jumlahUjk}</td>
+            <td>${r.asAsesor1}</td>
+            <td>${r.asAsesor2}</td>
+          </tr>
+        `;
+      }).join("");
+
+      if (selectedAsesorNama) {
+        renderDetailAsesor(selectedAsesorNama);
+      }
     }
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -1447,6 +1662,7 @@
       if (editAsesorIndex !== null && m.asesor[editAsesorIndex] !== undefined) {
         const oldNama = m.asesor[editAsesorIndex].nama;
         m.asesor[editAsesorIndex] = { nama, noreg, bidang };
+        if (selectedAsesorNama === oldNama) selectedAsesorNama = nama;
         const kegiatan = loadKegiatan().map(k => ({
           ...k,
           asesor1: k.asesor1 === oldNama ? nama : k.asesor1,
