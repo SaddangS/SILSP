@@ -598,17 +598,6 @@
                   </select>
                 </div>
 
-                <div class="field field-row-2">
-                  <div>
-                    <label for="tglMulaiUjk">Tanggal Mulai UJK</label>
-                    <input type="date" id="tglMulaiUjk" />
-                  </div>
-                  <div>
-                    <label for="tglSelesaiUjk">Tanggal Selesai UJK</label>
-                    <input type="date" id="tglSelesaiUjk" />
-                  </div>
-                </div>
-
                 <div class="field">
                   <label for="keteranganUjk">Keterangan UJK</label>
                   <input type="text" id="keteranganUjk" placeholder="Tambahkan keterangan jika diperlukan" />
@@ -626,10 +615,26 @@
                   <label for="lokasiUjk">Lokasi UJK</label>
                   <input type="text" id="lokasiUjk" placeholder="Masukkan lokasi / TUK pelaksanaan UJK" />
                 </div>
+
+                <div class="field field-row-2">
+                  <div>
+                    <label for="tglMulaiUjk">Tanggal Mulai UJK</label>
+                    <input type="date" id="tglMulaiUjk" />
+                  </div>
+                  <div>
+                    <label for="tglSelesaiUjk">Tanggal Selesai UJK</label>
+                    <input type="date" id="tglSelesaiUjk" />
+                  </div>
+                </div>
               </div>
 
               <div class="form-box">
                 <div class="section-label">C. Skema, Peserta &amp; Penugasan Asesor</div>
+
+                <div class="field">
+                  <label for="tukUjk">TUK</label>
+                  <input type="text" id="tukUjk" value="Sewaktu" placeholder="Contoh: Sewaktu ..." />
+                </div>
 
                 <div class="field">
                   <label for="skemaSelect">Skema</label>
@@ -679,7 +684,7 @@
             </div>
           </div>
 
-          <input type="search" id="cariKegiatan" class="search-box" placeholder="Cari program, No. UJK, lokasi, skema, asesor..." />
+          <input type="search" id="cariKegiatan" class="search-box" placeholder="Cari program, No. UJK, lokasi, TUK, skema, asesor..." />
 
           <div class="table-scroll">
             <table>
@@ -691,11 +696,12 @@
                   <th>Pelaksana</th>
                   <th>Jenis</th>
                   <th>Status</th>
-                  <th>Tanggal Mulai UJK</th>
-                  <th>Tanggal Selesai UJK</th>
                   <th>Keterangan UJK</th>
                   <th>No. UJK</th>
                   <th>Lokasi UJK</th>
+                  <th>Tanggal Mulai UJK</th>
+                  <th>Tanggal Selesai UJK</th>
+                  <th>TUK</th>
                   <th>Skema</th>
                   <th>Jumlah Peserta</th>
                   <th>Asesor 1</th>
@@ -861,9 +867,10 @@
                   <th>Program Pelatihan</th>
                   <th>Pelaksana</th>
                   <th>Jenis</th>
+                  <th>Lokasi UJK</th>
                   <th>Tanggal Mulai UJK</th>
                   <th>Tanggal Selesai UJK</th>
-                  <th>Lokasi UJK</th>
+                  <th>TUK</th>
                   <th>Skema</th>
                   <th>Jumlah Peserta</th>
                   <th>Keterangan UJK</th>
@@ -871,7 +878,7 @@
               </thead>
               <tbody id="detailAsesorBody">
                 <tr>
-                  <td colspan="13" style="text-align:center; padding:24px; color:#5c6d69;">
+                  <td colspan="14" style="text-align:center; padding:24px; color:#5c6d69;">
                     Belum ada asesor yang dipilih. Klik nama asesor pada tabel Rekap Uji Asesor.
                   </td>
                 </tr>
@@ -1121,11 +1128,12 @@
         pelaksana: "BPVP Ternate",
         jenis: "Institusional",
         status: "Selesai UJK",
-        tglMulaiUjk: "",
-        tglSelesaiUjk: "",
         keteranganUjk: "",
         noUjk: "UJK-001",
         lokasiUjk: "TUK BPVP Ternate",
+        tglMulaiUjk: "",
+        tglSelesaiUjk: "",
+        tukUjk: "Sewaktu",
         skema: "Teknisi AC Residential",
         jumlahPeserta: 16,
         asesor1: "Saddang Saputra, S.Pd., M.Pd",
@@ -1221,7 +1229,7 @@
       const list = getFilteredKegiatan();
       const body = document.getElementById("kegiatanBody");
       if (!list.length) {
-        body.innerHTML = `<tr><td colspan="16" style="text-align:center; padding:20px; color:#5c6d69;">Tidak ada data kegiatan UJK.</td></tr>`;
+        body.innerHTML = `<tr><td colspan="17" style="text-align:center; padding:20px; color:#5c6d69;">Tidak ada data kegiatan UJK.</td></tr>`;
         return;
       }
 
@@ -1233,11 +1241,12 @@
           <td>${esc(r.pelaksana)}</td>
           <td>${esc(r.jenis)}</td>
           <td>${esc(r.status)}</td>
-          <td>${esc(formatTanggal(r.tglMulaiUjk))}</td>
-          <td>${esc(formatTanggal(r.tglSelesaiUjk))}</td>
           <td>${esc(r.keteranganUjk)}</td>
           <td>${esc(r.noUjk)}</td>
           <td>${esc(r.lokasiUjk)}</td>
+          <td>${esc(formatTanggal(r.tglMulaiUjk))}</td>
+          <td>${esc(formatTanggal(r.tglSelesaiUjk))}</td>
+          <td>${esc(r.tukUjk || "Sewaktu")}</td>
           <td>${esc(r.skema)}</td>
           <td>${esc(r.jumlahPeserta)}</td>
           <td>${esc(r.asesor1)}</td>
@@ -1263,11 +1272,12 @@
       document.getElementById("pelaksanaSelect").value = item.pelaksana || "";
       document.getElementById("jenisSelect").value = item.jenis || "";
       document.getElementById("statusUjk").value = item.status || "";
-      document.getElementById("tglMulaiUjk").value = item.tglMulaiUjk || "";
-      document.getElementById("tglSelesaiUjk").value = item.tglSelesaiUjk || "";
       document.getElementById("keteranganUjk").value = item.keteranganUjk || "";
       document.getElementById("noUjk").value = item.noUjk === "-" ? "" : item.noUjk;
       document.getElementById("lokasiUjk").value = item.lokasiUjk === "-" ? "" : item.lokasiUjk;
+      document.getElementById("tglMulaiUjk").value = item.tglMulaiUjk || "";
+      document.getElementById("tglSelesaiUjk").value = item.tglSelesaiUjk || "";
+      document.getElementById("tukUjk").value = item.tukUjk ?? "Sewaktu";
       document.getElementById("skemaSelect").value = item.skema === "-" ? "" : item.skema;
       document.getElementById("jumlahPeserta").value = item.jumlahPeserta ?? 0;
       document.getElementById("asesor1Select").value = item.asesor1 === "-" ? "" : (item.asesor1 || "");
@@ -1288,6 +1298,7 @@
     function resetForm() {
       document.getElementById("kegiatanForm").reset();
       document.getElementById("editId").value = "";
+      document.getElementById("tukUjk").value = "Sewaktu";
       document.getElementById("formTitle").textContent = "Input Kegiatan UJK";
       document.getElementById("simpanBtn").textContent = "Simpan Data";
       document.getElementById("noregAsesor1").value = "";
@@ -1457,7 +1468,7 @@
         countEl.style.display = "none";
         bodyEl.innerHTML = `
           <tr>
-            <td colspan="13" style="text-align:center; padding:24px; color:#5c6d69;">
+            <td colspan="14" style="text-align:center; padding:24px; color:#5c6d69;">
               Belum ada asesor yang dipilih. Klik nama asesor pada tabel Rekap Uji Asesor.
             </td>
           </tr>
@@ -1481,7 +1492,7 @@
       if (!selesaiList.length) {
         bodyEl.innerHTML = `
           <tr>
-            <td colspan="13" style="text-align:center; padding:24px; color:#5c6d69;">
+            <td colspan="14" style="text-align:center; padding:24px; color:#5c6d69;">
               Belum ada kegiatan berstatus Selesai UJK untuk asesor ini.
             </td>
           </tr>
@@ -1502,9 +1513,10 @@
             <td>${esc(r.program)}</td>
             <td>${esc(r.pelaksana)}</td>
             <td>${esc(r.jenis)}</td>
+            <td>${esc(r.lokasiUjk)}</td>
             <td>${esc(formatTanggal(r.tglMulaiUjk))}</td>
             <td>${esc(formatTanggal(r.tglSelesaiUjk))}</td>
-            <td>${esc(r.lokasiUjk)}</td>
+            <td>${esc(r.tukUjk || "Sewaktu")}</td>
             <td>${esc(r.skema)}</td>
             <td>${esc(r.jumlahPeserta)}</td>
             <td>${esc(r.keteranganUjk || "-")}</td>
@@ -1611,11 +1623,12 @@
         pelaksana: document.getElementById("pelaksanaSelect").value,
         jenis: document.getElementById("jenisSelect").value,
         status: document.getElementById("statusUjk").value,
-        tglMulaiUjk: tglMulai,
-        tglSelesaiUjk: tglSelesai,
         keteranganUjk: document.getElementById("keteranganUjk").value.trim(),
         noUjk: document.getElementById("noUjk").value.trim() || "-",
         lokasiUjk: document.getElementById("lokasiUjk").value.trim() || "-",
+        tglMulaiUjk: tglMulai,
+        tglSelesaiUjk: tglSelesai,
+        tukUjk: document.getElementById("tukUjk").value.trim() || "Sewaktu",
         skema: document.getElementById("skemaSelect").value || "-",
         jumlahPeserta: Number(document.getElementById("jumlahPeserta").value || 0),
         asesor1: document.getElementById("asesor1Select").value || "-",
@@ -1655,11 +1668,12 @@
         "Pelaksana": r.pelaksana ?? "",
         "Jenis": r.jenis ?? "",
         "Status": r.status ?? "",
-        "Tanggal Mulai UJK": formatTanggal(r.tglMulaiUjk),
-        "Tanggal Selesai UJK": formatTanggal(r.tglSelesaiUjk),
         "Keterangan UJK": r.keteranganUjk ?? "",
         "No. UJK": r.noUjk ?? "",
         "Lokasi UJK": r.lokasiUjk ?? "",
+        "Tanggal Mulai UJK": formatTanggal(r.tglMulaiUjk),
+        "Tanggal Selesai UJK": formatTanggal(r.tglSelesaiUjk),
+        "TUK": r.tukUjk || "Sewaktu",
         "Skema": r.skema ?? "",
         "Jumlah Peserta": Number(r.jumlahPeserta ?? 0),
         "Asesor 1": r.asesor1 ?? "",
@@ -1668,8 +1682,9 @@
 
       const headers = [
         "No", "Nomor Program", "Program Pelatihan", "Pelaksana", "Jenis",
-        "Status", "Tanggal Mulai UJK", "Tanggal Selesai UJK", "Keterangan UJK",
-        "No. UJK", "Lokasi UJK", "Skema", "Jumlah Peserta", "Asesor 1", "Asesor 2"
+        "Status", "Keterangan UJK", "No. UJK", "Lokasi UJK",
+        "Tanggal Mulai UJK", "Tanggal Selesai UJK", "TUK", "Skema",
+        "Jumlah Peserta", "Asesor 1", "Asesor 2"
       ];
 
       const ws = XLSX.utils.json_to_sheet(dataRows, { header: headers });
@@ -1680,11 +1695,12 @@
         { wch: 18 },
         { wch: 15 },
         { wch: 15 },
-        { wch: 18 },
-        { wch: 19 },
         { wch: 24 },
         { wch: 14 },
         { wch: 24 },
+        { wch: 18 },
+        { wch: 19 },
+        { wch: 20 },
         { wch: 30 },
         { wch: 15 },
         { wch: 28 },
@@ -1701,16 +1717,17 @@
       if (!rows.length) return;
       const headers = [
         "No", "Nomor Program", "Program Pelatihan", "Pelaksana", "Jenis",
-        "Status", "Tanggal Mulai UJK", "Tanggal Selesai UJK", "Keterangan UJK",
-        "No. UJK", "Lokasi UJK", "Skema", "Jumlah Peserta", "Asesor 1", "Asesor 2", "Aksi"
+        "Status", "Keterangan UJK", "No. UJK", "Lokasi UJK",
+        "Tanggal Mulai UJK", "Tanggal Selesai UJK", "TUK", "Skema",
+        "Jumlah Peserta", "Asesor 1", "Asesor 2", "Aksi"
       ];
       const csv = [
         headers.join(","),
         ...rows.map((r, i) => [
           i + 1, r.nomorProgram, r.program, r.pelaksana, r.jenis,
-          r.status, formatTanggal(r.tglMulaiUjk), formatTanggal(r.tglSelesaiUjk),
-          r.keteranganUjk, r.noUjk, r.lokasiUjk, r.skema,
-          r.jumlahPeserta, r.asesor1, r.asesor2, ""
+          r.status, r.keteranganUjk, r.noUjk, r.lokasiUjk,
+          formatTanggal(r.tglMulaiUjk), formatTanggal(r.tglSelesaiUjk),
+          r.tukUjk || "Sewaktu", r.skema, r.jumlahPeserta, r.asesor1, r.asesor2, ""
         ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))
       ].join("\n");
 
