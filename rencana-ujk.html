@@ -643,6 +643,21 @@
           </table>
         </div>
       </div>
+
+      <div class="card">
+        <h2>Daftar Master Skema</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:70px;">No</th>
+                <th>Nama Skema</th>
+              </tr>
+            </thead>
+            <tbody id="masterSkemaBody"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <!-- TAB 3: REKAP UJI ASESOR -->
@@ -668,11 +683,11 @@
   </main>
 
   <script>
-    const KEY_MASTER = "silsp_ternate_master_v2";
-    const KEY_KEGIATAN = "silsp_ternate_kegiatan_v2";
+    const KEY_MASTER = "silsp_ternate_master_v3";
+    const KEY_KEGIATAN = "silsp_ternate_kegiatan_v3";
 
     const defaultMaster = {
-      programs: [
+      "programs": [
         "Bahasa Jepang Dasar: Penulisan Hiragana, Katakana, dan Percakapan Sehari-hari",
         "Bahasa Korea",
         "Bahasa Mandarin Hsk 1 & 2",
@@ -688,25 +703,207 @@
         "Desainer Grafis Muda",
         "Design Grafis Muda",
         "Digital Office Administration Berbasis Google Workspace",
+        "English For Liner",
+        "Fillet Welder SMAW 1F/PA",
+        "Hair Treatment",
+        "Inclusi Auto-care & Education",
         "Instalasi Listrik Bangunan Sederhana",
-        "Pembuatan Perangkat IoT",
-        "Pemrograman Embedded System Berbasis IoT",
-        "Pengoperasian Mesin Bubut",
-        "Teknik Pendingin dan Tata Udara"
+        "Instalasi Listrik Dasar",
+        "Junior Make Up Artist",
+        "Juru Gambar Arsitektur",
+        "Juru Gambar Bangunan Gedung (Kualifikasi 4)",
+        "Juru Ukur (Surveyor) Jenjang 2",
+        "Kreasi Busana dengan Mesin Jahit",
+        "Mail Handling",
+        "Make Up for Daily",
+        "Manipulating Fabric (Pemanfaatan Kain Perca)",
+        "Mekanik Motor Tempel",
+        "Memasak Nasi Goreng ala Hotel",
+        "Membaca dan Menulis Huruf Hiragana dan Katakana",
+        "Membuat Kreasi Busana dengan Mesin Jahit",
+        "Membuat Kreasi Dengan Mesin Jahit",
+        "Membuat Sulaman Payet Pada Kain dan Busana",
+        "Menganalisa Kerusakan Engine Manajemen System (Ems) Menggunakan Scanner",
+        "Menjahit Pakaian dengan Mesin",
+        "Menjahit Pakaian Kebaya",
+        "Menyiapkan Produk Roti",
+        "Motor Tempel",
+        "Operator Dump Truck",
+        "Operator Forklift",
+        "Operator Track Excavator",
+        "Pelaksanaan Survei dan Pengukuran Terestris",
+        "Pemasangan Instalasi Listrik Bangunan Sederhana",
+        "Pemasangan Instalasi Listrik Dasar",
+        "Pemasangan Instalasi Otomasi Listrik Industri",
+        "Pemasangan Otomasi Listrik Industri",
+        "Pembuatan Kabinet Making",
+        "Pembuatan Perabotan Sederhana Menggunakan High Pressure Laminate (HPL)",
+        "Pembuatan Perangkat Iot",
+        "Pembuatan Produk Kreatif Berbasis Logam",
+        "Pembuatan Roti dan Kue",
+        "Pembuatan Sistem Hidroponik",
+        "Pembudidayaan Sayuran Hidroponik",
+        "Pemeliharaan Kendaraan Ringan Sistem Injeksi",
+        "Pemrograman Embedded System Berbasis Iot",
+        "Penata Rambut Junior",
+        "Pengelola Administrasi Perkantoran",
+        "Pengelolaan Biofarmaka",
+        "Penggambaran Denah Bangunan dengan AutoCAD",
+        "Penggambaran Model 3D dengan CAD",
+        "Penginstalan Sistem Operasi Komputer",
+        "Penginstalasian Sistem Operasi Komputer",
+        "Pengolahan Biofarmaka",
+        "Pengolahan Buah",
+        "Pengolahan Masakan Unggas",
+        "Penulisan Hiragana, Katakana dan Percakapan Sehari-Hari",
+        "Penyiapan Hidangan Hotel",
+        "Penyiapan Produk Pastry Dan Kue",
+        "Penyiapan Produk Roti",
+        "Peracikan minuman kopi",
+        "Perawatan AC Residensial",
+        "Perawatan AC Residential",
+        "Perawatan Tanaman Sistem Hidroponik",
+        "Perencanaan Anggaran Biaya Bangunan",
+        "Persiapan Merintis Usaha Baru",
+        "Pipe Welder Smaw 6G-Up Hill/Hlo-45",
+        "Plate Welder Smaw 3G-Up/Pf (Kualifikasi 2)",
+        "Practical Office",
+        "Practical Office Advance",
+        "Praktical Office",
+        "Refreshmen Teknisi AC Residential",
+        "Service Sepeda Motor Injeksi",
+        "Teknisi AC Residential",
+        "Teknisi Pembangkit Listrik Tenaga Surya (Instalasi, Operasi Dan Pemeliharaan)",
+        "Tukang Pasang Baja Ringan"
       ],
-      pelaksana: ["BPVP Ternate", "Institusional", "Mandiri / Jejaring"],
-      jenis: ["Institusional", "TMT"],
-      skema: [
-        "Skema Sertifikasi Okupasi Teknisi Elektronika",
-        "Skema Sertifikasi Okupasi Pemrogram Embedded System",
-        "Skema Sertifikasi Okupasi Instalasi Listrik",
-        "Skema Sertifikasi Okupasi Barista",
-        "Skema Sertifikasi Okupasi Desainer Grafis Muda"
+      "pelaksana": [
+        "BPVP Ternate",
+        "Institusional",
+        "Mandiri / Jejaring"
       ],
-      asesor: [
-        { nama: "Asesor 1 - BPVP Ternate", noreg: "MET.000.001001 2024", bidang: "Elektronika & IoT" },
-        { nama: "Asesor 2 - BPVP Ternate", noreg: "MET.000.001002 2024", bidang: "Ketenagalistrikan" },
-        { nama: "Asesor 3 - BPVP Ternate", noreg: "MET.000.001003 2024", bidang: "Multimedia & Desain" }
+      "jenis": [
+        "Institusional",
+        "TMT"
+      ],
+      "skema": [
+        "Teknisi AC Residential",
+        "Service Sepeda Motor Injeksi",
+        "Junior Make-Up Artist",
+        "Menjahit Pakaian dengan Mesin",
+        "Practical Office",
+        "Pengelolaan Administrasi Perkantoran",
+        "Plate Welder SMAW 3G-Up/PF",
+        "Pelayanan Pelanggan",
+        "Digital Marketing",
+        "Operator Komputer (Computer Operator)",
+        "Pembuatan Desain Grafis",
+        "Menyusun Laporan Keuangan Entitas Tunggal",
+        "Supervisor Sumber Daya Manusia",
+        "Petugas Keselamatan dan Kesehatan Kerja",
+        "Pemasangan Instalasi Otomasi Listrik Industri",
+        "Pipe Welder SMAW 6G Up-Hill/HL0-45",
+        "Penyusunan Laporan Keuangan untuk Pemula",
+        "Pembuatan Design Grafis",
+        "Peracikan Minuman Kopi",
+        "Pembudidayaan Sayuran Sistem Hidroponik",
+        "Menyiapkan Produk Roti",
+        "Pengelolaan Administrasi Kantor Digital Berbasis Google Workspace",
+        "Practical Office Lanjutan",
+        "Juru Ukur (Surveyor)",
+        "Juru Gambar Bangunan Gedung (Kualifikasi 4)",
+        "Teknisi Pembangkit Listrik Tenaga Surya",
+        "Teknisi Embedded System (Microcontroller)",
+        "Pembuatan Perabotan Sederhana Menggunakan High Pressure Laminate (HPL)",
+        "Pemasangan Instalasi Listrik Bangunan Sederhana",
+        "Teknisi Perawatan AC Residential",
+        "Basic Make-Up",
+        "Penata Rambut Junior",
+        "Pemeliharaan Kendaraan Ringan Sistem Injeksi",
+        "Menyiapkan Pastry dan Kue",
+        "Menjahit Kebaya",
+        "Mengerjakan Finishing dengan Teknik Semprot",
+        "Kualifikasi 5 Bidang Produktivitas",
+        "Barista (Peracikan Minuman Kopi)",
+        "Digital Office Administration Berbasis Google Workspace",
+        "Pemasangan Jaringan Komputer",
+        "Pemasangan Instalasi Listrik",
+        "Pengoperasian Mesin Bubut"
+      ],
+      "asesor": [
+        { "nama": "Akhmad Andriyan Nugroho, S.T", "noreg": "MET.000.000862 2023", "bidang": "Manufaktur, Las" },
+        { "nama": "Akram Pora, ST.", "noreg": "MET.000.000519 2020", "bidang": "Bisman" },
+        { "nama": "Anggraini S.T.", "noreg": "MET.000.000863 2023", "bidang": "Refrigrasi" },
+        { "nama": "Anwar Rizal Abdullah", "noreg": "MET.000.000864 2023", "bidang": "Prosesing" },
+        { "nama": "Ariadi, S.Pd", "noreg": "MET.000.000520 2020", "bidang": "Otomotif" },
+        { "nama": "Arif Budiman, S.Par", "noreg": "MET.000.000521 2020", "bidang": "Pariwisata" },
+        { "nama": "Arifin Kahar, S.ST", "noreg": "MET.000.002672.2024", "bidang": "Pertanian" },
+        { "nama": "Astrid Nur Khasanah Surya Asih, S.S.T", "noreg": "MET.000.000865 2023", "bidang": "Bisman" },
+        { "nama": "Benrik Purba, ST", "noreg": "MET.000.000522 2020", "bidang": "Las, Manufaktur" },
+        { "nama": "Darmawan, S.T", "noreg": "MET.000.001308.2020", "bidang": "TIK" },
+        { "nama": "Dra. Fadila Abdullah", "noreg": "MET.000.008419 2019", "bidang": "Garmen" },
+        { "nama": "Dra. Ratna. B", "noreg": "", "bidang": "Otomotif" },
+        { "nama": "Drs. Fredrik Harry Tania, ST", "noreg": "", "bidang": "" },
+        { "nama": "Eldio Buana Andita, S.ST", "noreg": "MET.000.000866 2023", "bidang": "Pariwisata" },
+        { "nama": "Fabianus Shandi Wahyu Putra, SE", "noreg": "MET.000.000523 2020", "bidang": "Bisman" },
+        { "nama": "Fahria M. Yusup, S.Pd", "noreg": "MET.000.008423 2019", "bidang": "Garmen" },
+        { "nama": "Fitriany M. Nasar, ST", "noreg": "MET.000.000524 2020", "bidang": "Bangunan" },
+        { "nama": "Gideon Aberth Palampin, S.Pd", "noreg": "MET.000.000719 2024", "bidang": "TIK" },
+        { "nama": "Hasrul Baki Hasibuan", "noreg": "", "bidang": "Elektronika" },
+        { "nama": "Hastuty, S.E", "noreg": "MET.000.005316.2020", "bidang": "Bisman" },
+        { "nama": "Helmy Palpialy", "noreg": "MET.000.003511 2017", "bidang": "Elektronika" },
+        { "nama": "Hildawati Mahmud, S.T.", "noreg": "MET.000.000867 2023", "bidang": "Manufaktur, Las" },
+        { "nama": "I Gede Nayo Gamma", "noreg": "", "bidang": "" },
+        { "nama": "Ida Afriliah Hafid, S.Pd", "noreg": "MET.000.002673.2024", "bidang": "Garmen" },
+        { "nama": "Ike Yuliana Farida, S.Pi", "noreg": "MET.000.000526 2020", "bidang": "Pertanian" },
+        { "nama": "Ikram Wahab, S.AN", "noreg": "MET.000.002351 2017", "bidang": "Las, Manufaktur" },
+        { "nama": "Ir. Awaluddin Sadik", "noreg": "MET.000.002352 2017", "bidang": "Manufaktur, Las" },
+        { "nama": "Khadijah Permata Sari Lubis, S.Pd", "noreg": "MET.000.000868 2023", "bidang": "Kecantikan" },
+        { "nama": "Khaidir Hafiz Ramadhan, S.T", "noreg": "MET.000.000869 2023", "bidang": "Bangunan" },
+        { "nama": "Kumala, S.Pd", "noreg": "MET.000.016734 2019", "bidang": "Garmen" },
+        { "nama": "Maimunah, SE.", "noreg": "MET.000.002360 2017", "bidang": "TIK" },
+        { "nama": "Mando Rama Rantesalu", "noreg": "", "bidang": "TIK" },
+        { "nama": "Muchtar", "noreg": "MET.000.002986 2017", "bidang": "Listrik" },
+        { "nama": "Muh. Arifin", "noreg": "MET.000.003592.2019", "bidang": "Otomotif" },
+        { "nama": "Muh. Ashar, S.ST", "noreg": "MET.000.000870 2023", "bidang": "Listrik" },
+        { "nama": "Muh. Zulkarnainsyah P.D, S.kom", "noreg": "MET.000.002361 2017", "bidang": "TIK" },
+        { "nama": "Muhamad Iksan, S.T", "noreg": "MET.000.000871 2023", "bidang": "TIK" },
+        { "nama": "Muhammad Al Akhiruddin Hamsah", "noreg": "MET.000.005321 2020", "bidang": "Pariwisata" },
+        { "nama": "Muhammad Aschari F. I. Siboboy S. Pd", "noreg": "MET.000.000876 2023", "bidang": "Otomotif" },
+        { "nama": "Muhammad Rio Wicaksono", "noreg": "", "bidang": "Pariwisata" },
+        { "nama": "Muhammad Taufan Ali, S.ST", "noreg": "MET.000.002674.2024", "bidang": "Pertanian" },
+        { "nama": "Muhammad Zirji, S.Pd", "noreg": "MET.000.000872 2023", "bidang": "Otomotif" },
+        { "nama": "Mujahid A.H. Murid, ST.", "noreg": "MET.000.002354 2017", "bidang": "Elektronika" },
+        { "nama": "Musadat Ishak, S.Pd", "noreg": "MET.000.000873 2023", "bidang": "TIK" },
+        { "nama": "Mustakim Linggi Allo, S.Pd", "noreg": "MET.000.008420 2019", "bidang": "Elektronika" },
+        { "nama": "Nanang", "noreg": "MET.000.000874 2023", "bidang": "Bangunan" },
+        { "nama": "Noza Riski Wibi Putro, S.Pi", "noreg": "MET.000.000529 2020", "bidang": "Pertanian" },
+        { "nama": "Nurhayati Umar, ST.", "noreg": "MET.000.002355 2017", "bidang": "Listrik, Refrigrasi" },
+        { "nama": "Nurpika Anggraini, S.Pd", "noreg": "MET.000.000875 2023", "bidang": "Garmen" },
+        { "nama": "Oki Maulida Khasanti, S.Pd", "noreg": "MET.000.000530 2020", "bidang": "Bisman" },
+        { "nama": "Rahmiar, ST.", "noreg": "MET.000.002353 2017", "bidang": "Listrik, Refrigrasi" },
+        { "nama": "Ridwan Adam, ST", "noreg": "MET.000.000531 2020", "bidang": "Las, Manufaktur" },
+        { "nama": "Ridwan Sadar", "noreg": "MET.000.008431 2019", "bidang": "Elektronika" },
+        { "nama": "Riska Dwi Putri, S.Tr.Par", "noreg": "MET.000.000877 2023", "bidang": "Pariwisata" },
+        { "nama": "Rival Erens Talla", "noreg": "MET.000.005325 2020", "bidang": "Refrigrasi" },
+        { "nama": "Robert Wesley Sihar Sirait, S.T.,M.Si.", "noreg": "", "bidang": "Elektronika" },
+        { "nama": "Robertho F. Ongky", "noreg": "", "bidang": "" },
+        { "nama": "Romi Meliana, ST.", "noreg": "MET.000.002363 2017", "bidang": "Bangunan" },
+        { "nama": "Rufida Arsad, S,ST. Par", "noreg": "MET.000.008421 2019", "bidang": "Pariwisata" },
+        { "nama": "Rusdi Ramli Sangaji", "noreg": "", "bidang": "" },
+        { "nama": "Ryan Aprianna Jaya, S.T.", "noreg": "MET.000.002451 2020", "bidang": "Manufaktur, Las" },
+        { "nama": "Saddang Saputra, S.Pd., M.Pd", "noreg": "MET.000.003244 2023", "bidang": "Elektronika" },
+        { "nama": "Safrudin Alfiris", "noreg": "MET.000.000878 2023", "bidang": "TIK" },
+        { "nama": "Sanusi Husain", "noreg": "MET.000.002677.2024", "bidang": "Processing" },
+        { "nama": "Septian Ibrahim BS, A.Md", "noreg": "MET.000.002359 2017", "bidang": "Otomotif" },
+        { "nama": "Septimus Hanyeq, S.Pd", "noreg": "MET.000.000532 2020", "bidang": "Bisman" },
+        { "nama": "Sunarto M Abukasim,S.Par.,M.Par", "noreg": "MET.000.000879 2023", "bidang": "Pariwisata" },
+        { "nama": "Suratman", "noreg": "MET.000.000880 2023", "bidang": "Refrigrasi" },
+        { "nama": "Tito Felix Wibowo, ST", "noreg": "MET.000.000533 2020", "bidang": "Otomotif" },
+        { "nama": "Triasno Putranto, S.Or", "noreg": "MET.000.000881 2023", "bidang": "Bisman" },
+        { "nama": "Victor Beo, ST", "noreg": "MET.000.002358 2017", "bidang": "Otomotif" },
+        { "nama": "Zuhartini, S.S", "noreg": "MET.000.000535 2020", "bidang": "Bisman" },
+        { "nama": "Rahmi Jumita Tuguis S.Pd", "noreg": "", "bidang": "Garmen" },
+        { "nama": "Jusnain Harun, SH", "noreg": "", "bidang": "" }
       ]
     };
 
@@ -721,31 +918,13 @@
         keteranganUjk: "",
         noUjk: "UJK-001",
         lokasiUjk: "TUK BPVP Ternate",
-        skema: "Skema Sertifikasi Okupasi Teknisi Elektronika",
+        skema: "Teknisi AC Residential",
         jumlahPeserta: 16,
-        asesor1: "Asesor 1 - BPVP Ternate",
+        asesor1: "Saddang Saputra, S.Pd., M.Pd",
         asesor2: "",
         kompeten: 16,
         belumKompeten: 0,
-        kelulusan: "100%"
-      },
-      {
-        id: "seed-2",
-        nomorProgram: "2",
-        program: "Bahasa Jepang Dasar: Penulisan Hiragana, Katakana, dan Percakapan Sehari-hari",
-        pelaksana: "BPVP Ternate",
-        jenis: "TMT",
-        status: "Tidak UJK",
-        keteranganUjk: "Angkatan berjalan",
-        noUjk: "-",
-        lokasiUjk: "-",
-        skema: "-",
-        jumlahPeserta: 0,
-        asesor1: "-",
-        asesor2: "",
-        kompeten: 0,
-        belumKompeten: 0,
-        kelulusan: "-"
+        kelulusan: "100% (16/16)"
       }
     ];
 
@@ -908,6 +1087,9 @@
       `;
       document.getElementById("masterProgramBody").innerHTML = m.programs.map((p, idx) => `
         <tr><td>${idx + 1}</td><td>${esc(p)}</td></tr>
+      `).join("");
+      document.getElementById("masterSkemaBody").innerHTML = m.skema.map((s, idx) => `
+        <tr><td>${idx + 1}</td><td>${esc(s)}</td></tr>
       `).join("");
     }
 
