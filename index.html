@@ -13,7 +13,6 @@
       --teal-card-bot: #076c5e;
       --gold: #f5b800;
       --cream-card: #fcf9ef;
-      --pill-bg: #cbe9c4;
     }
 
     * {
@@ -42,7 +41,6 @@
       overflow: hidden;
     }
 
-    /* Latar belakang ilustrasi penuh menyerupai gambar 2 */
     .bg-art {
       position: absolute;
       inset: 0;
@@ -77,7 +75,6 @@
       display: block;
     }
 
-    /* Fallback emblem jika file logo belum ada di folder */
     .logo-fallback {
       display: none;
       align-items: center;
@@ -302,7 +299,6 @@
 </head>
 <body>
   <div class="portal-canvas">
-    <!-- Latar Belakang Ilustrasi Gunung Gamalama, Laut, Cengkih & Tenun -->
     <svg class="bg-art" viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="75%">
@@ -327,35 +323,27 @@
         </linearGradient>
       </defs>
 
-      <!-- Langit -->
       <rect x="0" y="0" width="1440" height="585" fill="url(#skyGrad)" />
-      <!-- Nuansa hangat pojok kiri atas -->
       <path d="M0,0 L760,0 C650,75 565,55 485,120 C405,185 280,150 185,205 C110,248 55,215 0,210 Z" fill="url(#warmCorner)" />
       <path d="M0,0 L565,0 C475,45 415,40 345,95 C270,155 130,120 0,155 Z" fill="#f9dfb2" opacity="0.55" />
 
-      <!-- Awan lembut -->
       <path d="M1020,130 C1065,75 1150,75 1190,115 C1235,55 1335,55 1380,105 C1415,100 1435,112 1440,122 L1440,185 L995,185 Z" fill="#ffffff" opacity="0.72" />
       <path d="M1260,355 C1295,320 1355,320 1390,348 C1415,342 1432,350 1440,360 L1440,392 L1240,392 Z" fill="#ffffff" opacity="0.65" />
       <path d="M0,455 C45,425 110,425 150,455 C185,445 215,458 230,475 L0,475 Z" fill="#ffffff" opacity="0.55" />
 
-      <!-- Bukit & Gunung Gamalama -->
       <path d="M0,575 C110,505 225,525 340,562 C410,572 475,575 540,575 Z" fill="#3a887e" opacity="0.72" />
       <path d="M1050,585 C1165,525 1245,430 1302,340 C1318,315 1338,315 1354,340 C1388,395 1415,435 1440,465 L1440,585 Z" fill="url(#gamalamaGrad)" />
       <path d="M1302,340 C1318,315 1338,315 1354,340 L1372,368 C1345,378 1315,375 1288,365 Z" fill="#e5a93c" opacity="0.6" />
 
-      <!-- Laut & Pesisir -->
       <rect x="0" y="568" width="1440" height="242" fill="url(#seaGrad)" />
       <path d="M0,625 C340,602 680,645 1040,618 C1200,605 1330,615 1440,624 L1440,810 L0,810 Z" fill="#257c73" opacity="0.45" />
 
-      <!-- Pasir pantai kanan bawah -->
       <path d="M980,810 C1155,705 1295,675 1440,672 L1440,810 Z" fill="#f5e2ba" />
       <path d="M1115,810 C1235,745 1340,722 1440,720 L1440,810 Z" fill="#edd19c" opacity="0.65" />
 
-      <!-- Bukit hijau bawah kiri -->
       <path d="M0,665 C185,652 335,715 470,810 L0,810 Z" fill="#0d5e53" />
       <path d="M0,715 C140,712 255,755 345,810 L0,810 Z" fill="#084840" opacity="0.55" />
 
-      <!-- Motif tenun / geometris di bagian bawah -->
       <g transform="translate(116, 756)" stroke="#f5b800" stroke-width="2.5" fill="none">
         <path d="M22,0 L44,22 L22,44 L0,22 Z" />
         <path d="M22,9 L35,22 L22,35 L9,22 Z" />
@@ -370,7 +358,6 @@
         <path d="M14,5 L28,25 M28,5 L14,25 M44,5 L58,25 M58,5 L44,25" />
       </g>
 
-      <!-- Tanaman & bunga cengkih kiri bawah -->
       <g transform="translate(18, 495)">
         <path d="M52,290 C42,190 54,115 78,42" stroke="#1e7849" stroke-width="4.5" fill="none" stroke-linecap="round" />
         <path d="M48,225 C28,205 18,185 16,170 C34,174 46,192 48,225 Z" fill="#279259" />
@@ -384,7 +371,6 @@
         <circle cx="76" cy="60" r="6" fill="#d84b26" />
       </g>
 
-      <!-- Tanaman & bunga cengkih kanan bawah -->
       <g transform="translate(1272, 515)">
         <path d="M66,275 C72,180 62,112 42,42" stroke="#1e7849" stroke-width="4.5" fill="none" stroke-linecap="round" />
         <path d="M65,205 C42,185 26,172 14,164 C32,162 50,176 65,205 Z" fill="#279259" />
@@ -398,10 +384,9 @@
       </g>
     </svg>
 
-    <!-- Header Logo Pojok Kiri Atas -->
     <header class="top-header">
       <a class="logo-link" href="#beranda">
-        <!-- Ganti src ke lokasi file logo LSP P2 BPVP Ternate Anda di repositori -->
+        <!-- Ganti src ke lokasi file logo resmi Anda di repositori -->
         <img
           src="assets/logo-lsp-bpvp-ternate.png"
           alt="Logo LSP P2 BPVP Ternate Maluku Utara"
@@ -419,7 +404,6 @@
       </a>
     </header>
 
-    <!-- Judul Utama -->
     <section class="hero-block" id="beranda">
       <h1>
         Sistem Informasi UJK
@@ -428,20 +412,20 @@
       <div class="platform-badge">Platform Digital Manajemen Uji Kompetensi</div>
     </section>
 
-    <!-- 9 Kartu Menu (5 atas + 4 bawah) -->
     <main class="cards-section" aria-label="Menu Layanan UJK">
       <div class="cards-row">
+        <!-- Warna ikon Data Uji Kompetensi diseragamkan dengan ikon lainnya (toska & emas) -->
         <a class="tile-card featured" href="#data-ujk">
           <div class="tile-icon" aria-hidden="true">
             <svg viewBox="0 0 48 48">
-              <rect x="12" y="7" width="24" height="34" rx="4" fill="#fff9e6" stroke="#f5b800" stroke-width="2.6"/>
+              <rect x="12" y="7.5" width="24" height="33.5" rx="4" fill="#fcf9ef" stroke="#0b6f62" stroke-width="2.6"/>
               <rect x="18" y="5" width="12" height="5.5" rx="2" fill="#f5b800"/>
-              <path d="M17 19.5l2.3 2.3 4.2-4.2" stroke="#086659" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-              <line x1="26.5" y1="19.8" x2="32" y2="19.8" stroke="#086659" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M17 27.5l2.3 2.3 4.2-4.2" stroke="#086659" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-              <line x1="26.5" y1="27.8" x2="32" y2="27.8" stroke="#086659" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M17 35.5l2.3 2.3 4.2-4.2" stroke="#086659" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-              <line x1="26.5" y1="35.8" x2="32" y2="35.8" stroke="#086659" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M17 19.5l2.3 2.3 4.2-4.2" stroke="#0b6f62" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="26.5" y1="19.8" x2="32" y2="19.8" stroke="#f5b800" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M17 27.5l2.3 2.3 4.2-4.2" stroke="#0b6f62" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="26.5" y1="27.8" x2="32" y2="27.8" stroke="#f5b800" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M17 35.5l2.3 2.3 4.2-4.2" stroke="#0b6f62" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="26.5" y1="35.8" x2="32" y2="35.8" stroke="#f5b800" stroke-width="2.5" stroke-linecap="round"/>
             </svg>
           </div>
           <span class="tile-label">Data Uji<br />Kompetensi</span>
@@ -548,7 +532,6 @@
       </div>
     </main>
 
-    <!-- Tagline Bawah -->
     <footer class="bottom-bar">
       <span class="gold-dash" aria-hidden="true"></span>
       <div class="quote-capsule">“Meningkatkan Kualitas dan Layanan Uji Kompetensi”</div>
