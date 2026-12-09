@@ -3,16 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SILSP — Portal Proyek</title>
+  <title>Sistem Informasi UJK — LSP P2 BPVP Ternate</title>
   <style>
     :root {
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --accent: #0f766e;
-      --accent-soft: #ccfbf1;
-      --border: #e2e8f0;
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #eef3f8;
+      --ink: #0f243e;
+      --muted: #52677d;
+      --navy: #0b396b;
+      --navy-deep: #072546;
+      --gold: #d49b1a;
+      --gold-soft: #fef6e4;
+      --line: #dce5ef;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --shadow-sm: 0 4px 16px rgba(11, 57, 107, 0.05);
+      --shadow-hover: 0 12px 28px rgba(11, 57, 107, 0.10);
     }
 
     * {
@@ -24,122 +31,466 @@
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      color: var(--ink);
+      line-height: 1.55;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(circle at 92% 6%, rgba(11, 57, 107, 0.06), transparent 36%),
+        radial-gradient(circle at 8% 88%, rgba(212, 155, 26, 0.07), transparent 38%);
+    }
+
+    /* Ornamen garis geometris halus bernuansa tenun pesisir Maluku Utara */
+    .motif-strip {
+      height: 5px;
+      width: 100%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          var(--navy) 0px,
+          var(--navy) 18px,
+          var(--gold) 18px,
+          var(--gold) 24px,
+          #1e6091 24px,
+          #1e6091 42px,
+          var(--gold) 42px,
+          var(--gold) 48px
+        );
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Slot Logo LSP P2 BPVP Ternate di pojok kiri */
+    .logo-slot {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--gold-soft);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      overflow: hidden;
+      flex-shrink: 0;
     }
 
-    .container {
+    .logo-slot img {
       width: 100%;
-      max-width: 720px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 36px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      height: 100%;
+      object-fit: contain;
+      padding: 4px;
     }
 
-    .badge {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.85rem;
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
       font-weight: 600;
-      padding: 4px 12px;
+      color: #9a6b06;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .region-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      padding: 6px 12px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 28px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #8f6204;
+      background: var(--gold-soft);
+      border: 1px solid #f2dc9b;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
     }
 
     h1 {
-      font-size: 1.85rem;
-      margin-bottom: 10px;
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      line-height: 1.2;
+      color: var(--navy-deep);
       letter-spacing: -0.02em;
+      margin-bottom: 10px;
     }
 
-    p {
+    .hero p {
       color: var(--muted);
-      margin-bottom: 24px;
+      font-size: 0.98rem;
+      max-width: 62ch;
     }
 
-    .info-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
-      margin-bottom: 24px;
+    /* Siluet minimalis gunung & ombak Maluku Utara */
+    .backdrop-card {
+      background: linear-gradient(160deg, var(--navy) 0%, #145388 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
     }
 
-    .info-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 6px 0;
-      border-bottom: 1px dashed var(--border);
+    .backdrop-card .tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #f8d57e;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .backdrop-card .quote {
       font-size: 0.95rem;
+      font-style: italic;
+      color: #f1f5f9;
+      margin-bottom: 14px;
     }
 
-    .info-row:last-child {
-      border-bottom: none;
+    .backdrop-card svg {
+      width: 100%;
+      height: 54px;
+      display: block;
+      opacity: 0.85;
     }
 
-    .label {
+    /* Menu Grid */
+    main {
+      flex: 1;
+      padding-bottom: 44px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .section-head span {
+      font-size: 0.85rem;
       color: var(--muted);
     }
 
-    .value {
-      font-weight: 600;
-      text-align: right;
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
     }
 
-    .status {
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--gold);
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: var(--surface-alt);
+      color: var(--navy);
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 0.92rem;
-      color: var(--accent);
-      font-weight: 500;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid #d2deea;
     }
 
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #10b981;
+    .menu-card:hover .icon-box {
+      background: var(--gold-soft);
+      color: #8f6204;
+      border-color: #ebd082;
+    }
+
+    .icon-box svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .menu-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin-bottom: 4px;
+    }
+
+    .menu-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      padding: 18px 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 580px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+      .region-pill {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <span class="badge">SILSP • Deployment Awal</span>
-    <h1>Sistem Informasi Layanan Sertifikasi &amp; Pelatihan</h1>
-    <p>
-      Halaman awal proyek telah aktif dan terhubung dari repositori GitHub ke Vercel.
-      Silakan perbarui konten halaman ini sesuai kebutuhan fitur utama aplikasi.
-    </p>
+  <div class="motif-strip" aria-hidden="true"></div>
 
-    <section class="info-box" aria-label="Informasi Proyek">
-      <div class="info-row">
-        <span class="label">Repositori</span>
-        <span class="value">SaddangS/SILSP</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Nama Proyek Vercel</span>
-        <span class="value">silsp_bpvpternate2026</span>
-      </div>
-      <div class="info-row">
-        <span class="label">Status</span>
-        <span class="value">Tahap Pengembangan Awal</span>
-      </div>
-    </section>
+  <header>
+    <div class="wrap header-inner">
+      <a class="brand" href="#beranda">
+        <!-- Ganti src="assets/logo-lsp.png" sesuai lokasi file logo LSP P2 BPVP Ternate Anda -->
+        <div class="logo-slot" title="Logo LSP P2 BPVP Ternate">
+          <img
+            src="assets/logo-lsp.png"
+            alt="Logo LSP P2 BPVP Ternate"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <span style="display:none; font-size:0.72rem; font-weight:700; color:#0b396b; text-align:center; padding:4px;">LSP P2</span>
+        </div>
+        <div class="brand-meta">
+          <span class="brand-title">LSP P2 BPVP Ternate</span>
+          <span class="brand-sub">Maluku Utara</span>
+        </div>
+      </a>
+      <div class="region-pill">Ternate • Maluku Utara</div>
+    </div>
+  </header>
 
-    <div class="status">
-      <span class="dot"></span>
-      <span>Siap dikembangkan lebih lanjut</span>
+  <section class="wrap hero" id="beranda">
+    <div>
+      <div class="eyebrow">Platform Digital Manajemen Uji Kompetensi</div>
+      <h1>Sistem Informasi UJK LSP P2 BPVP Ternate</h1>
+      <p>
+        Portal terpadu pengelolaan data uji kompetensi, asesi, asesor, skema sertifikasi,
+        pelaporan hasil, serta administrasi layanan sertifikasi kompetensi.
+      </p>
+    </div>
+
+    <aside class="backdrop-card" aria-label="Semangat Layanan">
+      <span class="tag">Kearifan Lokal &amp; Mutu</span>
+      <p class="quote">“Meningkatkan Kualitas dan Layanan Uji Kompetensi”</p>
+      <svg viewBox="0 0 320 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,48 Q55,14 115,44 T235,40 T320,24 L320,60 L0,60 Z" fill="rgba(255,255,255,0.14)" />
+        <path d="M0,54 Q80,34 160,52 T320,46 L320,60 L0,60 Z" fill="rgba(248,213,126,0.28)" />
+      </svg>
+    </aside>
+  </section>
+
+  <main class="wrap">
+    <div class="section-head">
+      <h2>Layanan Utama UJK</h2>
+      <span>9 Modul Manajemen</span>
+    </div>
+
+    <div class="menu-grid">
+      <a class="menu-card" href="#data-ujk">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9 5h6m-6 4h6m-6 4h4M9 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/></svg>
+        </div>
+        <div>
+          <div class="menu-title">Data Uji Kompetensi</div>
+          <div class="menu-desc">Rekapitulasi dan pemantauan pelaksanaan UJK.</div>
+        </div>
+      </a>
+
+      <a class="menu-card" href="#data-asesi">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+        </div>
+        <div>
+          <div class="menu-title">Data Asesi</div>
+          <div class="menu-desc">Basis data peserta uji kompetensi dan status berkas.</div>
+        </div>
+      </a>
+
+      <a class="menu-card" href="#data-asesor">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M15 20a4.5 4.5 0 0 1 6 0"/></svg>
+        </div>
+        <div>
+          <div class="menu-title">Data Asesor</div>
+          <div class="menu-desc">Daftar asesor kompetensi dan penugasan asesmen.</div>
+        </div>
+      </a>
+
+      <a class="menu-card" href="#data-skema">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        </div>
+        <div>
+          <div class="menu-title">Data Skema</div>
+          <div class="menu-desc">Skema sertifikasi dan unit kompetensi yang tersedia.</div>
+        </div>
+      </a>
+
+      <a class="menu-card" href="#perubahan-data-asesi">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/></svg>
+        </div>
+        <div>
+          <div class="menu-title">Perubahan Data Asesi</div>
+          <div class="menu-desc">Pengajuan pembaruan identitas atau data peserta.</div>
+        </div>
+      </a>
+
+      <a class="menu-card" href="#lapor-hasil-ujk">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6 20V10m6 10V4m6 16v-7"/></svg>
+        </div>
+        <div>
+          <div class="menu-title">Lapor Hasil UJK</div>
+          <div class="menu-desc">Pelaporan kelulusan dan rekap hasil uji kompetensi.</div>
+        </div>
+      </a>
+
+      <a class="menu-card" href="#lapor-masalah-teknis">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="13" width="4" height="6" rx="2"/><rect x="18" y="13" width="4" height="6" rx="2"/><path d="M18 19a3 3 0 0 1-3 3h-2"/></svg>
+        </div>
+        <div>
+          <div class="menu-title">Lapor Masalah Teknis UJK</div>
+          <div class="menu-desc">Bantuan kendala teknis sistem dan pelaksanaan UJK.</div>
+        </div>
+      </a>
+
+      <a class="menu-card" href="#rencana-ujk">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+        </div>
+        <div>
+          <div class="menu-title">Rencana UJK</div>
+          <div class="menu-desc">Penjadwalan dan rencana pelaksanaan uji kompetensi.</div>
+        </div>
+      </a>
+
+      <a class="menu-card" href="#persuratan">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        </div>
+        <div>
+          <div class="menu-title">Persuratan</div>
+          <div class="menu-desc">Administrasi surat menyurat dan dokumen resmi.</div>
+        </div>
+      </a>
     </div>
   </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© LSP P2 BPVP Ternate — Sistem Informasi UJK</span>
+      <span>Meningkatkan Kualitas dan Layanan Uji Kompetensi</span>
+    </div>
+  </footer>
 </body>
 </html>
