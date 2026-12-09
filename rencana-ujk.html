@@ -19,6 +19,9 @@
       --teal-hover: #0e4b43;
       --amber: #d9822b;
       --amber-soft: #fdf2e4;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --danger-border: #fca5a5;
       --text: #1c2927;
       --muted: #5c6d69;
     }
@@ -269,11 +272,37 @@
       color: var(--text);
     }
 
+    .field input.is-invalid {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
     .field input:focus,
     .field select:focus,
     .search-box:focus {
       outline: 2px solid rgba(21, 107, 95, 0.25);
       border-color: var(--teal);
+    }
+
+    .field input.is-invalid:focus {
+      outline: 2px solid rgba(185, 28, 28, 0.22);
+      border-color: var(--danger);
+    }
+
+    .field-error {
+      margin-top: 5px;
+      padding: 6px 9px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--danger);
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      display: none;
+    }
+
+    .field-error.show {
+      display: block;
     }
 
     .input-group {
@@ -293,10 +322,15 @@
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, opacity 0.15s ease;
     }
 
-    .btn:hover { background: #e8e2d2; }
+    .btn:hover:not(:disabled) { background: #e8e2d2; }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
 
     .btn-primary {
       background: var(--teal);
@@ -304,7 +338,7 @@
       color: #fffdf7;
     }
 
-    .btn-primary:hover { background: var(--teal-hover); }
+    .btn-primary:hover:not(:disabled) { background: var(--teal-hover); }
 
     .btn-sm {
       padding: 4px 8px;
@@ -562,6 +596,7 @@
                 <div class="field">
                   <label for="nomorProgram">Nomor Program</label>
                   <input type="text" id="nomorProgram" placeholder="Contoh: A1 atau A001 (otomatis kapital &amp; unik)" />
+                  <div id="nomorProgramError" class="field-error" role="alert"></div>
                 </div>
 
                 <div class="field">
@@ -610,6 +645,7 @@
                     <input type="text" id="noUjk" placeholder="Contoh: A1 → A001 atau UJK-001" />
                     <button type="button" class="btn" id="buatNoBtn">Buat No.</button>
                   </div>
+                  <div id="noUjkError" class="field-error" role="alert"></div>
                 </div>
 
                 <div class="field">
@@ -899,6 +935,8 @@
     let editSkemaIndex = null;
     let editAsesorIndex = null;
     let selectedAsesorNama = null;
+    let isNomorProgramDuplicate = false;
+    let isNoUjkDuplicate = false;
 
     const defaultMaster = {
       "programs": [
@@ -1168,21 +1206,113 @@
 
     function normalizeKode(raw) {
       const trimmed = String(raw ?? "").trim().toUpperCase();
-      if (!trimmed) return "";
+      if (!trimmed || trimmed === "-") return "";
 
-      // Contoh: "A1" atau "a1" -> "A001"
       const singlePrefixMatch = trimmed.match(/^([A-Z])(\d+)$/);
       if (singlePrefixMatch) {
         return `${singlePrefixMatch[1]}${singlePrefixMatch[2].padStart(3, "0")}`;
       }
 
-      // Contoh: "UJK-1" atau "ujk-1" -> "UJK-001"
       const dashPrefixMatch = trimmed.match(/^([A-Z]+)-(\d+)$/);
       if (dashPrefixMatch) {
         return `${dashPrefixMatch[1]}-${dashPrefixMatch[2].padStart(3, "0")}`;
       }
 
       return trimmed;
+    }
+
+    function updateSimpanButtonState() {
+      document.getElementById("simpanBtn").disabled = isNomorProgramDuplicate || isNoUjkDuplicate;
+    }
+
+    function setFieldError(inputEl, errorEl, message) {
+      if (message) {
+        inputEl.classList.add("is-invalid");
+        errorEl.textContent = message;
+        errorEl.classList.add("show");
+      } else {
+        inputEl.classList.remove("is-invalid");
+        errorEl.textContent = "";
+        errorEl.classList.remove("show");
+      }
+    }
+
+    function checkNomorProgramOnLeave(clearIfDuplicate = true) {
+      const inputEl = document.getElementById("nomorProgram");
+      const errorEl = document.getElementById("nomorProgramError");
+      const editId = document.getElementById("editId").value;
+
+      const norm = normalizeKode(inputEl.value);
+      if (!norm) {
+        inputEl.value = "";
+        isNomorProgramDuplicate = false;
+        setFieldError(inputEl, errorEl, "");
+        updateSimpanButtonState();
+        return false;
+      }
+
+      inputEl.value = norm;
+      const exists = loadKegiatan().some(
+        r => r.id !== editId && normalizeKode(r.nomorProgram) === norm
+      );
+
+      if (exists) {
+        isNomorProgramDuplicate = true;
+        setFieldError(
+          inputEl,
+          errorEl,
+          `Nomor Program "${norm}" sudah ada di database dan tidak bisa digunakan.`
+        );
+        if (clearIfDuplicate) {
+          inputEl.value = "";
+        }
+        updateSimpanButtonState();
+        return true;
+      }
+
+      isNomorProgramDuplicate = false;
+      setFieldError(inputEl, errorEl, "");
+      updateSimpanButtonState();
+      return false;
+    }
+
+    function checkNoUjkOnLeave(clearIfDuplicate = true) {
+      const inputEl = document.getElementById("noUjk");
+      const errorEl = document.getElementById("noUjkError");
+      const editId = document.getElementById("editId").value;
+
+      const norm = normalizeKode(inputEl.value);
+      if (!norm) {
+        inputEl.value = "";
+        isNoUjkDuplicate = false;
+        setFieldError(inputEl, errorEl, "");
+        updateSimpanButtonState();
+        return false;
+      }
+
+      inputEl.value = norm;
+      const exists = loadKegiatan().some(
+        r => r.id !== editId && normalizeKode(r.noUjk) === norm
+      );
+
+      if (exists) {
+        isNoUjkDuplicate = true;
+        setFieldError(
+          inputEl,
+          errorEl,
+          `No. UJK "${norm}" sudah ada di database dan tidak bisa digunakan.`
+        );
+        if (clearIfDuplicate) {
+          inputEl.value = "";
+        }
+        updateSimpanButtonState();
+        return true;
+      }
+
+      isNoUjkDuplicate = false;
+      setFieldError(inputEl, errorEl, "");
+      updateSimpanButtonState();
+      return false;
     }
 
     function esc(v) {
@@ -1304,6 +1434,13 @@
       document.getElementById("asesor2Select").value = item.asesor2 || "";
       document.getElementById("asesor1Select").dispatchEvent(new Event("change"));
       document.getElementById("asesor2Select").dispatchEvent(new Event("change"));
+
+      isNomorProgramDuplicate = false;
+      isNoUjkDuplicate = false;
+      setFieldError(document.getElementById("nomorProgram"), document.getElementById("nomorProgramError"), "");
+      setFieldError(document.getElementById("noUjk"), document.getElementById("noUjkError"), "");
+      updateSimpanButtonState();
+
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
@@ -1323,6 +1460,11 @@
       document.getElementById("simpanBtn").textContent = "Simpan Data";
       document.getElementById("noregAsesor1").value = "";
       document.getElementById("noregAsesor2").value = "";
+      isNomorProgramDuplicate = false;
+      isNoUjkDuplicate = false;
+      setFieldError(document.getElementById("nomorProgram"), document.getElementById("nomorProgramError"), "");
+      setFieldError(document.getElementById("noUjk"), document.getElementById("noUjkError"), "");
+      updateSimpanButtonState();
     }
 
     function resetProgramForm() {
@@ -1606,12 +1748,36 @@
       });
     });
 
-    document.getElementById("nomorProgram").addEventListener("blur", e => {
-      e.target.value = normalizeKode(e.target.value);
+    document.getElementById("nomorProgram").addEventListener("input", () => {
+      if (isNomorProgramDuplicate) {
+        isNomorProgramDuplicate = false;
+        setFieldError(
+          document.getElementById("nomorProgram"),
+          document.getElementById("nomorProgramError"),
+          ""
+        );
+        updateSimpanButtonState();
+      }
     });
 
-    document.getElementById("noUjk").addEventListener("blur", e => {
-      e.target.value = normalizeKode(e.target.value);
+    document.getElementById("nomorProgram").addEventListener("blur", () => {
+      checkNomorProgramOnLeave(true);
+    });
+
+    document.getElementById("noUjk").addEventListener("input", () => {
+      if (isNoUjkDuplicate) {
+        isNoUjkDuplicate = false;
+        setFieldError(
+          document.getElementById("noUjk"),
+          document.getElementById("noUjkError"),
+          ""
+        );
+        updateSimpanButtonState();
+      }
+    });
+
+    document.getElementById("noUjk").addEventListener("blur", () => {
+      checkNoUjkOnLeave(true);
     });
 
     document.getElementById("tukUjk").addEventListener("blur", e => {
@@ -1632,8 +1798,15 @@
     });
 
     document.getElementById("buatNoBtn").addEventListener("click", () => {
-      const n = String(loadKegiatan().length + 1).padStart(3, "0");
-      document.getElementById("noUjk").value = `UJK-${n}`;
+      const existing = new Set(loadKegiatan().map(r => normalizeKode(r.noUjk)));
+      let counter = loadKegiatan().length + 1;
+      let candidate = `UJK-${String(counter).padStart(3, "0")}`;
+      while (existing.has(candidate)) {
+        counter += 1;
+        candidate = `UJK-${String(counter).padStart(3, "0")}`;
+      }
+      document.getElementById("noUjk").value = candidate;
+      checkNoUjkOnLeave(true);
     });
 
     document.getElementById("bersihkanBtn").addEventListener("click", resetForm);
@@ -1648,6 +1821,12 @@
         return;
       }
 
+      const dupProg = checkNomorProgramOnLeave(false);
+      const dupUjk = checkNoUjkOnLeave(false);
+      if (dupProg || dupUjk) {
+        return;
+      }
+
       const normNomorProgram = normalizeKode(document.getElementById("nomorProgram").value);
       const normNoUjk = normalizeKode(document.getElementById("noUjk").value);
       const rawTuk = document.getElementById("tukUjk").value.trim();
@@ -1655,28 +1834,8 @@
         ? (rawTuk.toUpperCase() === "SEWAKTU" ? "Sewaktu" : rawTuk.toUpperCase())
         : "Sewaktu";
 
-      document.getElementById("nomorProgram").value = normNomorProgram;
-      document.getElementById("noUjk").value = normNoUjk;
-      document.getElementById("tukUjk").value = normTuk;
-
       const editId = document.getElementById("editId").value;
       const list = loadKegiatan();
-
-      if (normNomorProgram) {
-        const duplikatProg = list.some(r => r.id !== editId && normalizeKode(r.nomorProgram) === normNomorProgram);
-        if (duplikatProg) {
-          alert(`Nomor Program "${normNomorProgram}" sudah digunakan pada data lain.`);
-          return;
-        }
-      }
-
-      if (normNoUjk) {
-        const duplikatNoUjk = list.some(r => r.id !== editId && normalizeKode(r.noUjk) === normNoUjk);
-        if (duplikatNoUjk) {
-          alert(`No. UJK "${normNoUjk}" sudah digunakan pada data lain.`);
-          return;
-        }
-      }
 
       const payload = {
         id: editId || String(Date.now()),
