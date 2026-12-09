@@ -3,106 +3,162 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Database Pelatihan dan Uji Kompetensi - LSP BPVP Ternate</title>
+  <title>Rencana UJK - LSP P2 BPVP Ternate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy: #143d66;
-      --navy-dark: #0e2c4a;
-      --blue: #1f6feb;
-      --blue-hover: #1758be;
-      --bg: #eef2f6;
-      --surface: #ffffff;
-      --border: #d6dde5;
-      --text: #1e293b;
-      --muted: #64748b;
-      --chip-bg: #e0eefb;
-      --chip-text: #16529a;
+      --bg-portal: #f7f5eb;
+      --surface: #fffdf7;
+      --surface-soft: #f2efe4;
+      --border: #e3dccb;
+      --teal-dark: #0e4b43;
+      --teal: #156b5f;
+      --teal-hover: #0e4b43;
+      --amber: #d9822b;
+      --amber-soft: #fdf2e4;
+      --text: #1c2927;
+      --muted: #5c6d69;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-    body {
+    html, body {
       margin: 0;
-      background: var(--bg);
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg-portal);
       color: var(--text);
-      font-family: "Plus Jakarta Sans", "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: "Plus Jakarta Sans", Arial, sans-serif;
     }
 
     .topbar {
-      background: linear-gradient(90deg, var(--navy-dark), var(--navy));
-      color: #fff;
-      padding: 14px 24px;
+      width: 100%;
+      background: linear-gradient(120deg, var(--teal-dark) 0%, var(--teal) 70%, #1d7e70 100%);
+      color: #fffdf7;
+      padding: 16px 24px;
+      border-bottom: 3px solid var(--amber);
+    }
+
+    .topbar-inner {
+      max-width: 1520px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(255, 253, 247, 0.16);
+      color: #ffebc2;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 5px;
     }
 
     .topbar h1 {
       margin: 0;
-      font-size: 1.15rem;
-      font-weight: 700;
+      font-size: 1.2rem;
+      font-weight: 800;
     }
 
     .topbar .sub {
       margin: 3px 0 0;
-      font-size: 0.8rem;
-      opacity: 0.88;
+      font-size: 0.82rem;
+      color: rgba(255, 253, 247, 0.88);
     }
 
-    .topbar-right {
+    .topbar-actions {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 0.82rem;
+      flex-wrap: wrap;
+    }
+
+    .mode-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255, 253, 247, 0.14);
+      border: 1px solid rgba(255, 253, 247, 0.28);
+      padding: 6px 11px;
+      border-radius: 8px;
+      color: #fffdf7;
     }
 
     .btn-portal {
-      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--teal-dark);
+      background: #fffdf7;
       text-decoration: none;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      transition: transform 0.15s ease, background 0.15s ease;
     }
 
-    .btn-portal:hover { background: rgba(255, 255, 255, 0.24); }
+    .btn-portal:hover {
+      background: #ffebc2;
+      transform: translateY(-1px);
+    }
 
-    .nav-tabs {
-      background: #fff;
+    .nav-bar {
+      width: 100%;
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
       padding: 10px 24px;
+    }
+
+    .nav-tabs {
+      max-width: 1520px;
+      margin: 0 auto;
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
     }
 
     .tab-btn {
-      border: 1px solid transparent;
-      background: transparent;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
       color: var(--text);
-      padding: 7px 14px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: inherit;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
     .tab-btn.active {
-      background: var(--blue);
-      color: #fff;
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fffdf7;
     }
 
     .tab-btn:not(.active):hover {
-      background: #f1f5f9;
+      background: var(--amber-soft);
+      border-color: var(--amber);
     }
 
     .container {
+      width: 100%;
       max-width: 1520px;
-      margin: 18px auto;
-      padding: 0 20px 36px;
+      margin: 20px auto;
+      padding: 0 20px 40px;
     }
 
     .tab-panel { display: none; }
@@ -110,7 +166,7 @@
 
     .grid-kegiatan {
       display: grid;
-      grid-template-columns: 380px 1fr;
+      grid-template-columns: 380px minmax(0, 1fr);
       gap: 18px;
       align-items: start;
     }
@@ -122,25 +178,27 @@
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 14px;
       padding: 18px;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 4px 14px rgba(14, 75, 67, 0.05);
       margin-bottom: 18px;
+      min-width: 0;
     }
 
     .card h2 {
       margin: 0 0 14px;
       font-size: 1rem;
-      font-weight: 700;
+      font-weight: 800;
+      color: var(--teal-dark);
     }
 
     .section-label {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--navy);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--teal);
       margin: 14px 0 10px;
       padding-top: 10px;
-      border-top: 1px solid #edf2f7;
+      border-top: 1px dashed var(--border);
     }
 
     .section-label:first-of-type {
@@ -160,21 +218,28 @@
     .field label {
       display: block;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 4px;
-      color: #334155;
+      color: var(--text);
     }
 
     .field input,
     .field select {
       width: 100%;
-      padding: 8px 10px;
+      padding: 8px 11px;
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 0.85rem;
       font-family: inherit;
-      background: #fff;
+      background: #ffffff;
       color: var(--text);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .search-box:focus {
+      outline: 2px solid rgba(21, 107, 95, 0.25);
+      border-color: var(--teal);
     }
 
     .input-group {
@@ -186,37 +251,39 @@
 
     .btn {
       border: 1px solid var(--border);
-      background: #f8fafc;
+      background: var(--surface-soft);
       color: var(--text);
-      padding: 7px 12px;
-      border-radius: 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
+      font-family: inherit;
       cursor: pointer;
+      transition: background 0.15s ease;
     }
 
-    .btn:hover { background: #eef2f6; }
+    .btn:hover { background: #e8e2d2; }
 
     .btn-primary {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #fff;
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fffdf7;
     }
 
-    .btn-primary:hover { background: var(--blue-hover); }
+    .btn-primary:hover { background: var(--teal-hover); }
 
     .btn-sm {
       padding: 4px 8px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
     }
 
     .btn-danger {
-      background: #fee2e2;
-      border-color: #fecaca;
-      color: #991b1b;
+      background: #fde8e8;
+      border-color: #f8b4b4;
+      color: #9b1c1c;
     }
 
-    .btn-danger:hover { background: #fecaca; }
+    .btn-danger:hover { background: #fbd5d5; }
 
     .form-actions {
       display: flex;
@@ -242,18 +309,23 @@
     .search-box {
       width: 100%;
       max-width: 360px;
-      padding: 8px 11px;
+      padding: 8px 12px;
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 0.85rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
       margin-bottom: 12px;
     }
 
     .table-scroll {
+      width: 100%;
       overflow-x: auto;
-      max-height: 520px;
+      max-height: 540px;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
+      background: #ffffff;
     }
 
     table {
@@ -263,8 +335,8 @@
     }
 
     th, td {
-      padding: 8px 10px;
-      border-bottom: 1px solid #e6ecf2;
+      padding: 9px 11px;
+      border-bottom: 1px solid #eee8d8;
       text-align: left;
       white-space: nowrap;
     }
@@ -272,10 +344,14 @@
     th {
       position: sticky;
       top: 0;
-      background: #f8fafc;
-      color: #334155;
-      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--teal-dark);
+      font-weight: 800;
       z-index: 1;
+    }
+
+    tbody tr:hover {
+      background: #faf7ef;
     }
 
     .aksi-group {
@@ -303,20 +379,21 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .chip {
-      background: var(--chip-bg);
-      color: var(--chip-text);
+      background: var(--amber-soft);
+      border: 1px solid #f2cfa0;
+      color: #7c4107;
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
       padding: 4px 10px;
-      border-radius: 6px;
+      border-radius: 999px;
     }
 
     @media print {
-      .topbar, .nav-tabs, .form-actions, .db-controls, .search-box, .hint, .btn-portal, .col-aksi { display: none !important; }
+      .topbar, .nav-bar, .form-actions, .db-controls, .search-box, .hint, .col-aksi { display: none !important; }
       body { background: #fff; }
       .card { box-shadow: none; border: 1px solid #ccc; }
       .table-scroll { max-height: none; overflow: visible; }
@@ -326,21 +403,26 @@
 <body>
 
   <header class="topbar">
-    <div>
-      <h1>Database Pelatihan dan Uji Kompetensi</h1>
-      <p class="sub">LSP BPVP Ternate · Versi 1.0 · Struktur Data Base Rencana UJK</p>
-    </div>
-    <div class="topbar-right">
-      <span>Mode Lokal (Browser)</span>
-      <a class="btn-portal" href="index.html">← Portal UJK</a>
+    <div class="topbar-inner">
+      <div>
+        <span class="brand-badge">LSP P2 BPVP Ternate · Maluku Utara</span>
+        <h1>Database Pelatihan dan Rencana Uji Kompetensi</h1>
+        <p class="sub">Sistem Informasi UJK · Struktur 17 Kolom Data Base Rencana UJK</p>
+      </div>
+      <div class="topbar-actions">
+        <span class="mode-pill">Penyimpanan Lokal Browser</span>
+        <a class="btn-portal" href="index.html">← Kembali ke Portal</a>
+      </div>
     </div>
   </header>
 
-  <nav class="nav-tabs" role="tablist">
-    <button class="tab-btn active" data-tab="kegiatan">Kegiatan UJK</button>
-    <button class="tab-btn" data-tab="master">Master Data</button>
-    <button class="tab-btn" data-tab="rekap">Rekap Uji Asesor</button>
-  </nav>
+  <div class="nav-bar">
+    <nav class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="kegiatan">Kegiatan UJK</button>
+      <button class="tab-btn" data-tab="master">Master Data</button>
+      <button class="tab-btn" data-tab="rekap">Rekap Uji Asesor</button>
+    </nav>
+  </div>
 
   <main class="container">
     <!-- TAB 1: KEGIATAN UJK -->
@@ -428,7 +510,7 @@
               <select id="asesor1Select">
                 <option value="">Pilih asesor 1</option>
               </select>
-              <input type="text" id="noregAsesor1" placeholder="Nomor registrasi asesor 1" readonly style="margin-top:6px; background:#f8fafc;" />
+              <input type="text" id="noregAsesor1" placeholder="Nomor registrasi asesor 1" readonly style="margin-top:6px; background:#f7f5eb;" />
             </div>
 
             <div class="field">
@@ -436,7 +518,7 @@
               <select id="asesor2Select">
                 <option value="">Pilih asesor 2</option>
               </select>
-              <input type="text" id="noregAsesor2" placeholder="Nomor registrasi asesor 2" readonly style="margin-top:6px; background:#f8fafc;" />
+              <input type="text" id="noregAsesor2" placeholder="Nomor registrasi asesor 2" readonly style="margin-top:6px; background:#f7f5eb;" />
             </div>
 
             <div class="row-2">
@@ -501,7 +583,7 @@
             </table>
           </div>
 
-          <p class="hint">Kolom tabel disusun sesuai struktur 17 kolom pada <em>Data Base Rencana UJK.xlsx</em> dan tersimpan lokal di browser.</p>
+          <p class="hint">Data tersimpan otomatis di penyimpanan lokal browser perangkat Anda sesuai struktur <em>Data Base Rencana UJK.xlsx</em>.</p>
         </div>
       </div>
     </section>
@@ -738,7 +820,7 @@
       );
       const body = document.getElementById("kegiatanBody");
       if (!list.length) {
-        body.innerHTML = `<tr><td colspan="17" style="text-align:center; padding:20px; color:#64748b;">Tidak ada data kegiatan UJK.</td></tr>`;
+        body.innerHTML = `<tr><td colspan="17" style="text-align:center; padding:20px; color:#5c6d69;">Tidak ada data kegiatan UJK.</td></tr>`;
         return;
       }
 
