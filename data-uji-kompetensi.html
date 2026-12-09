@@ -271,17 +271,25 @@
       margin-bottom: 3px;
     }
 
-    .date-field input {
+    .date-field input[type="date"] {
       width: 100%;
       min-width: 0;
       max-width: 100%;
-      padding: 6px 6px;
+      padding: 6px 8px;
       border: 1px solid var(--border);
       border-radius: 8px;
       font-family: inherit;
       font-size: 0.74rem;
       color: var(--text);
       background: #ffffff;
+      text-align: center;
+    }
+
+    .date-field input[type="date"]::-webkit-datetime-edit,
+    .date-field input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+      display: flex;
+      justify-content: center;
+      width: 100%;
     }
 
     .btn-apply {
@@ -441,10 +449,6 @@
     }
 
     .btn:hover { background: var(--surface-soft); }
-    .btn-primary { background: var(--blue); border-color: var(--blue); color: #ffffff; }
-    .btn-primary:hover { background: var(--blue-hover); }
-    .btn-sm { padding: 4px 8px; font-size: 0.73rem; }
-    .btn-danger { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
 
     .table-wrap {
       width: 100%;
@@ -487,49 +491,6 @@
     .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; }
     .badge-ok { background: #dcfce7; color: #15803d; }
     .badge-no { background: #fee2e2; color: #b91c1c; }
-
-    /* Modal */
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(7, 37, 71, 0.45);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 60;
-    }
-
-    .modal-bg.open { display: flex; }
-
-    .modal-card {
-      width: 100%;
-      max-width: 700px;
-      max-height: 90vh;
-      overflow: auto;
-      background: #ffffff;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      padding: 20px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    @media (max-width: 580px) { .form-grid { grid-template-columns: 1fr; } }
-
-    .f-field label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; }
-    .f-field input {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.83rem;
-    }
   </style>
 </head>
 <body>
@@ -715,7 +676,6 @@
             <h3>Daftar Kegiatan UJK</h3>
             <div class="list-tools">
               <input type="search" id="searchKegiatan" class="ctrl-select" style="width:230px;" placeholder="Cari skema, asesor, TUK, No UJK..." />
-              <button type="button" class="btn btn-primary" id="openTambahBtn">+ Tambah Kegiatan</button>
               <button type="button" class="btn" id="btnExcel">Ekspor Excel (.xlsx)</button>
             </div>
           </div>
@@ -732,7 +692,6 @@
                   <th>Kompeten</th>
                   <th>Belum Kompeten</th>
                   <th>No UJK</th>
-                  <th>Aksi</th>
                 </tr>
               </thead>
               <tbody id="kegiatanBody"></tbody>
@@ -794,57 +753,6 @@
     </main>
   </div>
 
-  <!-- MODAL TAMBAH / EDIT KEGIATAN -->
-  <div class="modal-bg" id="formModal">
-    <div class="modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3 style="margin:0;color:#072c54;" id="modalTitle">Tambah Kegiatan UJK</h3>
-        <button type="button" class="btn btn-sm" id="closeModalBtn">✕</button>
-      </div>
-      <form id="dataForm">
-        <input type="hidden" id="editRowId" />
-        <div class="form-grid">
-          <div class="f-field">
-            <label for="inSkema">Skema Uji *</label>
-            <input type="text" id="inSkema" required placeholder="Contoh: Teknisi AC Residential" />
-          </div>
-          <div class="f-field">
-            <label for="inTanggal">Tanggal UJK *</label>
-            <input type="date" id="inTanggal" required />
-          </div>
-          <div class="f-field">
-            <label for="inAsesor1">Nama Asesor 1 *</label>
-            <input type="text" id="inAsesor1" required placeholder="Nama asesor 1" />
-          </div>
-          <div class="f-field">
-            <label for="inAsesor2">Nama Asesor 2</label>
-            <input type="text" id="inAsesor2" placeholder="Kosongkan jika tidak ada" />
-          </div>
-          <div class="f-field">
-            <label for="inTuk">TUK *</label>
-            <input type="text" id="inTuk" required placeholder="Contoh: TUK Sewaktu Refrigerasi BPVP Ternate" />
-          </div>
-          <div class="f-field">
-            <label for="inNoUjk">No UJK *</label>
-            <input type="text" id="inNoUjk" required placeholder="Contoh: A001" />
-          </div>
-          <div class="f-field">
-            <label for="inKompeten">Kompeten *</label>
-            <input type="number" id="inKompeten" min="0" value="0" required />
-          </div>
-          <div class="f-field">
-            <label for="inBelum">Belum Kompeten *</label>
-            <input type="number" id="inBelum" min="0" value="0" required />
-          </div>
-        </div>
-        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
-          <button type="button" class="btn" id="cancelModalBtn">Batal</button>
-          <button type="submit" class="btn btn-primary">Simpan</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <script>
     const STORAGE_KEY = "silsp_ternate_kegiatan_ujk_v2";
     const BULAN_LABELS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
@@ -869,10 +777,6 @@
       } catch {
         return structuredClone(initialData);
       }
-    }
-
-    function setRows(rows) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
     }
 
     function esc(v) {
@@ -1026,10 +930,6 @@
           <td>${Number(r.kompeten || 0)}</td>
           <td>${Number(r.belum || 0)}</td>
           <td>${esc(r.noUjk)}</td>
-          <td>
-            <button type="button" class="btn btn-sm" onclick="openEdit('${esc(r.id)}')">Edit</button>
-            <button type="button" class="btn btn-sm btn-danger" onclick="hapusRow('${esc(r.id)}')">Hapus</button>
-          </td>
         </tr>
       `).join("");
 
@@ -1080,68 +980,6 @@
     document.getElementById("tahunSelect").addEventListener("change", renderAll);
     document.getElementById("indikatorSelect").addEventListener("change", renderAll);
     document.getElementById("searchKegiatan").addEventListener("input", renderAll);
-
-    const modal = document.getElementById("formModal");
-    function closeModal() { modal.classList.remove("open"); }
-
-    document.getElementById("openTambahBtn").addEventListener("click", () => {
-      document.getElementById("dataForm").reset();
-      document.getElementById("editRowId").value = "";
-      document.getElementById("inTanggal").value = "2026-12-09";
-      document.getElementById("modalTitle").textContent = "Tambah Kegiatan UJK";
-      modal.classList.add("open");
-    });
-
-    window.openEdit = function(id) {
-      const item = getRows().find(r => r.id === id);
-      if (!item) return;
-      document.getElementById("editRowId").value = item.id;
-      document.getElementById("inSkema").value = item.skema || "";
-      document.getElementById("inTanggal").value = toIsoDate(item.tanggal) || "";
-      document.getElementById("inAsesor1").value = item.asesor1 || "";
-      document.getElementById("inAsesor2").value = item.asesor2 || "";
-      document.getElementById("inTuk").value = item.tuk || "";
-      document.getElementById("inNoUjk").value = item.noUjk || "";
-      document.getElementById("inKompeten").value = item.kompeten ?? 0;
-      document.getElementById("inBelum").value = item.belum ?? 0;
-      document.getElementById("modalTitle").textContent = "Edit Kegiatan UJK";
-      modal.classList.add("open");
-    };
-
-    window.hapusRow = function(id) {
-      if (!confirm("Hapus kegiatan UJK ini?")) return;
-      setRows(getRows().filter(r => r.id !== id));
-      renderAll();
-    };
-
-    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
-    document.getElementById("cancelModalBtn").addEventListener("click", closeModal);
-
-    document.getElementById("dataForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const editId = document.getElementById("editRowId").value;
-      const rows = getRows();
-      const payload = {
-        id: editId || String(Date.now()),
-        skema: document.getElementById("inSkema").value.trim(),
-        tanggal: toIsoDate(document.getElementById("inTanggal").value),
-        asesor1: document.getElementById("inAsesor1").value.trim(),
-        asesor2: document.getElementById("inAsesor2").value.trim(),
-        tuk: document.getElementById("inTuk").value.trim(),
-        noUjk: document.getElementById("inNoUjk").value.trim().toUpperCase(),
-        kompeten: Number(document.getElementById("inKompeten").value || 0),
-        belum: Number(document.getElementById("inBelum").value || 0)
-      };
-      if (editId) {
-        const idx = rows.findIndex(r => r.id === editId);
-        if (idx !== -1) rows[idx] = payload;
-      } else {
-        rows.push(payload);
-      }
-      setRows(rows);
-      closeModal();
-      renderAll();
-    });
 
     document.getElementById("btnExcel").addEventListener("click", () => {
       if (typeof XLSX === "undefined") return;
