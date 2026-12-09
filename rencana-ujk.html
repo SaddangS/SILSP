@@ -328,11 +328,10 @@
       background: #ffffff;
     }
 
-    /* Tinggi ~5 baris data dengan scroll internal untuk tabel master */
     .table-scroll-5 {
       width: 100%;
       overflow: auto;
-      max-height: 228px;
+      max-height: 238px;
       border: 1px solid var(--border);
       border-radius: 10px;
       background: #ffffff;
@@ -381,7 +380,6 @@
       gap: 18px;
     }
 
-    /* Program & Skema berdampingan */
     .grid-master-tables {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -618,19 +616,22 @@
       <div class="card">
         <h2>Master Data</h2>
         <p style="margin:0 0 14px; font-size:0.86rem; color:var(--muted);">
-          Daftar master utama tersimpan lokal di browser. Program, skema, dan asesor dapat ditambahkan melalui formulir berikut.
+          Daftar master utama tersimpan lokal di browser. Anda dapat menambah, mengubah (Edit), atau menghapus (Hapus) data program, skema, dan asesor.
         </p>
 
         <div class="grid-master">
           <div>
             <div class="field">
-              <label for="newProgram">Tambah Program Pelatihan</label>
+              <label for="newProgram" id="programFormLabel">Tambah Program Pelatihan</label>
               <input type="text" id="newProgram" placeholder="Nama program pelatihan" />
             </div>
-            <button type="button" class="btn btn-primary" id="addProgramBtn" style="width:100%;">Tambah Program Pelatihan</button>
+            <div class="form-actions" style="margin-top:0;">
+              <button type="button" class="btn btn-primary" id="addProgramBtn" style="flex:1;">Tambah Program Pelatihan</button>
+              <button type="button" class="btn" id="cancelProgramBtn" style="display:none;">Batal</button>
+            </div>
 
             <div class="field" style="margin-top:16px;">
-              <label for="newAsesorNama">Tambah Asesor</label>
+              <label for="newAsesorNama" id="asesorFormLabel">Tambah Asesor</label>
               <input type="text" id="newAsesorNama" placeholder="Nama lengkap asesor" />
             </div>
             <div class="field">
@@ -639,22 +640,27 @@
             <div class="field">
               <input type="text" id="newAsesorBidang" placeholder="Bidang kompetensi (opsional)" />
             </div>
-            <button type="button" class="btn btn-primary" id="addAsesorBtn" style="width:100%;">Tambah Asesor</button>
+            <div class="form-actions" style="margin-top:0;">
+              <button type="button" class="btn btn-primary" id="addAsesorBtn" style="flex:1;">Tambah Asesor</button>
+              <button type="button" class="btn" id="cancelAsesorBtn" style="display:none;">Batal</button>
+            </div>
           </div>
 
           <div>
             <div class="field">
-              <label for="newSkema">Tambah Skema</label>
+              <label for="newSkema" id="skemaFormLabel">Tambah Skema</label>
               <input type="text" id="newSkema" placeholder="Nama skema sertifikasi" />
             </div>
-            <button type="button" class="btn btn-primary" id="addSkemaBtn" style="width:100%;">Tambah Skema</button>
+            <div class="form-actions" style="margin-top:0;">
+              <button type="button" class="btn btn-primary" id="addSkemaBtn" style="flex:1;">Tambah Skema</button>
+              <button type="button" class="btn" id="cancelSkemaBtn" style="display:none;">Batal</button>
+            </div>
           </div>
         </div>
 
         <div class="stats-row" id="masterStats"></div>
       </div>
 
-      <!-- Program & Skema Berdampingan (~5 baris + scroll) -->
       <div class="grid-master-tables">
         <div class="card">
           <h2>Daftar Master Program Pelatihan</h2>
@@ -662,8 +668,9 @@
             <table>
               <thead>
                 <tr>
-                  <th style="width:64px;">No</th>
+                  <th style="width:60px;">No</th>
                   <th>Nama Program Pelatihan</th>
+                  <th style="width:125px;">Aksi</th>
                 </tr>
               </thead>
               <tbody id="masterProgramBody"></tbody>
@@ -677,8 +684,9 @@
             <table>
               <thead>
                 <tr>
-                  <th style="width:64px;">No</th>
+                  <th style="width:60px;">No</th>
                   <th>Nama Skema</th>
+                  <th style="width:125px;">Aksi</th>
                 </tr>
               </thead>
               <tbody id="masterSkemaBody"></tbody>
@@ -687,17 +695,17 @@
         </div>
       </div>
 
-      <!-- Data Asesor di Bawah (~5 baris + scroll) -->
       <div class="card" style="margin-top:18px;">
         <h2>Daftar Master Asesor</h2>
         <div class="table-scroll-5">
           <table>
             <thead>
               <tr>
-                <th style="width:64px;">No</th>
+                <th style="width:60px;">No</th>
                 <th>Nama Asesor</th>
                 <th>No. Registrasi</th>
                 <th>Bidang Kompetensi</th>
+                <th style="width:125px;">Aksi</th>
               </tr>
             </thead>
             <tbody id="masterAsesorBody"></tbody>
@@ -731,6 +739,10 @@
   <script>
     const KEY_MASTER = "silsp_ternate_master_v3";
     const KEY_KEGIATAN = "silsp_ternate_kegiatan_v3";
+
+    let editProgramIndex = null;
+    let editSkemaIndex = null;
+    let editAsesorIndex = null;
 
     const defaultMaster = {
       "programs": [
@@ -1028,6 +1040,13 @@
       const a1Sel = document.getElementById("asesor1Select");
       const a2Sel = document.getElementById("asesor2Select");
 
+      const prevProg = progSel.value;
+      const prevPel = pelSel.value;
+      const prevJen = jenSel.value;
+      const prevSkm = skmSel.value;
+      const prevA1 = a1Sel.value;
+      const prevA2 = a2Sel.value;
+
       progSel.innerHTML = `<option value="">Pilih...</option>` + m.programs.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
       pelSel.innerHTML = `<option value="">Pilih...</option>` + m.pelaksana.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
       jenSel.innerHTML = `<option value="">Pilih...</option>` + m.jenis.map(j => `<option value="${esc(j)}">${esc(j)}</option>`).join("");
@@ -1036,6 +1055,16 @@
       const asesorOpts = `<option value="">Pilih asesor</option>` + m.asesor.map(a => `<option value="${esc(a.nama)}" data-noreg="${esc(a.noreg)}">${esc(a.nama)}</option>`).join("");
       a1Sel.innerHTML = asesorOpts;
       a2Sel.innerHTML = asesorOpts;
+
+      if (m.programs.includes(prevProg)) progSel.value = prevProg;
+      if (m.pelaksana.includes(prevPel)) pelSel.value = prevPel;
+      if (m.jenis.includes(prevJen)) jenSel.value = prevJen;
+      if (m.skema.includes(prevSkm)) skmSel.value = prevSkm;
+      if (m.asesor.some(a => a.nama === prevA1)) a1Sel.value = prevA1;
+      if (m.asesor.some(a => a.nama === prevA2)) a2Sel.value = prevA2;
+
+      a1Sel.dispatchEvent(new Event("change"));
+      a2Sel.dispatchEvent(new Event("change"));
     }
 
     function renderKegiatan() {
@@ -1106,6 +1135,7 @@
     };
 
     window.hapusKegiatan = function(id) {
+      if (!confirm("Hapus data kegiatan UJK ini?")) return;
       const updated = loadKegiatan().filter(r => r.id !== id);
       saveKegiatan(updated);
       renderKegiatan();
@@ -1122,6 +1152,107 @@
       delete document.getElementById("kelulusan").dataset.manual;
     }
 
+    function resetProgramForm() {
+      editProgramIndex = null;
+      document.getElementById("newProgram").value = "";
+      document.getElementById("programFormLabel").textContent = "Tambah Program Pelatihan";
+      document.getElementById("addProgramBtn").textContent = "Tambah Program Pelatihan";
+      document.getElementById("cancelProgramBtn").style.display = "none";
+    }
+
+    function resetSkemaForm() {
+      editSkemaIndex = null;
+      document.getElementById("newSkema").value = "";
+      document.getElementById("skemaFormLabel").textContent = "Tambah Skema";
+      document.getElementById("addSkemaBtn").textContent = "Tambah Skema";
+      document.getElementById("cancelSkemaBtn").style.display = "none";
+    }
+
+    function resetAsesorForm() {
+      editAsesorIndex = null;
+      document.getElementById("newAsesorNama").value = "";
+      document.getElementById("newAsesorNoreg").value = "";
+      document.getElementById("newAsesorBidang").value = "";
+      document.getElementById("asesorFormLabel").textContent = "Tambah Asesor";
+      document.getElementById("addAsesorBtn").textContent = "Tambah Asesor";
+      document.getElementById("cancelAsesorBtn").style.display = "none";
+    }
+
+    window.editMasterProgram = function(idx) {
+      const m = loadMaster();
+      const item = m.programs[idx];
+      if (item === undefined) return;
+      editProgramIndex = idx;
+      document.getElementById("newProgram").value = item;
+      document.getElementById("programFormLabel").textContent = "Edit Program Pelatihan";
+      document.getElementById("addProgramBtn").textContent = "Simpan Perubahan Program";
+      document.getElementById("cancelProgramBtn").style.display = "inline-block";
+      document.getElementById("newProgram").focus();
+    };
+
+    window.hapusMasterProgram = function(idx) {
+      const m = loadMaster();
+      const target = m.programs[idx];
+      if (target === undefined) return;
+      if (!confirm(`Hapus program "${target}"?`)) return;
+      m.programs.splice(idx, 1);
+      saveMaster(m);
+      if (editProgramIndex === idx) resetProgramForm();
+      populateSelects();
+      renderMaster();
+    };
+
+    window.editMasterSkema = function(idx) {
+      const m = loadMaster();
+      const item = m.skema[idx];
+      if (item === undefined) return;
+      editSkemaIndex = idx;
+      document.getElementById("newSkema").value = item;
+      document.getElementById("skemaFormLabel").textContent = "Edit Skema";
+      document.getElementById("addSkemaBtn").textContent = "Simpan Perubahan Skema";
+      document.getElementById("cancelSkemaBtn").style.display = "inline-block";
+      document.getElementById("newSkema").focus();
+    };
+
+    window.hapusMasterSkema = function(idx) {
+      const m = loadMaster();
+      const target = m.skema[idx];
+      if (target === undefined) return;
+      if (!confirm(`Hapus skema "${target}"?`)) return;
+      m.skema.splice(idx, 1);
+      saveMaster(m);
+      if (editSkemaIndex === idx) resetSkemaForm();
+      populateSelects();
+      renderMaster();
+    };
+
+    window.editMasterAsesor = function(idx) {
+      const m = loadMaster();
+      const item = m.asesor[idx];
+      if (!item) return;
+      editAsesorIndex = idx;
+      document.getElementById("newAsesorNama").value = item.nama || "";
+      document.getElementById("newAsesorNoreg").value = item.noreg || "";
+      document.getElementById("newAsesorBidang").value = item.bidang || "";
+      document.getElementById("asesorFormLabel").textContent = "Edit Asesor";
+      document.getElementById("addAsesorBtn").textContent = "Simpan Perubahan Asesor";
+      document.getElementById("cancelAsesorBtn").style.display = "inline-block";
+      document.getElementById("newAsesorNama").focus();
+    };
+
+    window.hapusMasterAsesor = function(idx) {
+      const m = loadMaster();
+      const target = m.asesor[idx];
+      if (!target) return;
+      if (!confirm(`Hapus asesor "${target.nama}"?`)) return;
+      m.asesor.splice(idx, 1);
+      saveMaster(m);
+      if (editAsesorIndex === idx) resetAsesorForm();
+      populateSelects();
+      renderMaster();
+      renderRekap();
+    };
+
     function renderMaster() {
       const m = loadMaster();
       document.getElementById("masterStats").innerHTML = `
@@ -1132,10 +1263,28 @@
         <span class="chip">Asesor: ${m.asesor.length}</span>
       `;
       document.getElementById("masterProgramBody").innerHTML = m.programs.map((p, idx) => `
-        <tr><td>${idx + 1}</td><td>${esc(p)}</td></tr>
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${esc(p)}</td>
+          <td>
+            <div class="aksi-group">
+              <button type="button" class="btn btn-sm" onclick="editMasterProgram(${idx})">Edit</button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="hapusMasterProgram(${idx})">Hapus</button>
+            </div>
+          </td>
+        </tr>
       `).join("");
       document.getElementById("masterSkemaBody").innerHTML = m.skema.map((s, idx) => `
-        <tr><td>${idx + 1}</td><td>${esc(s)}</td></tr>
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${esc(s)}</td>
+          <td>
+            <div class="aksi-group">
+              <button type="button" class="btn btn-sm" onclick="editMasterSkema(${idx})">Edit</button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="hapusMasterSkema(${idx})">Hapus</button>
+            </div>
+          </td>
+        </tr>
       `).join("");
       document.getElementById("masterAsesorBody").innerHTML = m.asesor.map((a, idx) => `
         <tr>
@@ -1143,6 +1292,12 @@
           <td>${esc(a.nama)}</td>
           <td>${esc(a.noreg || "-")}</td>
           <td>${esc(a.bidang || "-")}</td>
+          <td>
+            <div class="aksi-group">
+              <button type="button" class="btn btn-sm" onclick="editMasterAsesor(${idx})">Edit</button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="hapusMasterAsesor(${idx})">Hapus</button>
+            </div>
+          </td>
         </tr>
       `).join("");
     }
@@ -1274,23 +1429,43 @@
       const val = document.getElementById("newProgram").value.trim();
       if (!val) return;
       const m = loadMaster();
-      m.programs.unshift(val);
+      if (editProgramIndex !== null && m.programs[editProgramIndex] !== undefined) {
+        const oldVal = m.programs[editProgramIndex];
+        m.programs[editProgramIndex] = val;
+        const kegiatan = loadKegiatan().map(k => k.program === oldVal ? { ...k, program: val } : k);
+        saveKegiatan(kegiatan);
+      } else {
+        m.programs.unshift(val);
+      }
       saveMaster(m);
-      document.getElementById("newProgram").value = "";
+      resetProgramForm();
       populateSelects();
       renderMaster();
+      renderKegiatan();
     });
+
+    document.getElementById("cancelProgramBtn").addEventListener("click", resetProgramForm);
 
     document.getElementById("addSkemaBtn").addEventListener("click", () => {
       const val = document.getElementById("newSkema").value.trim();
       if (!val) return;
       const m = loadMaster();
-      m.skema.unshift(val);
+      if (editSkemaIndex !== null && m.skema[editSkemaIndex] !== undefined) {
+        const oldVal = m.skema[editSkemaIndex];
+        m.skema[editSkemaIndex] = val;
+        const kegiatan = loadKegiatan().map(k => k.skema === oldVal ? { ...k, skema: val } : k);
+        saveKegiatan(kegiatan);
+      } else {
+        m.skema.unshift(val);
+      }
       saveMaster(m);
-      document.getElementById("newSkema").value = "";
+      resetSkemaForm();
       populateSelects();
       renderMaster();
+      renderKegiatan();
     });
+
+    document.getElementById("cancelSkemaBtn").addEventListener("click", resetSkemaForm);
 
     document.getElementById("addAsesorBtn").addEventListener("click", () => {
       const nama = document.getElementById("newAsesorNama").value.trim();
@@ -1298,14 +1473,27 @@
       const noreg = document.getElementById("newAsesorNoreg").value.trim();
       const bidang = document.getElementById("newAsesorBidang").value.trim();
       const m = loadMaster();
-      m.asesor.unshift({ nama, noreg, bidang });
+      if (editAsesorIndex !== null && m.asesor[editAsesorIndex] !== undefined) {
+        const oldNama = m.asesor[editAsesorIndex].nama;
+        m.asesor[editAsesorIndex] = { nama, noreg, bidang };
+        const kegiatan = loadKegiatan().map(k => ({
+          ...k,
+          asesor1: k.asesor1 === oldNama ? nama : k.asesor1,
+          asesor2: k.asesor2 === oldNama ? nama : k.asesor2
+        }));
+        saveKegiatan(kegiatan);
+      } else {
+        m.asesor.unshift({ nama, noreg, bidang });
+      }
       saveMaster(m);
-      document.getElementById("newAsesorNama").value = "";
-      document.getElementById("newAsesorNoreg").value = "";
-      document.getElementById("newAsesorBidang").value = "";
+      resetAsesorForm();
       populateSelects();
       renderMaster();
+      renderKegiatan();
+      renderRekap();
     });
+
+    document.getElementById("cancelAsesorBtn").addEventListener("click", resetAsesorForm);
 
     populateSelects();
     renderKegiatan();
