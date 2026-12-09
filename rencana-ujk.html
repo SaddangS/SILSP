@@ -100,7 +100,7 @@
     }
 
     .container {
-      max-width: 1440px;
+      max-width: 1520px;
       margin: 18px auto;
       padding: 0 20px 36px;
     }
@@ -110,12 +110,12 @@
 
     .grid-kegiatan {
       display: grid;
-      grid-template-columns: 390px 1fr;
+      grid-template-columns: 380px 1fr;
       gap: 18px;
       align-items: start;
     }
 
-    @media (max-width: 980px) {
+    @media (max-width: 1020px) {
       .grid-kegiatan { grid-template-columns: 1fr; }
     }
 
@@ -149,6 +149,12 @@
       border-top: none;
     }
 
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
     .field { margin-bottom: 11px; }
 
     .field label {
@@ -165,7 +171,7 @@
       padding: 8px 10px;
       border: 1px solid var(--border);
       border-radius: 6px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-family: inherit;
       background: #fff;
       color: var(--text);
@@ -182,9 +188,9 @@
       border: 1px solid var(--border);
       background: #f8fafc;
       color: var(--text);
-      padding: 8px 12px;
+      padding: 7px 12px;
       border-radius: 6px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -198,6 +204,19 @@
     }
 
     .btn-primary:hover { background: var(--blue-hover); }
+
+    .btn-sm {
+      padding: 4px 8px;
+      font-size: 0.76rem;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    .btn-danger:hover { background: #fecaca; }
 
     .form-actions {
       display: flex;
@@ -222,7 +241,7 @@
 
     .search-box {
       width: 100%;
-      max-width: 340px;
+      max-width: 360px;
       padding: 8px 11px;
       border: 1px solid var(--border);
       border-radius: 6px;
@@ -232,7 +251,7 @@
 
     .table-scroll {
       overflow-x: auto;
-      max-height: 440px;
+      max-height: 520px;
       border: 1px solid var(--border);
       border-radius: 8px;
     }
@@ -240,11 +259,11 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
 
     th, td {
-      padding: 9px 10px;
+      padding: 8px 10px;
       border-bottom: 1px solid #e6ecf2;
       text-align: left;
       white-space: nowrap;
@@ -257,6 +276,11 @@
       color: #334155;
       font-weight: 700;
       z-index: 1;
+    }
+
+    .aksi-group {
+      display: flex;
+      gap: 5px;
     }
 
     .hint {
@@ -292,9 +316,10 @@
     }
 
     @media print {
-      .topbar, .nav-tabs, .form-actions, .db-controls, .search-box, .hint, .btn-portal { display: none !important; }
+      .topbar, .nav-tabs, .form-actions, .db-controls, .search-box, .hint, .btn-portal, .col-aksi { display: none !important; }
       body { background: #fff; }
       .card { box-shadow: none; border: 1px solid #ccc; }
+      .table-scroll { max-height: none; overflow: visible; }
     }
   </style>
 </head>
@@ -303,7 +328,7 @@
   <header class="topbar">
     <div>
       <h1>Database Pelatihan dan Uji Kompetensi</h1>
-      <p class="sub">LSP BPVP Ternate · Versi 1.0 · Tanpa Login Aplikasi</p>
+      <p class="sub">LSP BPVP Ternate · Versi 1.0 · Struktur Data Base Rencana UJK</p>
     </div>
     <div class="topbar-right">
       <span>Mode Lokal (Browser)</span>
@@ -322,13 +347,15 @@
     <section id="tab-kegiatan" class="tab-panel active">
       <div class="grid-kegiatan">
         <div class="card">
-          <h2>Input Kegiatan UJK</h2>
+          <h2 id="formTitle">Input Kegiatan UJK</h2>
           <form id="kegiatanForm">
+            <input type="hidden" id="editId" />
+
             <div class="section-label">A. Informasi Program Pelatihan</div>
 
             <div class="field">
-              <label for="noProgram">Nomor Program Pelatihan</label>
-              <input type="text" id="noProgram" placeholder="Isi nomor program secara bebas (manual)" />
+              <label for="nomorProgram">Nomor Program</label>
+              <input type="text" id="nomorProgram" placeholder="Isi nomor program secara bebas (manual)" />
             </div>
 
             <div class="field">
@@ -346,26 +373,16 @@
             </div>
 
             <div class="field">
-              <label for="jenisSelect">Jenis Pelatihan *</label>
+              <label for="jenisSelect">Jenis *</label>
               <select id="jenisSelect" required>
                 <option value="">Pilih...</option>
               </select>
             </div>
 
-            <div class="field">
-              <label for="tglMulaiPelatihan">Tanggal Mulai Pelatihan</label>
-              <input type="date" id="tglMulaiPelatihan" />
-            </div>
-
-            <div class="field">
-              <label for="tglSelesaiPelatihan">Tanggal Selesai Pelatihan</label>
-              <input type="date" id="tglSelesaiPelatihan" />
-            </div>
-
             <div class="section-label">B. Informasi Kegiatan UJK</div>
 
             <div class="field">
-              <label for="statusUjk">Status UJK *</label>
+              <label for="statusUjk">Status *</label>
               <select id="statusUjk" required>
                 <option value="">Pilih status</option>
                 <option value="Terjadwal">Terjadwal</option>
@@ -375,66 +392,72 @@
             </div>
 
             <div class="field">
-              <label for="keteranganUjk">Keterangan UJK (Opsional)</label>
+              <label for="keteranganUjk">Keterangan UJK</label>
               <input type="text" id="keteranganUjk" placeholder="Tambahkan keterangan jika diperlukan" />
             </div>
 
             <div class="field">
               <label for="noUjk">No. UJK</label>
               <div class="input-group">
-                <input type="text" id="noUjk" placeholder="Contoh A00" />
+                <input type="text" id="noUjk" placeholder="Contoh UJK-001" />
                 <button type="button" class="btn" id="buatNoBtn">Buat No.</button>
               </div>
             </div>
 
             <div class="field">
               <label for="lokasiUjk">Lokasi UJK</label>
-              <input type="text" id="lokasiUjk" placeholder="Masukkan lokasi pelaksanaan UJK" />
+              <input type="text" id="lokasiUjk" placeholder="Masukkan lokasi / TUK pelaksanaan UJK" />
             </div>
 
             <div class="field">
-              <label for="skemaSelect">Skema UJK</label>
+              <label for="skemaSelect">Skema</label>
               <select id="skemaSelect">
                 <option value="">Pilih skema UJK</option>
               </select>
             </div>
 
             <div class="field">
-              <label for="tglMulaiUjk">Tanggal Mulai UJK</label>
-              <input type="date" id="tglMulaiUjk" />
-            </div>
-
-            <div class="field">
-              <label for="tglSelesaiUjk">Tanggal Selesai UJK</label>
-              <input type="date" id="tglSelesaiUjk" />
-            </div>
-
-            <div class="field">
-              <label for="jumlahPeserta">Jumlah Peserta/Asesi</label>
+              <label for="jumlahPeserta">Jumlah Peserta</label>
               <input type="number" id="jumlahPeserta" min="0" value="0" />
             </div>
 
-            <div class="section-label">C. Penugasan Asesor</div>
+            <div class="section-label">C. Penugasan Asesor &amp; Hasil Uji</div>
 
             <div class="field">
-              <label for="asesor1Select">Nama Asesor 1</label>
+              <label for="asesor1Select">Asesor 1</label>
               <select id="asesor1Select">
                 <option value="">Pilih asesor 1</option>
               </select>
-              <input type="text" id="noregAsesor1" placeholder="Nomor registrasi otomatis" readonly style="margin-top:6px; background:#f8fafc;" />
+              <input type="text" id="noregAsesor1" placeholder="Nomor registrasi asesor 1" readonly style="margin-top:6px; background:#f8fafc;" />
             </div>
 
             <div class="field">
-              <label for="asesor2Select">Nama Asesor 2</label>
+              <label for="asesor2Select">Asesor 2</label>
               <select id="asesor2Select">
                 <option value="">Pilih asesor 2</option>
               </select>
-              <input type="text" id="noregAsesor2" placeholder="Nomor registrasi otomatis" readonly style="margin-top:6px; background:#f8fafc;" />
+              <input type="text" id="noregAsesor2" placeholder="Nomor registrasi asesor 2" readonly style="margin-top:6px; background:#f8fafc;" />
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="kompeten">Kompeten</label>
+                <input type="number" id="kompeten" min="0" value="0" />
+              </div>
+              <div class="field">
+                <label for="belumKompeten">Belum Kompeten</label>
+                <input type="number" id="belumKompeten" min="0" value="0" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="kelulusan">Kelulusan</label>
+              <input type="text" id="kelulusan" placeholder="Otomatis terhitung atau isi manual" />
             </div>
 
             <div class="form-actions">
-              <button type="submit" class="btn btn-primary">Simpan Data</button>
-              <button type="reset" class="btn" id="bersihkanBtn">Bersihkan Form</button>
+              <button type="submit" class="btn btn-primary" id="simpanBtn">Simpan Data</button>
+              <button type="button" class="btn" id="bersihkanBtn">Bersihkan Form</button>
             </div>
           </form>
         </div>
@@ -449,7 +472,7 @@
             </div>
           </div>
 
-          <input type="search" id="cariKegiatan" class="search-box" placeholder="Cari program, No. UJK, asesor, skema..." />
+          <input type="search" id="cariKegiatan" class="search-box" placeholder="Cari program, No. UJK, lokasi, skema, asesor..." />
 
           <div class="table-scroll">
             <table>
@@ -461,18 +484,24 @@
                   <th>Pelaksana</th>
                   <th>Jenis</th>
                   <th>Status</th>
+                  <th>Keterangan UJK</th>
                   <th>No. UJK</th>
-                  <th>Skema UJK</th>
-                  <th>Peserta</th>
+                  <th>Lokasi UJK</th>
+                  <th>Skema</th>
+                  <th>Jumlah Peserta</th>
                   <th>Asesor 1</th>
-                  <th>Keterangan</th>
+                  <th>Asesor 2</th>
+                  <th>Kompeten</th>
+                  <th>Belum Kompeten</th>
+                  <th>Kelulusan</th>
+                  <th class="col-aksi">Aksi</th>
                 </tr>
               </thead>
               <tbody id="kegiatanBody"></tbody>
             </table>
           </div>
 
-          <p class="hint">Data tersimpan otomatis di penyimpanan lokal browser perangkat Anda.</p>
+          <p class="hint">Kolom tabel disusun sesuai struktur 17 kolom pada <em>Data Base Rencana UJK.xlsx</em> dan tersimpan lokal di browser.</p>
         </div>
       </div>
     </section>
@@ -508,7 +537,7 @@
 
           <div>
             <div class="field">
-              <label for="newSkema">Tambah Skema UJK</label>
+              <label for="newSkema">Tambah Skema</label>
               <input type="text" id="newSkema" placeholder="Nama skema sertifikasi" />
             </div>
             <button type="button" class="btn btn-primary" id="addSkemaBtn" style="width:100%;">Tambah Skema</button>
@@ -557,8 +586,8 @@
   </main>
 
   <script>
-    const KEY_MASTER = "silsp_ternate_master_v1";
-    const KEY_KEGIATAN = "silsp_ternate_kegiatan_v1";
+    const KEY_MASTER = "silsp_ternate_master_v2";
+    const KEY_KEGIATAN = "silsp_ternate_kegiatan_v2";
 
     const defaultMaster = {
       programs: [
@@ -601,28 +630,40 @@
 
     const defaultKegiatan = [
       {
-        noProgram: "001p",
+        id: "seed-1",
+        nomorProgram: "001p",
         program: "Bahasa Jepang Dasar: Penulisan Hiragana, Katakana, dan Percakapan Sehari-hari",
         pelaksana: "BPVP Ternate",
         jenis: "Institusional",
         status: "Selesai UJK",
+        keteranganUjk: "",
         noUjk: "UJK-001",
+        lokasiUjk: "TUK BPVP Ternate",
         skema: "Skema Sertifikasi Okupasi Teknisi Elektronika",
-        peserta: 16,
+        jumlahPeserta: 16,
         asesor1: "Asesor 1 - BPVP Ternate",
-        keterangan: ""
+        asesor2: "",
+        kompeten: 16,
+        belumKompeten: 0,
+        kelulusan: "100%"
       },
       {
-        noProgram: "2",
+        id: "seed-2",
+        nomorProgram: "2",
         program: "Bahasa Jepang Dasar: Penulisan Hiragana, Katakana, dan Percakapan Sehari-hari",
         pelaksana: "BPVP Ternate",
         jenis: "TMT",
         status: "Tidak UJK",
+        keteranganUjk: "Angkatan berjalan",
         noUjk: "-",
+        lokasiUjk: "-",
         skema: "-",
-        peserta: 0,
+        jumlahPeserta: 0,
         asesor1: "-",
-        keterangan: "Angkatan berjalan"
+        asesor2: "",
+        kompeten: 0,
+        belumKompeten: 0,
+        kelulusan: "-"
       }
     ];
 
@@ -658,6 +699,19 @@
         .replace(/"/g, "&quot;");
     }
 
+    function hitungKelulusanOtomatis() {
+      const k = Number(document.getElementById("kompeten").value || 0);
+      const bk = Number(document.getElementById("belumKompeten").value || 0);
+      const total = k + bk;
+      const kelulusanEl = document.getElementById("kelulusan");
+      if (total > 0 && !kelulusanEl.dataset.manual) {
+        const pct = ((k / total) * 100).toFixed(1).replace(/\.0$/, "");
+        kelulusanEl.value = `${pct}% (${k}/${total})`;
+      } else if (total === 0 && !kelulusanEl.dataset.manual) {
+        kelulusanEl.value = "";
+      }
+    }
+
     function populateSelects() {
       const m = loadMaster();
       const progSel = document.getElementById("programSelect");
@@ -684,24 +738,81 @@
       );
       const body = document.getElementById("kegiatanBody");
       if (!list.length) {
-        body.innerHTML = `<tr><td colspan="11" style="text-align:center; padding:20px; color:#64748b;">Tidak ada data kegiatan UJK.</td></tr>`;
+        body.innerHTML = `<tr><td colspan="17" style="text-align:center; padding:20px; color:#64748b;">Tidak ada data kegiatan UJK.</td></tr>`;
         return;
       }
+
       body.innerHTML = list.map((r, i) => `
         <tr>
           <td>${i + 1}</td>
-          <td>${esc(r.noProgram)}</td>
+          <td>${esc(r.nomorProgram)}</td>
           <td>${esc(r.program)}</td>
           <td>${esc(r.pelaksana)}</td>
           <td>${esc(r.jenis)}</td>
           <td>${esc(r.status)}</td>
+          <td>${esc(r.keteranganUjk)}</td>
           <td>${esc(r.noUjk)}</td>
+          <td>${esc(r.lokasiUjk)}</td>
           <td>${esc(r.skema)}</td>
-          <td>${esc(r.peserta)}</td>
+          <td>${esc(r.jumlahPeserta)}</td>
           <td>${esc(r.asesor1)}</td>
-          <td>${esc(r.keterangan)}</td>
+          <td>${esc(r.asesor2)}</td>
+          <td>${esc(r.kompeten)}</td>
+          <td>${esc(r.belumKompeten)}</td>
+          <td>${esc(r.kelulusan)}</td>
+          <td class="col-aksi">
+            <div class="aksi-group">
+              <button type="button" class="btn btn-sm" onclick="editKegiatan('${esc(r.id)}')">Edit</button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="hapusKegiatan('${esc(r.id)}')">Hapus</button>
+            </div>
+          </td>
         </tr>
       `).join("");
+    }
+
+    window.editKegiatan = function(id) {
+      const item = loadKegiatan().find(r => r.id === id);
+      if (!item) return;
+      document.getElementById("editId").value = item.id;
+      document.getElementById("formTitle").textContent = "Edit Kegiatan UJK";
+      document.getElementById("simpanBtn").textContent = "Perbarui Data";
+      document.getElementById("nomorProgram").value = item.nomorProgram === "-" ? "" : item.nomorProgram;
+      document.getElementById("programSelect").value = item.program || "";
+      document.getElementById("pelaksanaSelect").value = item.pelaksana || "";
+      document.getElementById("jenisSelect").value = item.jenis || "";
+      document.getElementById("statusUjk").value = item.status || "";
+      document.getElementById("keteranganUjk").value = item.keteranganUjk || "";
+      document.getElementById("noUjk").value = item.noUjk === "-" ? "" : item.noUjk;
+      document.getElementById("lokasiUjk").value = item.lokasiUjk === "-" ? "" : item.lokasiUjk;
+      document.getElementById("skemaSelect").value = item.skema === "-" ? "" : item.skema;
+      document.getElementById("jumlahPeserta").value = item.jumlahPeserta ?? 0;
+      document.getElementById("asesor1Select").value = item.asesor1 === "-" ? "" : (item.asesor1 || "");
+      document.getElementById("asesor2Select").value = item.asesor2 || "";
+      document.getElementById("kompeten").value = item.kompeten ?? 0;
+      document.getElementById("belumKompeten").value = item.belumKompeten ?? 0;
+      const kelEl = document.getElementById("kelulusan");
+      kelEl.value = item.kelulusan === "-" ? "" : (item.kelulusan || "");
+      kelEl.dataset.manual = kelEl.value ? "1" : "";
+      document.getElementById("asesor1Select").dispatchEvent(new Event("change"));
+      document.getElementById("asesor2Select").dispatchEvent(new Event("change"));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.hapusKegiatan = function(id) {
+      const updated = loadKegiatan().filter(r => r.id !== id);
+      saveKegiatan(updated);
+      renderKegiatan();
+      renderRekap();
+    };
+
+    function resetForm() {
+      document.getElementById("kegiatanForm").reset();
+      document.getElementById("editId").value = "";
+      document.getElementById("formTitle").textContent = "Input Kegiatan UJK";
+      document.getElementById("simpanBtn").textContent = "Simpan Data";
+      document.getElementById("noregAsesor1").value = "";
+      document.getElementById("noregAsesor2").value = "";
+      delete document.getElementById("kelulusan").dataset.manual;
     }
 
     function renderMaster() {
@@ -756,54 +867,87 @@
       document.getElementById("noregAsesor2").value = opt ? (opt.dataset.noreg || "") : "";
     });
 
+    document.getElementById("kompeten").addEventListener("input", hitungKelulusanOtomatis);
+    document.getElementById("belumKompeten").addEventListener("input", hitungKelulusanOtomatis);
+    document.getElementById("kelulusan").addEventListener("input", e => {
+      e.target.dataset.manual = e.target.value.trim() ? "1" : "";
+    });
+
     document.getElementById("buatNoBtn").addEventListener("click", () => {
       const n = String(loadKegiatan().length + 1).padStart(3, "0");
       document.getElementById("noUjk").value = `UJK-${n}`;
     });
 
+    document.getElementById("bersihkanBtn").addEventListener("click", resetForm);
+
     document.getElementById("kegiatanForm").addEventListener("submit", e => {
       e.preventDefault();
+      const editId = document.getElementById("editId").value;
       const list = loadKegiatan();
-      list.unshift({
-        noProgram: document.getElementById("noProgram").value.trim() || "-",
+
+      const payload = {
+        id: editId || String(Date.now()),
+        nomorProgram: document.getElementById("nomorProgram").value.trim() || "-",
         program: document.getElementById("programSelect").value,
         pelaksana: document.getElementById("pelaksanaSelect").value,
         jenis: document.getElementById("jenisSelect").value,
         status: document.getElementById("statusUjk").value,
+        keteranganUjk: document.getElementById("keteranganUjk").value.trim(),
         noUjk: document.getElementById("noUjk").value.trim() || "-",
+        lokasiUjk: document.getElementById("lokasiUjk").value.trim() || "-",
         skema: document.getElementById("skemaSelect").value || "-",
-        peserta: Number(document.getElementById("jumlahPeserta").value || 0),
+        jumlahPeserta: Number(document.getElementById("jumlahPeserta").value || 0),
         asesor1: document.getElementById("asesor1Select").value || "-",
         asesor2: document.getElementById("asesor2Select").value || "",
-        keterangan: document.getElementById("keteranganUjk").value.trim()
-      });
+        kompeten: Number(document.getElementById("kompeten").value || 0),
+        belumKompeten: Number(document.getElementById("belumKompeten").value || 0),
+        kelulusan: document.getElementById("kelulusan").value.trim() || "-"
+      };
+
+      if (editId) {
+        const idx = list.findIndex(r => r.id === editId);
+        if (idx !== -1) list[idx] = payload;
+      } else {
+        list.unshift(payload);
+      }
+
       saveKegiatan(list);
-      e.target.reset();
-      document.getElementById("noregAsesor1").value = "";
-      document.getElementById("noregAsesor2").value = "";
+      resetForm();
       renderKegiatan();
+      renderRekap();
     });
 
     document.getElementById("cariKegiatan").addEventListener("input", renderKegiatan);
     document.getElementById("muatUlangBtn").addEventListener("click", () => {
       populateSelects();
       renderKegiatan();
+      renderRekap();
     });
 
     document.getElementById("eksporCsvBtn").addEventListener("click", () => {
       const rows = loadKegiatan();
       if (!rows.length) return;
-      const headers = ["No Program", "Program Pelatihan", "Pelaksana", "Jenis", "Status", "No UJK", "Skema UJK", "Peserta", "Asesor 1", "Keterangan"];
+      const headers = [
+        "No", "Nomor Program", "Program Pelatihan", "Pelaksana", "Jenis",
+        "Status", "Keterangan UJK", "No. UJK", "Lokasi UJK", "Skema",
+        "Jumlah Peserta", "Asesor 1", "Asesor 2", "Kompeten",
+        "Belum Kompeten", "Kelulusan", "Aksi"
+      ];
       const csv = [
         headers.join(","),
-        ...rows.map(r => [r.noProgram, r.program, r.pelaksana, r.jenis, r.status, r.noUjk, r.skema, r.peserta, r.asesor1, r.keterangan]
-          .map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))
+        ...rows.map((r, i) => [
+          i + 1, r.nomorProgram, r.program, r.pelaksana, r.jenis,
+          r.status, r.keteranganUjk, r.noUjk, r.lokasiUjk, r.skema,
+          r.jumlahPeserta, r.asesor1, r.asesor2, r.kompeten,
+          r.belumKompeten, r.kelulusan, ""
+        ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))
       ].join("\n");
+
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "database-kegiatan-ujk-bpvp-ternate.csv";
+      a.download = "Data Base Rencana UJK.csv";
       a.click();
       URL.revokeObjectURL(url);
     });
