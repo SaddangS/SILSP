@@ -23,7 +23,6 @@
       --amber: #f2a900;
       --green: #169c46;
       --red: #e5484d;
-      --yellow: #e5a00d;
       --text: #12263f;
       --muted: #586d85;
     }
@@ -190,57 +189,53 @@
     .content { min-width: 0; }
 
     .page-head {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .page-head h2 {
       margin: 0;
-      font-size: 1.3rem;
+      font-size: 1.45rem;
       font-weight: 800;
       color: var(--navy-dark);
     }
 
     .page-head p {
-      margin: 0;
-      font-size: 0.82rem;
+      margin: 4px 0 0;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
-    /* Top Dashboard Row: Filter + 4 KPI Cards */
-    .dash-top-grid {
+    /* Top Row: Filter + 4 KPI Cards */
+    .top-stat-grid {
       display: grid;
-      grid-template-columns: 265px repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 10px;
+      grid-template-columns: 315px repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
       align-items: stretch;
     }
 
-    @media (max-width: 1240px) {
-      .dash-top-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 1260px) {
+      .top-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .filter-card { grid-column: 1 / -1; }
     }
 
     @media (max-width: 600px) {
-      .dash-top-grid { grid-template-columns: 1fr; }
+      .top-stat-grid { grid-template-columns: 1fr; }
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 16px;
+      border-radius: 16px;
+      padding: 16px 18px;
       box-shadow: 0 2px 10px rgba(11, 70, 130, 0.04);
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
-    .dash-top-grid .card { margin-bottom: 0; }
+    .top-stat-grid .card { margin-bottom: 0; }
 
     .filter-card {
-      padding: 10px 12px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -248,56 +243,68 @@
 
     .filter-title {
       text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--navy-dark);
-      margin: 0 0 6px;
+      margin: 0 0 10px;
     }
 
-    .date-row {
+    .filter-inputs-inline {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-bottom: 6px;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      align-items: end;
+    }
+
+    @media (max-width: 520px) {
+      .filter-inputs-inline {
+        grid-template-columns: 1fr;
+      }
     }
 
     .date-field label {
       display: block;
       text-align: center;
-      font-size: 0.68rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--muted);
-      margin-bottom: 2px;
+      margin-bottom: 4px;
     }
 
     .date-field input {
       width: 100%;
-      padding: 4px 6px;
+      padding: 7px 8px;
       border: 1px solid var(--border);
-      border-radius: 7px;
+      border-radius: 8px;
       font-family: inherit;
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       color: var(--text);
       background: #ffffff;
     }
 
     .btn-apply {
-      width: 100%;
       border: none;
       background: var(--blue);
       color: #ffffff;
-      padding: 6px 10px;
+      padding: 8px 13px;
       border-radius: 8px;
       font-family: inherit;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .btn-apply:hover { background: var(--blue-hover); }
 
+    .filter-hint {
+      margin: 8px 0 0;
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
     .kpi-box {
-      padding: 10px 12px;
+      padding: 14px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -305,36 +312,34 @@
       text-align: center;
     }
 
-    .kpi-icon { font-size: 0.92rem; margin-bottom: 2px; }
-    .kpi-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-    .kpi-num { font-size: 1.45rem; font-weight: 800; line-height: 1.05; color: var(--navy-dark); }
+    .kpi-icon { font-size: 1rem; margin-bottom: 6px; }
+    .kpi-label { font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .kpi-num { font-size: 1.65rem; font-weight: 800; line-height: 1.1; color: var(--navy-dark); }
     .kpi-num.green { color: var(--green); }
     .kpi-num.red { color: var(--red); }
 
-    /* Komposisi Hasil Uji */
-    .comp-card { padding: 10px 16px; }
-
+    /* Komposisi & Grafik */
     .sec-heading {
-      margin: 0 0 6px;
-      font-size: 0.92rem;
+      margin: 0 0 8px;
+      font-size: 0.98rem;
       font-weight: 800;
       color: var(--navy-dark);
     }
 
     .sec-sub {
-      margin: -2px 0 8px;
-      font-size: 0.78rem;
+      margin: -2px 0 10px;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
     .comp-bar {
       width: 100%;
-      height: 9px;
+      height: 10px;
       border-radius: 999px;
       background: #f3a4a6;
       overflow: hidden;
       display: flex;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .comp-fill-kompeten {
@@ -344,15 +349,9 @@
     }
 
     .comp-caption {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: #3b6998;
-    }
-
-    /* Chart Card */
-    .chart-card {
-      padding: 12px 16px 10px;
-      margin-bottom: 6px;
     }
 
     .chart-toolbar {
@@ -365,58 +364,63 @@
 
     .ctrl-group label {
       display: block;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--muted);
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .ctrl-select {
-      padding: 4px 8px;
+      padding: 5px 9px;
       border: 1px solid var(--border);
-      border-radius: 7px;
+      border-radius: 8px;
       font-family: inherit;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--text);
       background: #ffffff;
     }
 
     .ctrl-note {
-      font-size: 0.73rem;
+      font-size: 0.75rem;
       color: var(--muted);
       padding-bottom: 4px;
     }
 
     .chart-box {
       position: relative;
-      height: clamp(210px, 31vh, 300px);
+      height: clamp(220px, 32vh, 310px);
       width: 100%;
     }
 
     .chart-footer-note {
-      margin-top: 6px;
-      font-size: 0.72rem;
+      margin-top: 8px;
+      font-size: 0.74rem;
       color: #4f78a6;
     }
 
-    .live-footer {
-      font-size: 0.72rem;
-      color: #4f78a6;
-      padding-left: 4px;
-    }
-
-    /* Secondary Sub-Views */
-    .sub-view { display: none; }
-    .sub-view.active { display: block; }
-
-    .toolbar-row {
+    /* Tabel Kegiatan UJK */
+    .list-head-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
       margin-bottom: 12px;
+    }
+
+    .list-head-row h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    .list-tools {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
     }
 
     .btn {
@@ -426,7 +430,7 @@
       padding: 7px 12px;
       border-radius: 8px;
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -434,20 +438,46 @@
     .btn:hover { background: var(--surface-soft); }
     .btn-primary { background: var(--blue); border-color: var(--blue); color: #ffffff; }
     .btn-primary:hover { background: var(--blue-hover); }
-    .btn-sm { padding: 4px 8px; font-size: 0.74rem; }
+    .btn-sm { padding: 4px 8px; font-size: 0.73rem; }
     .btn-danger { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
 
     .table-wrap {
       width: 100%;
-      overflow: auto;
-      max-height: 480px;
+      overflow-x: auto;
+      max-height: 460px;
       border: 1px solid var(--border);
       border-radius: 10px;
+      background: #ffffff;
     }
 
-    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-    th, td { padding: 9px 11px; border-bottom: 1px solid #e6eff8; text-align: left; white-space: nowrap; }
-    th { position: sticky; top: 0; background: var(--surface-soft); color: var(--navy-dark); font-weight: 800; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e8f0f8;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: var(--surface-soft);
+      color: var(--navy-dark);
+      font-weight: 700;
+      z-index: 1;
+    }
+
+    tbody tr:hover { background: #f8fbff; }
+
+    .muted-dash { color: #94a3b8; }
+
+    .sub-view { display: none; }
+    .sub-view.active { display: block; }
 
     .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; }
     .badge-ok { background: #dcfce7; color: #15803d; }
@@ -469,7 +499,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 680px;
+      max-width: 700px;
       max-height: 90vh;
       overflow: auto;
       background: #ffffff;
@@ -487,7 +517,7 @@
     @media (max-width: 580px) { .form-grid { grid-template-columns: 1fr; } }
 
     .f-field label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; }
-    .f-field input, .f-field select {
+    .f-field input {
       width: 100%;
       padding: 8px 10px;
       border: 1px solid var(--border);
@@ -541,48 +571,48 @@
           <p>Pantau kegiatan uji kompetensi berdasarkan data sumber</p>
         </div>
 
-        <div class="dash-top-grid">
+        <div class="top-stat-grid">
           <div class="card filter-card">
             <h3 class="filter-title">Filter Rentang Tanggal</h3>
-            <div class="date-row">
+            <div class="filter-inputs-inline">
               <div class="date-field">
-                <label for="tglMulai">Tanggal mulai</label>
-                <input type="date" id="tglMulai" value="2026-01-02" />
+                <label for="dashMulai">Tanggal mulai</label>
+                <input type="date" id="dashMulai" value="2026-01-02" />
               </div>
               <div class="date-field">
-                <label for="tglAkhir">Tanggal akhir</label>
-                <input type="date" id="tglAkhir" value="2026-12-11" />
+                <label for="dashAkhir">Tanggal akhir</label>
+                <input type="date" id="dashAkhir" value="2026-12-11" />
               </div>
+              <button type="button" class="btn-apply" id="dashTerapkanBtn">Terapkan Filter</button>
             </div>
-            <button type="button" class="btn-apply" id="terapkanFilterBtn">Terapkan Filter</button>
           </div>
 
           <div class="card kpi-box">
             <div class="kpi-icon" style="color:#0d63b8;">📅</div>
             <div class="kpi-label">Total Kegiatan</div>
-            <div class="kpi-num" id="kpiKegiatan">0</div>
+            <div class="kpi-num" id="dashKpiKegiatan">0</div>
           </div>
 
           <div class="card kpi-box">
             <div class="kpi-icon" style="color:#0d63b8;">👤+</div>
             <div class="kpi-label">Total Asesi</div>
-            <div class="kpi-num" id="kpiAsesi">0</div>
+            <div class="kpi-num" id="dashKpiAsesi">0</div>
           </div>
 
           <div class="card kpi-box">
             <div class="kpi-icon" style="color:#169c46;">✓</div>
             <div class="kpi-label">Kompeten</div>
-            <div class="kpi-num green" id="kpiKompeten">0</div>
+            <div class="kpi-num green" id="dashKpiKompeten">0</div>
           </div>
 
           <div class="card kpi-box">
             <div class="kpi-icon" style="color:#e5484d;">✕</div>
             <div class="kpi-label">Belum Kompeten</div>
-            <div class="kpi-num red" id="kpiBelum">0</div>
+            <div class="kpi-num red" id="dashKpiBelum">0</div>
           </div>
         </div>
 
-        <div class="card comp-card">
+        <div class="card" style="padding:12px 16px;">
           <h3 class="sec-heading">Komposisi Hasil Uji</h3>
           <div class="comp-bar">
             <div class="comp-fill-kompeten" id="compBarKompeten" style="width: 57.38%;"></div>
@@ -590,7 +620,7 @@
           <div class="comp-caption" id="compText">Kompeten 57.38% · Belum Kompeten 42.62%</div>
         </div>
 
-        <div class="card chart-card">
+        <div class="card" style="padding:12px 16px; margin-bottom:6px;">
           <h3 class="sec-heading">Grafik Kinerja UJK per Bulan</h3>
           <p class="sec-sub">Grafik mengikuti rentang tanggal Dashboard dan dapat difilter berdasarkan tahun serta indikator.</p>
 
@@ -625,38 +655,78 @@
             Data grafik diperbarui · 2026 · mengikuti filter tanggal Dashboard.
           </div>
         </div>
-
-        <div class="live-footer">
-          Live · Rencana &amp; Realisasi UJK LSP P2 BPVP Ternate
-        </div>
       </section>
 
-      <!-- SUB-HALAMAN: KEGIATAN UJK -->
+      <!-- MENU: KEGIATAN UJK -->
       <section id="view-kegiatan" class="sub-view">
         <div class="page-head">
           <h2>Kegiatan UJK</h2>
-          <p>Daftar kegiatan uji kompetensi beserta jumlah asesi, kompeten, dan belum kompeten.</p>
         </div>
+
+        <div class="top-stat-grid">
+          <div class="card filter-card">
+            <h3 class="filter-title">Filter Periode UJK</h3>
+            <div class="filter-inputs-inline">
+              <div class="date-field">
+                <label for="kegMulai">Tanggal mulai</label>
+                <input type="date" id="kegMulai" value="2026-01-02" />
+              </div>
+              <div class="date-field">
+                <label for="kegAkhir">Tanggal akhir</label>
+                <input type="date" id="kegAkhir" value="2026-12-11" />
+              </div>
+              <button type="button" class="btn-apply" id="kegTerapkanBtn">Terapkan Filter</button>
+            </div>
+            <p class="filter-hint">Filter ini memperbarui kartu statistik dan daftar kegiatan UJK.</p>
+          </div>
+
+          <div class="card kpi-box">
+            <div class="kpi-icon" style="color:#0d63b8;">📅</div>
+            <div class="kpi-label">Total Kegiatan</div>
+            <div class="kpi-num" id="kegKpiKegiatan">0</div>
+          </div>
+
+          <div class="card kpi-box">
+            <div class="kpi-icon" style="color:#0d63b8;">👤+</div>
+            <div class="kpi-label">Total Asesi</div>
+            <div class="kpi-num" id="kegKpiAsesi">0</div>
+          </div>
+
+          <div class="card kpi-box">
+            <div class="kpi-icon" style="color:#169c46;">✓</div>
+            <div class="kpi-label">Kompeten</div>
+            <div class="kpi-num green" id="kegKpiKompeten">0</div>
+          </div>
+
+          <div class="card kpi-box">
+            <div class="kpi-icon" style="color:#e5484d;">✕</div>
+            <div class="kpi-label">Belum Kompeten</div>
+            <div class="kpi-num red" id="kegKpiBelum">0</div>
+          </div>
+        </div>
+
         <div class="card">
-          <div class="toolbar-row">
-            <input type="search" id="searchKegiatan" class="ctrl-select" style="width:280px;" placeholder="Cari No. UJK, program, skema..." />
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div class="list-head-row">
+            <h3>Daftar Kegiatan UJK</h3>
+            <div class="list-tools">
+              <input type="search" id="searchKegiatan" class="ctrl-select" style="width:230px;" placeholder="Cari skema, asesor, TUK, No UJK..." />
               <button type="button" class="btn btn-primary" id="openTambahBtn">+ Tambah Kegiatan</button>
               <button type="button" class="btn" id="btnExcel">Ekspor Excel (.xlsx)</button>
             </div>
           </div>
+
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>No</th>
-                  <th>Tanggal</th>
-                  <th>No. UJK</th>
-                  <th>Program Pelatihan</th>
-                  <th>Skema</th>
-                  <th>Asesi</th>
+                  <th>Skema Uji</th>
+                  <th>Tanggal UJK</th>
+                  <th>Nama Asesor 1</th>
+                  <th>Nama Asesor 2</th>
+                  <th>TUK</th>
                   <th>Kompeten</th>
                   <th>Belum Kompeten</th>
+                  <th>No UJK</th>
                   <th>Aksi</th>
                 </tr>
               </thead>
@@ -694,7 +764,7 @@
       <section id="view-per-ujk" class="sub-view">
         <div class="page-head">
           <h2>Data Per UJK</h2>
-          <p>Rincian capaian per nomor UJK dan persentase kelulusan.</p>
+          <p>Rincian capaian per nomor UJK dan status hasil uji.</p>
         </div>
         <div class="card">
           <div class="table-wrap">
@@ -702,9 +772,9 @@
               <thead>
                 <tr>
                   <th>No</th>
-                  <th>No. UJK</th>
-                  <th>Program / Skema</th>
-                  <th>Tanggal</th>
+                  <th>No UJK</th>
+                  <th>Skema Uji</th>
+                  <th>Tanggal UJK</th>
                   <th>Asesi</th>
                   <th>Kompeten</th>
                   <th>Belum Kompeten</th>
@@ -730,24 +800,28 @@
         <input type="hidden" id="editRowId" />
         <div class="form-grid">
           <div class="f-field">
-            <label for="inTanggal">Tanggal *</label>
+            <label for="inSkema">Skema Uji *</label>
+            <input type="text" id="inSkema" required placeholder="Contoh: Teknisi AC Residential" />
+          </div>
+          <div class="f-field">
+            <label for="inTanggal">Tanggal UJK *</label>
             <input type="date" id="inTanggal" required />
           </div>
           <div class="f-field">
-            <label for="inNoUjk">No. UJK *</label>
+            <label for="inAsesor1">Nama Asesor 1 *</label>
+            <input type="text" id="inAsesor1" required placeholder="Nama asesor 1" />
+          </div>
+          <div class="f-field">
+            <label for="inAsesor2">Nama Asesor 2</label>
+            <input type="text" id="inAsesor2" placeholder="Kosongkan jika tidak ada" />
+          </div>
+          <div class="f-field">
+            <label for="inTuk">TUK *</label>
+            <input type="text" id="inTuk" required placeholder="Contoh: TUK Sewaktu Refrigerasi BPVP Ternate" />
+          </div>
+          <div class="f-field">
+            <label for="inNoUjk">No UJK *</label>
             <input type="text" id="inNoUjk" required placeholder="Contoh: A001" />
-          </div>
-          <div class="f-field">
-            <label for="inProgram">Program Pelatihan *</label>
-            <input type="text" id="inProgram" required placeholder="Nama program pelatihan" />
-          </div>
-          <div class="f-field">
-            <label for="inSkema">Skema *</label>
-            <input type="text" id="inSkema" required placeholder="Nama skema sertifikasi" />
-          </div>
-          <div class="f-field">
-            <label for="inAsesi">Jumlah Asesi *</label>
-            <input type="number" id="inAsesi" min="0" value="0" required />
           </div>
           <div class="f-field">
             <label for="inKompeten">Kompeten *</label>
@@ -767,22 +841,21 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "silsp_ternate_dashboard_ujk_v1";
+    const STORAGE_KEY = "silsp_ternate_kegiatan_ujk_v2";
     const BULAN_LABELS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
 
     const initialData = [
-      { id: "1", tanggal: "2026-02-14", noUjk: "UJK-001", program: "Operator Komputer", skema: "Operator Komputer (Computer Operator)", asesi: 48, kompeten: 32, belum: 16 },
-      { id: "2", tanggal: "2026-04-18", noUjk: "UJK-002", program: "Teknisi AC Residential", skema: "Teknisi AC Residential", asesi: 64, kompeten: 42, belum: 22 },
-      { id: "3", tanggal: "2026-05-22", noUjk: "UJK-003", program: "Service Sepeda Motor Injeksi", skema: "Service Sepeda Motor Injeksi", asesi: 96, kompeten: 64, belum: 32 },
-      { id: "4", tanggal: "2026-06-19", noUjk: "UJK-004", program: "Practical Office", skema: "Practical Office", asesi: 144, kompeten: 88, belum: 56 },
-      { id: "5", tanggal: "2026-07-24", noUjk: "UJK-005", program: "Plate Welder SMAW 3G", skema: "Plate Welder SMAW 3G-Up/PF", asesi: 576, kompeten: 332, belum: 244 },
-      { id: "6", tanggal: "2026-08-21", noUjk: "UJK-006", program: "Pengelolaan Administrasi", skema: "Pengelolaan Administrasi Perkantoran", asesi: 592, kompeten: 336, belum: 256 },
-      { id: "7", tanggal: "2026-09-18", noUjk: "UJK-007", program: "Digital Office Administration", skema: "Digital Office Administration Berbasis Google Workspace", asesi: 672, kompeten: 392, belum: 280 },
-      { id: "8", tanggal: "2026-10-23", noUjk: "UJK-008", program: "Pembuatan Desain Grafis", skema: "Pembuatan Desain Grafis", asesi: 688, kompeten: 336, belum: 352 },
-      { id: "9", tanggal: "2026-11-20", noUjk: "UJK-009", program: "Teknisi PLTS", skema: "Teknisi Pembangkit Listrik Tenaga Surya", asesi: 1120, kompeten: 640, belum: 388 },
-      { id: "10", tanggal: "2026-12-08", noUjk: "UJK-010", program: "Peracikan Minuman Kopi", skema: "Peracikan Minuman Kopi", asesi: 640, kompeten: 196, belum: 180 },
-      { id: "11", tanggal: "2025-10-15", noUjk: "UJK-091", program: "Menjahit Pakaian", skema: "Menjahit Pakaian dengan Mesin", asesi: 160, kompeten: 110, belum: 50 },
-      { id: "12", tanggal: "2025-11-12", noUjk: "UJK-092", program: "Junior Make-Up Artist", skema: "Junior Make-Up Artist", asesi: 208, kompeten: 145, belum: 63 }
+      { id: "1", skema: "Teknisi AC Residential", tanggal: "2026-02-12", asesor1: "Rahmiar, ST.", asesor2: "Suratman", tuk: "TUK Sewaktu Refrigerasi BPVP Ternate", kompeten: 13, belum: 3, noUjk: "A001" },
+      { id: "2", skema: "Teknisi AC Residential", tanggal: "2026-02-12", asesor1: "Anggraini S.T.", asesor2: "Rival Erens Talla", tuk: "TUK Sewaktu Refrigerasi BPVP Ternate", kompeten: 9, belum: 7, noUjk: "A002" },
+      { id: "3", skema: "Service Sepeda Motor Injeksi", tanggal: "2026-02-12", asesor1: "Tito Felix Wibowo, ST", asesor2: "", tuk: "TUK Sewaktu Otomotif SMK NEGERI 2 TERNATE", kompeten: 12, belum: 4, noUjk: "A003" },
+      { id: "4", skema: "Service Sepeda Motor Injeksi", tanggal: "2026-02-12", asesor1: "Muhammad Zirji, S.Pd", asesor2: "", tuk: "TUK Sewaktu Otomotif SMK NEGERI 2 TERNATE", kompeten: 4, belum: 8, noUjk: "A004" },
+      { id: "5", skema: "Junior Make-Up Artist", tanggal: "2026-04-13", asesor1: "Riska Dwi Putri, S.Tr.Par", asesor2: "Khaidir Hafiz Ramadhan, S.T", tuk: "TUK Sewaktu Kecantikan LPK Ratih Salon", kompeten: 12, belum: 17, noUjk: "A005" },
+      { id: "6", skema: "Junior Make-Up Artist", tanggal: "2026-04-20", asesor1: "Khadijah Permata Sari Lubis, S.Pd", asesor2: "Anggraini S.T.", tuk: "TUK Sewaktu Kecantikan LPK Ranny Salon", kompeten: 3, belum: 9, noUjk: "A006" },
+      { id: "7", skema: "Junior Make-Up Artist", tanggal: "2026-04-22", asesor1: "Khadijah Permata Sari Lubis, S.Pd", asesor2: "Anggraini S.T.", tuk: "TUK Sewaktu Kecantikan LPK Ranny Salon", kompeten: 10, belum: 3, noUjk: "A007" },
+      { id: "8", skema: "Menjahit Pakaian dengan Mesin", tanggal: "2026-04-27", asesor1: "Nurpika Anggraini, S.Pd", asesor2: "Khadijah Permata Sari Lubis, S.Pd", tuk: "TUK Sewaktu Garmen Apparel BPVP Ternate", kompeten: 8, belum: 8, noUjk: "A008" },
+      { id: "9", skema: "Pengelolaan Administrasi Kantor Digital Berbasis Google Workspace", tanggal: "2026-04-30", asesor1: "Akram Pora, ST.", asesor2: "Astrid Nur Khasanah Surya Asih, S.S.T", tuk: "TUK Sewaktu Bisnis dan Manajemen BPVP Ternate", kompeten: 5, belum: 5, noUjk: "A009" },
+      { id: "10", skema: "Pengelolaan Administrasi Kantor Digital Berbasis Google Workspace", tanggal: "2026-04-30", asesor1: "Zuhartini, S.S", asesor2: "Septimus Hanyeq, S.Pd", tuk: "TUK Sewaktu Bisnis dan Manajemen BPVP Ternate", kompeten: 6, belum: 4, noUjk: "A010" },
+      { id: "11", skema: "Practical Office", tanggal: "2026-05-08", asesor1: "Maimunah, SE.", asesor2: "Muh. Zulkarnainsyah P.D, S.kom", tuk: "TUK Sewaktu Teknologi Informasi dan Komunikasi LPK GSI", kompeten: 4, belum: 12, noUjk: "A011" }
     ];
 
     function getRows() {
@@ -805,15 +878,21 @@
         .replace(/"/g, "&quot;");
     }
 
-    function getFilteredByDate(rows) {
-      const start = document.getElementById("tglMulai").value;
-      const end = document.getElementById("tglAkhir").value;
+    function filterByRange(rows, start, end) {
       return rows.filter(r => {
         if (!r.tanggal) return true;
         if (start && r.tanggal < start) return false;
         if (end && r.tanggal > end) return false;
         return true;
       });
+    }
+
+    function calcStats(rows) {
+      const totalKegiatan = rows.length;
+      const totalKompeten = rows.reduce((a, b) => a + Number(b.kompeten || 0), 0);
+      const totalBelum = rows.reduce((a, b) => a + Number(b.belum || 0), 0);
+      const totalAsesi = totalKompeten + totalBelum;
+      return { totalKegiatan, totalAsesi, totalKompeten, totalBelum };
     }
 
     let chartInstance = null;
@@ -830,10 +909,12 @@
         if (y !== String(tahun)) return;
         const idx = Number(m) - 1;
         if (idx >= 0 && idx < 12) {
+          const k = Number(r.kompeten || 0);
+          const b = Number(r.belum || 0);
           kegiatan[idx] += 1;
-          asesi[idx] += Number(r.asesi || 0);
-          kompeten[idx] += Number(r.kompeten || 0);
-          belum[idx] += Number(r.belum || 0);
+          kompeten[idx] += k;
+          belum[idx] += b;
+          asesi[idx] += k + b;
         }
       });
 
@@ -846,78 +927,27 @@
       const s = buildMonthlySeries(filteredRows, tahun);
 
       const allDatasets = [
-        {
-          key: "kegiatan",
-          label: "Jumlah Kegiatan",
-          data: s.kegiatan,
-          backgroundColor: "rgba(13, 99, 184, 0.14)",
-          borderColor: "#0d63b8",
-          borderWidth: 1.5,
-          borderRadius: 4
-        },
-        {
-          key: "asesi",
-          label: "Jumlah Asesi",
-          data: s.asesi,
-          backgroundColor: "rgba(229, 160, 13, 0.16)",
-          borderColor: "#e5a00d",
-          borderWidth: 1.5,
-          borderRadius: 4
-        },
-        {
-          key: "kompeten",
-          label: "Kompeten",
-          data: s.kompeten,
-          backgroundColor: "rgba(22, 156, 70, 0.16)",
-          borderColor: "#169c46",
-          borderWidth: 1.5,
-          borderRadius: 4
-        },
-        {
-          key: "belum",
-          label: "Belum Kompeten",
-          data: s.belum,
-          backgroundColor: "rgba(229, 72, 77, 0.16)",
-          borderColor: "#e5484d",
-          borderWidth: 1.5,
-          borderRadius: 4
-        }
+        { key: "kegiatan", label: "Jumlah Kegiatan", data: s.kegiatan, backgroundColor: "rgba(13, 99, 184, 0.14)", borderColor: "#0d63b8", borderWidth: 1.5, borderRadius: 4 },
+        { key: "asesi", label: "Jumlah Asesi", data: s.asesi, backgroundColor: "rgba(229, 160, 13, 0.16)", borderColor: "#e5a00d", borderWidth: 1.5, borderRadius: 4 },
+        { key: "kompeten", label: "Kompeten", data: s.kompeten, backgroundColor: "rgba(22, 156, 70, 0.16)", borderColor: "#169c46", borderWidth: 1.5, borderRadius: 4 },
+        { key: "belum", label: "Belum Kompeten", data: s.belum, backgroundColor: "rgba(229, 72, 77, 0.16)", borderColor: "#e5484d", borderWidth: 1.5, borderRadius: 4 }
       ];
 
-      const datasets = indikator === "ALL"
-        ? allDatasets
-        : allDatasets.filter(d => d.key === indikator);
-
+      const datasets = indikator === "ALL" ? allDatasets : allDatasets.filter(d => d.key === indikator);
       const ctx = document.getElementById("kinerjaChart").getContext("2d");
       if (chartInstance) chartInstance.destroy();
 
       chartInstance = new Chart(ctx, {
         type: "bar",
-        data: {
-          labels: BULAN_LABELS,
-          datasets
-        },
+        data: { labels: BULAN_LABELS, datasets },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          interaction: {
-            mode: "index",
-            intersect: false
-          },
+          interaction: { mode: "index", intersect: false },
           plugins: {
             legend: {
               position: "bottom",
-              labels: {
-                usePointStyle: true,
-                pointStyle: "circle",
-                padding: 12,
-                boxWidth: 8,
-                font: {
-                  family: "'Plus Jakarta Sans', sans-serif",
-                  size: 11,
-                  weight: "600"
-                }
-              }
+              labels: { usePointStyle: true, pointStyle: "circle", padding: 12, boxWidth: 8, font: { family: "'Plus Jakarta Sans', sans-serif", size: 11, weight: "600" } }
             },
             tooltip: {
               backgroundColor: "#092544",
@@ -928,20 +958,8 @@
             }
           },
           scales: {
-            x: {
-              grid: { display: false },
-              ticks: {
-                font: { family: "'Plus Jakarta Sans', sans-serif", size: 10.5 }
-              }
-            },
-            y: {
-              beginAtZero: true,
-              border: { display: false },
-              grid: { color: "#e8eff6" },
-              ticks: {
-                font: { family: "'Plus Jakarta Sans', sans-serif", size: 10.5 }
-              }
-            }
+            x: { grid: { display: false }, ticks: { font: { family: "'Plus Jakarta Sans', sans-serif", size: 10.5 } } },
+            y: { beginAtZero: true, border: { display: false }, grid: { color: "#e8eff6" }, ticks: { font: { family: "'Plus Jakarta Sans', sans-serif", size: 10.5 } } }
           }
         }
       });
@@ -952,40 +970,43 @@
 
     function renderAll() {
       const all = getRows();
-      const filtered = getFilteredByDate(all);
 
-      const totalKegiatan = filtered.length;
-      const totalAsesi = filtered.reduce((a, b) => a + Number(b.asesi || 0), 0);
-      const totalKompeten = filtered.reduce((a, b) => a + Number(b.kompeten || 0), 0);
-      const totalBelum = filtered.reduce((a, b) => a + Number(b.belum || 0), 0);
+      // Dashboard stats & chart
+      const dashFiltered = filterByRange(all, document.getElementById("dashMulai").value, document.getElementById("dashAkhir").value);
+      const dStat = calcStats(dashFiltered);
+      document.getElementById("dashKpiKegiatan").textContent = dStat.totalKegiatan.toLocaleString("id-ID");
+      document.getElementById("dashKpiAsesi").textContent = dStat.totalAsesi.toLocaleString("id-ID");
+      document.getElementById("dashKpiKompeten").textContent = dStat.totalKompeten.toLocaleString("id-ID");
+      document.getElementById("dashKpiBelum").textContent = dStat.totalBelum.toLocaleString("id-ID");
 
-      document.getElementById("kpiKegiatan").textContent = totalKegiatan.toLocaleString("id-ID");
-      document.getElementById("kpiAsesi").textContent = totalAsesi.toLocaleString("id-ID");
-      document.getElementById("kpiKompeten").textContent = totalKompeten.toLocaleString("id-ID");
-      document.getElementById("kpiBelum").textContent = totalBelum.toLocaleString("id-ID");
+      const denom = dStat.totalKompeten + dStat.totalBelum;
+      const pctK = denom > 0 ? ((dStat.totalKompeten / denom) * 100) : 57.38;
+      const pctB = denom > 0 ? (100 - pctK) : 42.62;
+      document.getElementById("compBarKompeten").style.width = `${pctK.toFixed(2)}%`;
+      document.getElementById("compText").textContent = `Kompeten ${pctK.toFixed(2)}% · Belum Kompeten ${pctB.toFixed(2)}%`;
+      renderChart(dashFiltered);
 
-      const denom = totalKompeten + totalBelum;
-      const pctKompeten = denom > 0 ? ((totalKompeten / denom) * 100) : 57.38;
-      const pctBelum = denom > 0 ? (100 - pctKompeten) : 42.62;
-
-      document.getElementById("compBarKompeten").style.width = `${pctKompeten.toFixed(2)}%`;
-      document.getElementById("compText").textContent =
-        `Kompeten ${pctKompeten.toFixed(2)}% · Belum Kompeten ${pctBelum.toFixed(2)}%`;
-
-      renderChart(filtered);
+      // Kegiatan UJK stats & table
+      const kegFilteredByDate = filterByRange(all, document.getElementById("kegMulai").value, document.getElementById("kegAkhir").value);
+      const kStat = calcStats(kegFilteredByDate);
+      document.getElementById("kegKpiKegiatan").textContent = kStat.totalKegiatan.toLocaleString("id-ID");
+      document.getElementById("kegKpiAsesi").textContent = kStat.totalAsesi.toLocaleString("id-ID");
+      document.getElementById("kegKpiKompeten").textContent = kStat.totalKompeten.toLocaleString("id-ID");
+      document.getElementById("kegKpiBelum").textContent = kStat.totalBelum.toLocaleString("id-ID");
 
       const q = document.getElementById("searchKegiatan").value.trim().toLowerCase();
-      const listK = all.filter(r => !q || Object.values(r).join(" ").toLowerCase().includes(q));
-      document.getElementById("kegiatanBody").innerHTML = listK.map((r, idx) => `
+      const kegList = kegFilteredByDate.filter(r => !q || Object.values(r).join(" ").toLowerCase().includes(q));
+
+      document.getElementById("kegiatanBody").innerHTML = kegList.map(r => `
         <tr>
-          <td>${idx + 1}</td>
-          <td>${esc(r.tanggal)}</td>
-          <td><strong>${esc(r.noUjk)}</strong></td>
-          <td>${esc(r.program)}</td>
           <td>${esc(r.skema)}</td>
-          <td>${Number(r.asesi || 0)}</td>
+          <td>${esc(r.tanggal)}</td>
+          <td>${esc(r.asesor1)}</td>
+          <td>${r.asesor2 ? esc(r.asesor2) : `<span class="muted-dash">—</span>`}</td>
+          <td>${esc(r.tuk)}</td>
           <td>${Number(r.kompeten || 0)}</td>
           <td>${Number(r.belum || 0)}</td>
+          <td>${esc(r.noUjk)}</td>
           <td>
             <button type="button" class="btn btn-sm" onclick="openEdit('${esc(r.id)}')">Edit</button>
             <button type="button" class="btn btn-sm btn-danger" onclick="hapusRow('${esc(r.id)}')">Hapus</button>
@@ -993,6 +1014,7 @@
         </tr>
       `).join("");
 
+      // Rekap Bulanan
       const sYear = buildMonthlySeries(all, document.getElementById("tahunSelect").value);
       document.getElementById("rekapBulananBody").innerHTML = BULAN_LABELS.map((b, i) => `
         <tr>
@@ -1004,18 +1026,21 @@
         </tr>
       `).join("");
 
+      // Data Per UJK
       document.getElementById("perUjkBody").innerHTML = all.map((r, idx) => {
-        const isOk = Number(r.kompeten || 0) >= Number(r.belum || 0);
+        const k = Number(r.kompeten || 0);
+        const b = Number(r.belum || 0);
+        const ok = k >= b;
         return `
           <tr>
             <td>${idx + 1}</td>
             <td><strong>${esc(r.noUjk)}</strong></td>
             <td>${esc(r.skema)}</td>
             <td>${esc(r.tanggal)}</td>
-            <td>${Number(r.asesi || 0)}</td>
-            <td>${Number(r.kompeten || 0)}</td>
-            <td>${Number(r.belum || 0)}</td>
-            <td><span class="badge ${isOk ? "badge-ok" : "badge-no"}">${isOk ? "Kompeten" : "Perlu Evaluasi"}</span></td>
+            <td>${k + b}</td>
+            <td>${k}</td>
+            <td>${b}</td>
+            <td><span class="badge ${ok ? "badge-ok" : "badge-no"}">${ok ? "Kompeten" : "Perlu Evaluasi"}</span></td>
           </tr>
         `;
       }).join("");
@@ -1028,12 +1053,13 @@
         btn.classList.add("active");
         document.getElementById("view-" + btn.dataset.view).classList.add("active");
         if (btn.dataset.view === "dashboard") {
-          renderChart(getFilteredByDate(getRows()));
+          renderChart(filterByRange(getRows(), document.getElementById("dashMulai").value, document.getElementById("dashAkhir").value));
         }
       });
     });
 
-    document.getElementById("terapkanFilterBtn").addEventListener("click", renderAll);
+    document.getElementById("dashTerapkanBtn").addEventListener("click", renderAll);
+    document.getElementById("kegTerapkanBtn").addEventListener("click", renderAll);
     document.getElementById("tahunSelect").addEventListener("change", renderAll);
     document.getElementById("indikatorSelect").addEventListener("change", renderAll);
     document.getElementById("searchKegiatan").addEventListener("input", renderAll);
@@ -1053,11 +1079,12 @@
       const item = getRows().find(r => r.id === id);
       if (!item) return;
       document.getElementById("editRowId").value = item.id;
-      document.getElementById("inTanggal").value = item.tanggal || "";
-      document.getElementById("inNoUjk").value = item.noUjk || "";
-      document.getElementById("inProgram").value = item.program || "";
       document.getElementById("inSkema").value = item.skema || "";
-      document.getElementById("inAsesi").value = item.asesi ?? 0;
+      document.getElementById("inTanggal").value = item.tanggal || "";
+      document.getElementById("inAsesor1").value = item.asesor1 || "";
+      document.getElementById("inAsesor2").value = item.asesor2 || "";
+      document.getElementById("inTuk").value = item.tuk || "";
+      document.getElementById("inNoUjk").value = item.noUjk || "";
       document.getElementById("inKompeten").value = item.kompeten ?? 0;
       document.getElementById("inBelum").value = item.belum ?? 0;
       document.getElementById("modalTitle").textContent = "Edit Kegiatan UJK";
@@ -1065,7 +1092,7 @@
     };
 
     window.hapusRow = function(id) {
-      if (!confirm("Hapus data ini?")) return;
+      if (!confirm("Hapus kegiatan UJK ini?")) return;
       setRows(getRows().filter(r => r.id !== id));
       renderAll();
     };
@@ -1079,11 +1106,12 @@
       const rows = getRows();
       const payload = {
         id: editId || String(Date.now()),
-        tanggal: document.getElementById("inTanggal").value,
-        noUjk: document.getElementById("inNoUjk").value.trim().toUpperCase(),
-        program: document.getElementById("inProgram").value.trim(),
         skema: document.getElementById("inSkema").value.trim(),
-        asesi: Number(document.getElementById("inAsesi").value || 0),
+        tanggal: document.getElementById("inTanggal").value,
+        asesor1: document.getElementById("inAsesor1").value.trim(),
+        asesor2: document.getElementById("inAsesor2").value.trim(),
+        tuk: document.getElementById("inTuk").value.trim(),
+        noUjk: document.getElementById("inNoUjk").value.trim().toUpperCase(),
         kompeten: Number(document.getElementById("inKompeten").value || 0),
         belum: Number(document.getElementById("inBelum").value || 0)
       };
@@ -1102,8 +1130,8 @@
       if (typeof XLSX === "undefined") return;
       const ws = XLSX.utils.json_to_sheet(getRows());
       const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, "Data Uji Kompetensi");
-      XLSX.writeFile(wb, "Data Uji Kompetensi.xlsx");
+      XLSX.utils.book_append_sheet(wb, ws, "Kegiatan UJK");
+      XLSX.writeFile(wb, "Kegiatan UJK.xlsx");
     });
 
     renderAll();
