@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
       --bg-portal: #f7f5eb;
@@ -649,6 +650,7 @@
             <h2 style="margin:0;">Database Kegiatan UJK</h2>
             <div class="db-controls">
               <button type="button" class="btn" id="muatUlangBtn">Muat Ulang</button>
+              <button type="button" class="btn btn-primary" id="eksporExcelBtn">Ekspor Excel (.xlsx)</button>
               <button type="button" class="btn" id="eksporCsvBtn">Ekspor CSV</button>
               <button type="button" class="btn" onclick="window.print()">Cetak</button>
             </div>
@@ -1134,6 +1136,13 @@
         .replace(/"/g, "&quot;");
     }
 
+    function getFilteredKegiatan() {
+      const q = document.getElementById("cariKegiatan").value.trim().toLowerCase();
+      return loadKegiatan().filter(row =>
+        Object.values(row).join(" ").toLowerCase().includes(q)
+      );
+    }
+
     function populateSelects() {
       const m = loadMaster();
       const progSel = document.getElementById("programSelect");
@@ -1171,10 +1180,7 @@
     }
 
     function renderKegiatan() {
-      const q = document.getElementById("cariKegiatan").value.trim().toLowerCase();
-      const list = loadKegiatan().filter(row =>
-        Object.values(row).join(" ").toLowerCase().includes(q)
-      );
+      const list = getFilteredKegiatan();
       const body = document.getElementById("kegiatanBody");
       if (!list.length) {
         body.innerHTML = `<tr><td colspan="14" style="text-align:center; padding:20px; color:#5c6d69;">Tidak ada data kegiatan UJK.</td></tr>`;
@@ -1582,8 +1588,58 @@
       renderRekap();
     });
 
+    document.getElementById("eksporExcelBtn").addEventListener("click", () => {
+      if (typeof XLSX === "undefined") {
+        alert("Pustaka Excel (SheetJS) belum termuat. Periksa koneksi internet Anda lalu muat ulang halaman.");
+        return;
+      }
+      const rows = getFilteredKegiatan();
+      const dataRows = rows.map((r, i) => ({
+        "No": i + 1,
+        "Nomor Program": r.nomorProgram ?? "",
+        "Program Pelatihan": r.program ?? "",
+        "Pelaksana": r.pelaksana ?? "",
+        "Jenis": r.jenis ?? "",
+        "Status": r.status ?? "",
+        "Keterangan UJK": r.keteranganUjk ?? "",
+        "No. UJK": r.noUjk ?? "",
+        "Lokasi UJK": r.lokasiUjk ?? "",
+        "Skema": r.skema ?? "",
+        "Jumlah Peserta": Number(r.jumlahPeserta ?? 0),
+        "Asesor 1": r.asesor1 ?? "",
+        "Asesor 2": r.asesor2 ?? ""
+      }));
+
+      const headers = [
+        "No", "Nomor Program", "Program Pelatihan", "Pelaksana", "Jenis",
+        "Status", "Keterangan UJK", "No. UJK", "Lokasi UJK", "Skema",
+        "Jumlah Peserta", "Asesor 1", "Asesor 2"
+      ];
+
+      const ws = XLSX.utils.json_to_sheet(dataRows, { header: headers });
+      ws["!cols"] = [
+        { wch: 6 },
+        { wch: 16 },
+        { wch: 42 },
+        { wch: 18 },
+        { wch: 15 },
+        { wch: 15 },
+        { wch: 24 },
+        { wch: 14 },
+        { wch: 24 },
+        { wch: 30 },
+        { wch: 15 },
+        { wch: 28 },
+        { wch: 28 }
+      ];
+
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Kegiatan UJK");
+      XLSX.writeFile(wb, "Database Kegiatan UJK.xlsx");
+    });
+
     document.getElementById("eksporCsvBtn").addEventListener("click", () => {
-      const rows = loadKegiatan();
+      const rows = getFilteredKegiatan();
       if (!rows.length) return;
       const headers = [
         "No", "Nomor Program", "Program Pelatihan", "Pelaksana", "Jenis",
