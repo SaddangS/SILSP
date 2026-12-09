@@ -328,6 +328,16 @@
       background: #ffffff;
     }
 
+    /* Tinggi ~5 baris data dengan scroll internal untuk tabel master */
+    .table-scroll-5 {
+      width: 100%;
+      overflow: auto;
+      max-height: 228px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
@@ -371,8 +381,23 @@
       gap: 18px;
     }
 
+    /* Program & Skema berdampingan */
+    .grid-master-tables {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .grid-master-tables .card {
+      margin-bottom: 0;
+    }
+
     @media (max-width: 820px) {
-      .grid-master { grid-template-columns: 1fr; }
+      .grid-master,
+      .grid-master-tables {
+        grid-template-columns: 1fr;
+      }
     }
 
     .stats-row {
@@ -396,7 +421,7 @@
       .topbar, .nav-bar, .form-actions, .db-controls, .search-box, .hint, .col-aksi { display: none !important; }
       body { background: #fff; }
       .card { box-shadow: none; border: 1px solid #ccc; }
-      .table-scroll { max-height: none; overflow: visible; }
+      .table-scroll, .table-scroll-5 { max-height: none; overflow: visible; }
     }
   </style>
 </head>
@@ -629,32 +654,53 @@
         <div class="stats-row" id="masterStats"></div>
       </div>
 
-      <div class="card">
-        <h2>Daftar Master Program Pelatihan</h2>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th style="width:70px;">No</th>
-                <th>Nama Program Pelatihan</th>
-              </tr>
-            </thead>
-            <tbody id="masterProgramBody"></tbody>
-          </table>
+      <!-- Program & Skema Berdampingan (~5 baris + scroll) -->
+      <div class="grid-master-tables">
+        <div class="card">
+          <h2>Daftar Master Program Pelatihan</h2>
+          <div class="table-scroll-5">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:64px;">No</th>
+                  <th>Nama Program Pelatihan</th>
+                </tr>
+              </thead>
+              <tbody id="masterProgramBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Daftar Master Skema</h2>
+          <div class="table-scroll-5">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:64px;">No</th>
+                  <th>Nama Skema</th>
+                </tr>
+              </thead>
+              <tbody id="masterSkemaBody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
-      <div class="card">
-        <h2>Daftar Master Skema</h2>
-        <div class="table-scroll">
+      <!-- Data Asesor di Bawah (~5 baris + scroll) -->
+      <div class="card" style="margin-top:18px;">
+        <h2>Daftar Master Asesor</h2>
+        <div class="table-scroll-5">
           <table>
             <thead>
               <tr>
-                <th style="width:70px;">No</th>
-                <th>Nama Skema</th>
+                <th style="width:64px;">No</th>
+                <th>Nama Asesor</th>
+                <th>No. Registrasi</th>
+                <th>Bidang Kompetensi</th>
               </tr>
             </thead>
-            <tbody id="masterSkemaBody"></tbody>
+            <tbody id="masterAsesorBody"></tbody>
           </table>
         </div>
       </div>
@@ -1090,6 +1136,14 @@
       `).join("");
       document.getElementById("masterSkemaBody").innerHTML = m.skema.map((s, idx) => `
         <tr><td>${idx + 1}</td><td>${esc(s)}</td></tr>
+      `).join("");
+      document.getElementById("masterAsesorBody").innerHTML = m.asesor.map((a, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${esc(a.nama)}</td>
+          <td>${esc(a.noreg || "-")}</td>
+          <td>${esc(a.bidang || "-")}</td>
+        </tr>
       `).join("");
     }
 
