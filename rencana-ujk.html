@@ -321,6 +321,7 @@
 
     .form-actions {
       display: flex;
+      justify-content: flex-end;
       gap: 8px;
       margin-top: 14px;
       flex-wrap: wrap;
@@ -560,7 +561,7 @@
 
                 <div class="field">
                   <label for="nomorProgram">Nomor Program</label>
-                  <input type="text" id="nomorProgram" placeholder="Isi nomor program secara bebas (manual)" />
+                  <input type="text" id="nomorProgram" placeholder="Contoh: A1 atau A001 (otomatis kapital &amp; unik)" />
                 </div>
 
                 <div class="field">
@@ -606,7 +607,7 @@
                 <div class="field">
                   <label for="noUjk">No. UJK</label>
                   <div class="input-group">
-                    <input type="text" id="noUjk" placeholder="Contoh UJK-001" />
+                    <input type="text" id="noUjk" placeholder="Contoh: A1 → A001 atau UJK-001" />
                     <button type="button" class="btn" id="buatNoBtn">Buat No.</button>
                   </div>
                 </div>
@@ -1123,7 +1124,7 @@
     const defaultKegiatan = [
       {
         id: "seed-1",
-        nomorProgram: "001p",
+        nomorProgram: "001P",
         program: "Bahasa Jepang Dasar: Penulisan Hiragana, Katakana, dan Percakapan Sehari-hari",
         pelaksana: "BPVP Ternate",
         jenis: "Institusional",
@@ -1163,6 +1164,25 @@
 
     function saveKegiatan(k) {
       localStorage.setItem(KEY_KEGIATAN, JSON.stringify(k));
+    }
+
+    function normalizeKode(raw) {
+      const trimmed = String(raw ?? "").trim().toUpperCase();
+      if (!trimmed) return "";
+
+      // Contoh: "A1" atau "a1" -> "A001"
+      const singlePrefixMatch = trimmed.match(/^([A-Z])(\d+)$/);
+      if (singlePrefixMatch) {
+        return `${singlePrefixMatch[1]}${singlePrefixMatch[2].padStart(3, "0")}`;
+      }
+
+      // Contoh: "UJK-1" atau "ujk-1" -> "UJK-001"
+      const dashPrefixMatch = trimmed.match(/^([A-Z]+)-(\d+)$/);
+      if (dashPrefixMatch) {
+        return `${dashPrefixMatch[1]}-${dashPrefixMatch[2].padStart(3, "0")}`;
+      }
+
+      return trimmed;
     }
 
     function esc(v) {
@@ -1586,6 +1606,21 @@
       });
     });
 
+    document.getElementById("nomorProgram").addEventListener("blur", e => {
+      e.target.value = normalizeKode(e.target.value);
+    });
+
+    document.getElementById("noUjk").addEventListener("blur", e => {
+      e.target.value = normalizeKode(e.target.value);
+    });
+
+    document.getElementById("tukUjk").addEventListener("blur", e => {
+      const val = e.target.value.trim();
+      if (val) {
+        e.target.value = val.toUpperCase() === "SEWAKTU" ? "Sewaktu" : val.toUpperCase();
+      }
+    });
+
     document.getElementById("asesor1Select").addEventListener("change", e => {
       const opt = e.target.selectedOptions[0];
       document.getElementById("noregAsesor1").value = opt ? (opt.dataset.noreg || "") : "";
@@ -1613,22 +1648,49 @@
         return;
       }
 
+      const normNomorProgram = normalizeKode(document.getElementById("nomorProgram").value);
+      const normNoUjk = normalizeKode(document.getElementById("noUjk").value);
+      const rawTuk = document.getElementById("tukUjk").value.trim();
+      const normTuk = rawTuk
+        ? (rawTuk.toUpperCase() === "SEWAKTU" ? "Sewaktu" : rawTuk.toUpperCase())
+        : "Sewaktu";
+
+      document.getElementById("nomorProgram").value = normNomorProgram;
+      document.getElementById("noUjk").value = normNoUjk;
+      document.getElementById("tukUjk").value = normTuk;
+
       const editId = document.getElementById("editId").value;
       const list = loadKegiatan();
 
+      if (normNomorProgram) {
+        const duplikatProg = list.some(r => r.id !== editId && normalizeKode(r.nomorProgram) === normNomorProgram);
+        if (duplikatProg) {
+          alert(`Nomor Program "${normNomorProgram}" sudah digunakan pada data lain.`);
+          return;
+        }
+      }
+
+      if (normNoUjk) {
+        const duplikatNoUjk = list.some(r => r.id !== editId && normalizeKode(r.noUjk) === normNoUjk);
+        if (duplikatNoUjk) {
+          alert(`No. UJK "${normNoUjk}" sudah digunakan pada data lain.`);
+          return;
+        }
+      }
+
       const payload = {
         id: editId || String(Date.now()),
-        nomorProgram: document.getElementById("nomorProgram").value.trim() || "-",
+        nomorProgram: normNomorProgram || "-",
         program: document.getElementById("programSelect").value,
         pelaksana: document.getElementById("pelaksanaSelect").value,
         jenis: document.getElementById("jenisSelect").value,
         status: document.getElementById("statusUjk").value,
         keteranganUjk: document.getElementById("keteranganUjk").value.trim(),
-        noUjk: document.getElementById("noUjk").value.trim() || "-",
+        noUjk: normNoUjk || "-",
         lokasiUjk: document.getElementById("lokasiUjk").value.trim() || "-",
         tglMulaiUjk: tglMulai,
         tglSelesaiUjk: tglSelesai,
-        tukUjk: document.getElementById("tukUjk").value.trim() || "Sewaktu",
+        tukUjk: normTuk,
         skema: document.getElementById("skemaSelect").value || "-",
         jumlahPeserta: Number(document.getElementById("jumlahPeserta").value || 0),
         asesor1: document.getElementById("asesor1Select").value || "-",
