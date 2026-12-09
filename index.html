@@ -56,7 +56,7 @@
       top: 38.6%;
       width: 15.3%;
       height: 22%;
-      z-index: 20;
+      z-index: 30;
     }
 
     .menu-2 {
@@ -135,9 +135,9 @@
     >
 
     <!-- MENU BARIS PERTAMA -->
-    <a class="menu-link menu-1"
-       href="./data-uji-kompetensi.html"
-       onclick="window.location.href='./data-uji-kompetensi.html'; return false;"
+    <a id="linkDataUjk"
+       class="menu-link menu-1"
+       href="data-uji-kompetensi.html"
        aria-label="Data Uji Kompetensi"></a>
 
     <a class="menu-link menu-2"
@@ -175,6 +175,13 @@
        aria-label="Persuratan"></a>
 
   </div>
+
+  <script>
+    document.getElementById("linkDataUjk").addEventListener("click", function (e) {
+      e.preventDefault();
+      window.location.assign("./data-uji-kompetensi.html");
+    });
+  </script>
 
 </body>
 </html>
