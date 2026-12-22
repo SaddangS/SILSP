@@ -45,13 +45,13 @@
     <input class="field search" id="searchInput" placeholder="Cari nama, NIK, No UJK, program, atau sertifikat...">
     <select class="field" id="programFilter"><option value="">Semua Program Pelatihan</option></select>
     <select class="field" id="statusFilter"><option value="">Semua Hasil Uji</option><option value="KOMPETEN">Kompeten</option><option value="BELUM KOMPETEN">Belum Kompeten</option></select>
-    <select class="field" id="classFilter"><option value="">Semua Kelas</option></select>
+    <select class="field" id="classFilter"><option value="">Semua Kode Kelas</option></select>
    </div>
    <span class="muted" id="resultCount">0 data</span>
   </section>
   <section class="card table-card">
    <div class="table-head"><div><h2>Daftar Asesi</h2><div class="muted">Skema Uji terisi otomatis dari Rencana UJK berdasarkan No UJK. Pilih Detail untuk melihat identitas, alamat, kontak, dan sertifikat.</div></div><span class="muted" id="sourceStatus">Memuat sumber data…</span></div>
-   <div class="table-wrap"><table><thead><tr><th>No.</th><th>Nama Asesi</th><th>Program Pelatihan</th><th>Kelas</th><th>Penyelenggara</th><th>No UJK</th><th>Skema Uji</th><th>Tanggal UJK</th><th>Status Kompeten</th><th>No. Sertifikat</th><th>Aksi</th></tr></thead><tbody id="asesiBody"></tbody></table></div>
+   <div class="table-wrap"><table><thead><tr><th>No.</th><th>Nama Asesi</th><th>Program Pelatihan</th><th>Kode Kelas</th><th>Penyelenggara</th><th>No UJK</th><th>Skema Uji</th><th>Tanggal UJK</th><th>Status Kompeten</th><th>No. Sertifikat</th><th>Aksi</th></tr></thead><tbody id="asesiBody"></tbody></table></div>
   </section>
   <div class="note"><b>Sinkronisasi otomatis:</b> data Excel menjadi data dasar. Halaman ini membaca data Uji Kompetensi dan Rencana UJK dari penyimpanan browser pada domain yang sama, lalu mencocokkan berdasarkan nomor UJK. Data Rencana UJK hanya melengkapi informasi kegiatan; data jumlah peserta tidak diubah menjadi identitas asesi.</div>
  </main>
@@ -117,7 +117,7 @@ function render(){
 }
 function ujkCount(){return readJSON(KEY_UJK).length}function rencanaCount(){return readJSON(KEY_RENCANA).length}
 const DETAIL_FIELDS=["NO","NIK","Nama","Tempat Lahir","Tanggal Lahir","Pendidikan","Jenis Kelamin","Alamat","Desa/Kelurahan","Kecamatan","Kabupaten/Kota","Provinsi","No HP","Email","Program Pelatihan","Kelas","Penyelenggara","Jenis Pelatihan","Tanggal Mulai ujk","Tanggal Berakhir UJK","Status Kompeten","NO UJK","Nomor Blanko","Nomor Sertifikat Kompetensi","Nomor Registrasi","Tanggal Terbit Sertifikat","Masa Berlaku Sertifikat Kompetensi"];
-function showDetail(index){const r=allRows[index];if(!r)return;$("detailTitle").textContent=`Detail Asesi — ${val(r["Nama"])}`;const extra=[["Skema Uji (Data UJK/Rencana)",r["_Skema Terhubung"]],["TUK/Lokasi (Data UJK/Rencana)",r["_TUK Terhubung"]],["Asesor 1",r["_Asesor 1"]],["Asesor 2",r["_Asesor 2"]],["Status Kegiatan Rencana",r["_Status Rencana"]]];$("detailGrid").innerHTML=DETAIL_FIELDS.map(k=>`<div class="detail-item"><label>${esc(k)}</label><div>${esc(val(r[k]))}</div></div>`).concat(extra.map(([k,v])=>`<div class="detail-item"><label>${esc(k)}</label><div>${esc(val(v))}</div></div>`)).join("");$("detailBackdrop").classList.add("show");}
+function showDetail(index){const r=allRows[index];if(!r)return;$("detailTitle").textContent=`Detail Asesi — ${val(r["Nama"])}`;const extra=[["Skema Uji (Data UJK/Rencana)",r["_Skema Terhubung"]],["TUK/Lokasi (Data UJK/Rencana)",r["_TUK Terhubung"]],["Asesor 1",r["_Asesor 1"]],["Asesor 2",r["_Asesor 2"]],["Status Kegiatan Rencana",r["_Status Rencana"]]];$("detailGrid").innerHTML=DETAIL_FIELDS.map(k=>`<div class="detail-item"><label>${esc(k==="Kelas"?"Kode Kelas":k)}</label><div>${esc(val(r[k]))}</div></div>`).concat(extra.map(([k,v])=>`<div class="detail-item"><label>${esc(k==="Kelas"?"Kode Kelas":k)}</label><div>${esc(val(v))}</div></div>`)).join("");$("detailBackdrop").classList.add("show");}
 $("asesiBody").addEventListener("click",e=>{const b=e.target.closest("[data-detail]");if(b)showDetail(Number(b.dataset.detail));});
 function closeDetail(){$("detailBackdrop").classList.remove("show")}
 $("closeDetail").onclick=closeDetail;$("closeDetail2").onclick=closeDetail;$("detailBackdrop").addEventListener("click",e=>{if(e.target===$("detailBackdrop"))closeDetail()});
