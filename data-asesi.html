@@ -50,8 +50,8 @@
    <span class="muted" id="resultCount">0 data</span>
   </section>
   <section class="card table-card">
-   <div class="table-head"><div><h2>Daftar Asesi</h2><div class="muted">Pilih Detail untuk melihat identitas, alamat, kontak, dan sertifikat.</div></div><span class="muted" id="sourceStatus">Memuat sumber data…</span></div>
-   <div class="table-wrap"><table><thead><tr><th>No.</th><th>Nama Asesi</th><th>Program Pelatihan</th><th>Kelas</th><th>Penyelenggara</th><th>No UJK</th><th>Tanggal UJK</th><th>Status Kompeten</th><th>No. Sertifikat</th><th>Aksi</th></tr></thead><tbody id="asesiBody"></tbody></table></div>
+   <div class="table-head"><div><h2>Daftar Asesi</h2><div class="muted">Skema Uji terisi otomatis dari Rencana UJK berdasarkan No UJK. Pilih Detail untuk melihat identitas, alamat, kontak, dan sertifikat.</div></div><span class="muted" id="sourceStatus">Memuat sumber data…</span></div>
+   <div class="table-wrap"><table><thead><tr><th>No.</th><th>Nama Asesi</th><th>Program Pelatihan</th><th>Kelas</th><th>Penyelenggara</th><th>No UJK</th><th>Skema Uji</th><th>Tanggal UJK</th><th>Status Kompeten</th><th>No. Sertifikat</th><th>Aksi</th></tr></thead><tbody id="asesiBody"></tbody></table></div>
   </section>
   <div class="note"><b>Sinkronisasi otomatis:</b> data Excel menjadi data dasar. Halaman ini membaca data Uji Kompetensi dan Rencana UJK dari penyimpanan browser pada domain yang sama, lalu mencocokkan berdasarkan nomor UJK. Data Rencana UJK hanya melengkapi informasi kegiatan; data jumlah peserta tidak diubah menjadi identitas asesi.</div>
  </main>
@@ -80,7 +80,7 @@ function enrichRows(){
   const k=normalize(a["NO UJK"]), u=ujkMap.get(k)||{}, r=rencanaMap.get(k)||{};
   return {...a,_row:i+1,_ujk:u,_rencana:r,
    "_Tanggal UJK Terhubung":u.tanggal||r.tglMulaiUjk||a["Tanggal Mulai ujk"]||"",
-   "_Skema Terhubung":u.skema||r.skema||"",
+   "_Skema Terhubung":r.skema||"",
    "_TUK Terhubung":u.tuk||r.tukUjk||r.lokasiUjk||"",
    "_Status Rencana":r.status||"",
    "_Asesor 1":u.asesor1||r.asesor1||"",
@@ -110,8 +110,8 @@ function render(){
  $("resultCount").textContent=`Menampilkan ${filtered.length} dari ${allRows.length} data`;
  $("asesiBody").innerHTML=filtered.length?filtered.map(r=>{
   const st=String(r["Status Kompeten"]||"").toUpperCase(),ok=st.includes("KOMPETEN")&&!st.includes("BELUM");
-  return `<tr><td>${r._row}</td><td><div class="name">${esc(val(r["Nama"]))}</div><div class="subcell">NIK: ${esc(val(r["NIK"]))}</div></td><td>${esc(val(r["Program Pelatihan"]))}</td><td>${esc(val(r["Kelas"]))}</td><td>${esc(val(r["Penyelenggara"]))}</td><td><b>${esc(val(r["NO UJK"]))}</b></td><td>${esc(val(r["_Tanggal UJK Terhubung"]))}</td><td><span class="pill ${ok?"ok":st.includes("BELUM")?"notok":"neutral"}">${esc(val(r["Status Kompeten"]))}</span></td><td>${esc(val(r["Nomor Sertifikat Kompetensi"]))}</td><td><button class="link-btn" data-detail="${r._row-1}">Detail</button></td></tr>`;
- }).join(""):`<tr><td colspan="10" class="empty">Tidak ada data yang sesuai dengan pencarian.</td></tr>`;
+  return `<tr><td>${r._row}</td><td><div class="name">${esc(val(r["Nama"]))}</div><div class="subcell">NIK: ${esc(val(r["NIK"]))}</div></td><td>${esc(val(r["Program Pelatihan"]))}</td><td>${esc(val(r["Kelas"]))}</td><td>${esc(val(r["Penyelenggara"]))}</td><td><b>${esc(val(r["NO UJK"]))}</b></td><td>${esc(val(r["_Skema Terhubung"]))}</td><td>${esc(val(r["_Tanggal UJK Terhubung"]))}</td><td><span class="pill ${ok?"ok":st.includes("BELUM")?"notok":"neutral"}">${esc(val(r["Status Kompeten"]))}</span></td><td>${esc(val(r["Nomor Sertifikat Kompetensi"]))}</td><td><button class="link-btn" data-detail="${r._row-1}">Detail</button></td></tr>`;
+ }).join(""):`<tr><td colspan="11" class="empty">Tidak ada data yang sesuai dengan pencarian.</td></tr>`;
  const nU=ujkCount(),nR=rencanaCount();
  $("sourceStatus").textContent=`Excel ${allRows.length} baris · Data UJK ${nU} kegiatan · Rencana ${nR} kegiatan`;
 }
