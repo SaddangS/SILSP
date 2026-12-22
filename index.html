@@ -65,6 +65,8 @@
       top: 38.6%;
       width: 14.9%;
       height: 22%;
+      z-index: 100;
+      pointer-events: auto;
     }
 
     .menu-3 {
@@ -141,7 +143,8 @@
        href="./data-uji-kompetensi.html"
        aria-label="Data Uji Kompetensi"></a>
 
-    <a class="menu-link menu-2"
+    <a id="linkDataAsesi"
+       class="menu-link menu-2"
        href="./data-asesi.html"
        aria-label="Data Asesi"></a>
 
@@ -178,5 +181,11 @@
   </div>
 
 
+<script>
+  // Navigasi khusus Data Asesi; menu lain tidak disentuh.
+  document.getElementById("linkDataAsesi")?.addEventListener("click", function () {
+    window.location.href = new URL("./data-asesi.html", window.location.href).href;
+  });
+</script>
 </body>
 </html>
