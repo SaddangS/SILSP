@@ -144,15 +144,37 @@ function normDateIdentity(v){
  if(!Number.isNaN(d.getTime()))return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
  return normIdentity(s);
 }
+// NIK valid harus 16 digit. NIK kosong, nol, atau format lain
+// dianggap tidak valid dan tidak boleh menjadi alasan tunggal menolak data.
+function isValidNIK(value){
+ const nik=String(value ?? "").trim().replace(/\s+/g,"");
+ return /^\d{16}$/.test(nik) && !/^0{16}$/.test(nik);
+}
 function duplicateIdentity(a,b){
- const sameUjk=normIdentity(a["NO UJK"])!=="" && normIdentity(a["NO UJK"])===normIdentity(b["NO UJK"]);
- if(!sameUjk)return false;
- const nikA=normIdentity(a.NIK), nikB=normIdentity(b.NIK);
- if(nikA && nikB && nikA===nikB)return true;
- const nameA=normIdentity(a.Nama), nameB=normIdentity(b.Nama);
- const birthPlaceA=normIdentity(a["Tempat Lahir"]), birthPlaceB=normIdentity(b["Tempat Lahir"]);
- const birthDateA=normDateIdentity(a["Tanggal Lahir"]), birthDateB=normDateIdentity(b["Tanggal Lahir"]);
- return !!(nameA && birthPlaceA && birthDateA && nameA===nameB && birthPlaceA===birthPlaceB && birthDateA===birthDateB);
+ const ujkA=normIdentity(a["NO UJK"]);
+ const ujkB=normIdentity(b["NO UJK"]);
+ if(!ujkA || ujkA!==ujkB)return false;
+
+ const nikA=String(a.NIK ?? "").trim();
+ const nikB=String(b.NIK ?? "").trim();
+ const validA=isValidNIK(nikA);
+ const validB=isValidNIK(nikB);
+ const nameA=normIdentity(a.Nama);
+ const nameB=normIdentity(b.Nama);
+
+ // Jika kedua NIK valid, NIK DAN nama harus sama.
+ if(validA && validB){
+  return normIdentity(nikA)===normIdentity(nikB) && !!nameA && nameA===nameB;
+ }
+
+ // Jika salah satu NIK kosong/tidak valid, cocokkan nama, tempat, dan tanggal lahir.
+ const birthPlaceA=normIdentity(a["Tempat Lahir"]);
+ const birthPlaceB=normIdentity(b["Tempat Lahir"]);
+ const birthDateA=normDateIdentity(a["Tanggal Lahir"]);
+ const birthDateB=normDateIdentity(b["Tanggal Lahir"]);
+ return !!(nameA && nameA===nameB &&
+  birthPlaceA && birthPlaceA===birthPlaceB &&
+  birthDateA && birthDateA===birthDateB);
 }
 function findDuplicateRow(row, rows, skipIndex=-1){
  for(let i=0;i<rows.length;i++){
@@ -434,13 +456,16 @@ $("fileImport").addEventListener("change",async e=>{
   const rows=rawRows.filter(row=>Object.values(row).some(v=>String(v??"").trim()!==""));
   if(!rows.length)throw new Error("Tidak ditemukan data peserta. Pastikan data diisi mulai baris kedua.");
 
-  // NIK dan nomor HP disimpan sebagai string untuk mencegah notasi ilmiah.
+  // NIK dan nomor HP disimpan sebagai string.
+  // NIK kosong/tidak valid tetap diimpor dan ditandai untuk pemeriksaan manual.
   rows.forEach(row=>{
    if(row.NIK!==undefined && row.NIK!==null)row.NIK=String(row.NIK).trim();
    if(row["No HP"]!==undefined && row["No HP"]!==null)row["No HP"]=String(row["No HP"]).trim();
   });
+  const invalidNIKRows=rows.map((row,index)=>({rowNumber:index+2,row}))
+   .filter(item=>!isValidNIK(item.row.NIK));
 
-  // Cegah identitas yang sama tercatat lebih dari sekali pada NO UJK yang sama.
+  // Cegah duplikasi pada NO UJK yang sama dengan pemeriksaan identitas yang lebih ketat.
   // Identitas yang sama pada NO UJK berbeda tetap diizinkan.
   const accepted=[];
   const duplicates=[];
@@ -464,6 +489,14 @@ $("fileImport").addEventListener("change",async e=>{
    if(duplicates.length>10)message+=`\nDan ${duplicates.length-10} duplikat lainnya.`;
   }
   message+="\n\nCatatan: identitas yang sama pada NO UJK berbeda tetap diimpor.";
+  if(invalidNIKRows.length){
+   const invalidExamples=invalidNIKRows.slice(0,10).map(item=>
+    `Baris Excel ${item.rowNumber}: ${item.row.Nama||"Tanpa nama"} — NIK ${item.row.NIK||"(kosong)"}`
+   ).join("\\n");
+   message+=`\\n\\nPerlu pemeriksaan manual: ${invalidNIKRows.length.toLocaleString("id-ID")} baris memiliki NIK kosong/tidak valid (tetap diimpor).`;
+   message+=`\\n${invalidExamples}`;
+   if(invalidNIKRows.length>10)message+=`\\nDan ${invalidNIKRows.length-10} baris lainnya.`;
+  }
   alert(message);
  }catch(err){
   console.error("Impor Data Asesi gagal:",err);
