@@ -162,16 +162,62 @@ function findDuplicateRow(row, rows, skipIndex=-1){
  return -1;
 }
 const readJSON = (key) => { try { const v=JSON.parse(localStorage.getItem(key)); return Array.isArray(v)?v:[]; } catch(e){ return []; } };
-function baseRows(){try{const x=JSON.parse(localStorage.getItem(KEY_ASesi));return Array.isArray(x)?x:INITIAL_DATA.map(x=>({...x}));}catch(e){return INITIAL_DATA.map(x=>({...x}));}}
-function writeBase(rows){
- const json=JSON.stringify(rows);
- try{localStorage.setItem(KEY_ASesi,json);}
- catch(e){
-  if(e && (e.name==="QuotaExceededError" || e.code===22)){
-   throw new Error("Penyimpanan browser penuh. Data belum disimpan. Kurangi ukuran file atau gunakan penyimpanan database/server untuk data dalam jumlah besar.");
-  }
-  throw e;
+
+// Data utama asesi disimpan di IndexedDB, bukan localStorage.
+// IndexedDB memiliki kapasitas jauh lebih besar dan cocok untuk ribuan data.
+const ASesiDB_NAME = "SILSP_BPVP_TERNATE_DB";
+const ASesiDB_STORE = "datasets";
+let asesiCache = null;
+
+function openAsesiDB(){
+ return new Promise((resolve,reject)=>{
+  if(!("indexedDB" in window)){reject(new Error("Browser ini tidak mendukung IndexedDB."));return;}
+  const req=indexedDB.open(ASesiDB_NAME,1);
+  req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(ASesiDB_STORE))db.createObjectStore(ASesiDB_STORE,{keyPath:"id"});};
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>reject(req.error||new Error("Database browser gagal dibuka."));
+ });
+}
+async function getAsesiRecord(db){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(ASesiDB_STORE,"readonly");
+  const req=tx.objectStore(ASesiDB_STORE).get("master");
+  req.onsuccess=()=>resolve(req.result||null);
+  req.onerror=()=>reject(req.error||new Error("Data asesi gagal dibaca."));
+ });
+}
+async function putAsesiRecord(db,rows){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(ASesiDB_STORE,"readwrite");
+  tx.objectStore(ASesiDB_STORE).put({id:"master",rows,updatedAt:new Date().toISOString()});
+  tx.oncomplete=()=>resolve();
+  tx.onerror=()=>reject(tx.error||new Error("Data asesi gagal disimpan. Kapasitas penyimpanan browser mungkin tidak mencukupi."));
+  tx.onabort=()=>reject(tx.error||new Error("Penyimpanan data asesi dibatalkan."));
+ });
+}
+async function initAsesiStorage(){
+ const db=await openAsesiDB();
+ const saved=await getAsesiRecord(db);
+ if(saved && Array.isArray(saved.rows)){
+  asesiCache=saved.rows;
+ }else{
+  // Migrasi otomatis data lama dari localStorage ke IndexedDB.
+  let oldRows=[];
+  try{const raw=JSON.parse(localStorage.getItem(KEY_ASesi));if(Array.isArray(raw))oldRows=raw;}catch(e){}
+  asesiCache=oldRows.length?oldRows:INITIAL_DATA.map(x=>({...x}));
+  await putAsesiRecord(db,asesiCache);
+  try{localStorage.removeItem(KEY_ASesi);}catch(e){}
  }
+ return db;
+}
+function baseRows(){
+ if(Array.isArray(asesiCache))return asesiCache;
+ return INITIAL_DATA.map(x=>({...x}));
+}
+async function writeBase(rows){
+ const db=await openAsesiDB();
+ await putAsesiRecord(db,rows);
+ asesiCache=rows;
 }
 function enrichRows(){
  const base=baseRows(), ujk=readJSON(KEY_UJK), rencana=readJSON(KEY_RENCANA);
@@ -268,7 +314,7 @@ function closeEdit(){ $("editBackdrop").classList.remove("show"); editingIndex=n
 $("cancelEditTop").onclick=closeEdit;
 $("cancelEdit").onclick=closeEdit;
 $("editBackdrop").addEventListener("click",e=>{if(e.target===$("editBackdrop"))closeEdit();});
-$("editForm").addEventListener("submit",e=>{
+$("editForm").addEventListener("submit",async e=>{
  e.preventDefault();
  if(editingIndex===null)return;
  const rows=baseRows();
@@ -286,18 +332,18 @@ $("editForm").addEventListener("submit",e=>{
   return;
  }
  rows[editingIndex]=updated;
- writeBase(rows);
+ try{await writeBase(rows);}catch(err){alert("Gagal menyimpan perubahan: "+(err.message||err));return;}
  closeEdit();
  render();
  alert("Data asesi berhasil diperbarui pada penyimpanan browser ini.");
 });
-function deleteAsesi(index){
+async function deleteAsesi(index){
  const rows=baseRows(), row=rows[index];
  if(!row)return;
  const name=row["Nama"]||"data ini";
  if(!confirm(`Hapus data asesi ${name}? Data yang dihapus tidak dapat dipulihkan dari halaman ini.`))return;
  rows.splice(index,1);
- writeBase(rows);
+ try{await writeBase(rows);}catch(err){alert("Gagal menghapus data: "+(err.message||err));return;}
  render();
  alert(`Data asesi ${name} berhasil dihapus dari penyimpanan browser ini.`);
 }
@@ -408,7 +454,7 @@ $("fileImport").addEventListener("change",async e=>{
   });
   if(!accepted.length)throw new Error("Semua baris terdeteksi duplikat. Data sebelumnya tidak diubah.");
 
-  writeBase(accepted);
+  await writeBase(accepted);
   render();
   let message=`Berhasil mengimpor ${accepted.length.toLocaleString("id-ID")} data asesi.`;
   if(duplicates.length){
@@ -430,6 +476,14 @@ $("exportBtn").onclick=()=>{if(typeof XLSX==="undefined"){alert("Library Excel b
 window.addEventListener("storage",e=>{if([KEY_ASesi,KEY_UJK,KEY_RENCANA].includes(e.key))render();});
 window.addEventListener("focus",render);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});
-render();
+(async()=>{
+ try{
+  await initAsesiStorage();
+  render();
+ }catch(err){
+  console.error("Inisialisasi database asesi gagal:",err);
+  alert("Database lokal gagal dibuka: "+(err.message||err)+". Periksa pengaturan Safari dan coba muat ulang halaman.");
+ }
+})();
 </script>
 </body></html>
