@@ -125,6 +125,42 @@ const $ = id => document.getElementById(id);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const val = v => (v === null || v === undefined || String(v).trim()==="" ? "—" : v);
 const normalize = v => String(v ?? "").trim().toUpperCase().replace(/[\s._-]/g,"");
+// Normalisasi identitas agar variasi huruf besar/kecil dan spasi tidak lolos dari pemeriksaan.
+function normIdentity(v){
+ return String(v ?? "").normalize("NFKC").trim().toUpperCase().replace(/\s+/g," ");
+}
+function normDateIdentity(v){
+ const s=String(v ?? "").trim();
+ if(!s)return "";
+ let m=s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
+ if(m)return `${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}`;
+ m=s.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})$/);
+ if(m){
+  let a=Number(m[1]),b=Number(m[2]),y=m[3],month,day;
+  if(a>12){day=a;month=b;} else if(b>12){month=a;day=b;} else {month=a;day=b;}
+  return `${y}-${String(month).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
+ }
+ const d=new Date(s);
+ if(!Number.isNaN(d.getTime()))return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+ return normIdentity(s);
+}
+function duplicateIdentity(a,b){
+ const sameUjk=normIdentity(a["NO UJK"])!=="" && normIdentity(a["NO UJK"])===normIdentity(b["NO UJK"]);
+ if(!sameUjk)return false;
+ const nikA=normIdentity(a.NIK), nikB=normIdentity(b.NIK);
+ if(nikA && nikB && nikA===nikB)return true;
+ const nameA=normIdentity(a.Nama), nameB=normIdentity(b.Nama);
+ const birthPlaceA=normIdentity(a["Tempat Lahir"]), birthPlaceB=normIdentity(b["Tempat Lahir"]);
+ const birthDateA=normDateIdentity(a["Tanggal Lahir"]), birthDateB=normDateIdentity(b["Tanggal Lahir"]);
+ return !!(nameA && birthPlaceA && birthDateA && nameA===nameB && birthPlaceA===birthPlaceB && birthDateA===birthDateB);
+}
+function findDuplicateRow(row, rows, skipIndex=-1){
+ for(let i=0;i<rows.length;i++){
+  if(i===skipIndex)continue;
+  if(duplicateIdentity(row,rows[i]))return i;
+ }
+ return -1;
+}
 const readJSON = (key) => { try { const v=JSON.parse(localStorage.getItem(key)); return Array.isArray(v)?v:[]; } catch(e){ return []; } };
 function baseRows(){try{const x=JSON.parse(localStorage.getItem(KEY_ASesi));return Array.isArray(x)?x:INITIAL_DATA.map(x=>({...x}));}catch(e){return INITIAL_DATA.map(x=>({...x}));}}
 function writeBase(rows){
@@ -243,6 +279,12 @@ $("editForm").addEventListener("submit",e=>{
  if(!updated["Nama"]||!updated["NO UJK"]||!updated["Program Pelatihan"]){
   alert("Nama, NO UJK, dan Program Pelatihan wajib diisi.");return;
  }
+ const duplicateAt=findDuplicateRow(updated,rows,editingIndex);
+ if(duplicateAt!==-1){
+  const d=rows[duplicateAt];
+  alert(`Data tidak dapat disimpan karena terdeteksi duplikat pada NO UJK ${updated["NO UJK"]}.\nData yang mirip: ${d["Nama"]||"—"} (baris ${duplicateAt+1}).\n\nOrang yang sama pada NO UJK berbeda tetap diperbolehkan.`);
+  return;
+ }
  rows[editingIndex]=updated;
  writeBase(rows);
  closeEdit();
@@ -352,9 +394,31 @@ $("fileImport").addEventListener("change",async e=>{
    if(row["No HP"]!==undefined && row["No HP"]!==null)row["No HP"]=String(row["No HP"]).trim();
   });
 
-  writeBase(rows);
+  // Cegah identitas yang sama tercatat lebih dari sekali pada NO UJK yang sama.
+  // Identitas yang sama pada NO UJK berbeda tetap diizinkan.
+  const accepted=[];
+  const duplicates=[];
+  rows.forEach((row,index)=>{
+   const duplicateAt=findDuplicateRow(row,accepted);
+   if(duplicateAt>=0){
+    duplicates.push({rowNumber:index+2, existing:accepted[duplicateAt], row});
+   }else{
+    accepted.push(row);
+   }
+  });
+  if(!accepted.length)throw new Error("Semua baris terdeteksi duplikat. Data sebelumnya tidak diubah.");
+
+  writeBase(accepted);
   render();
-  alert(`Berhasil mengimpor ${rows.length.toLocaleString("id-ID")} data asesi. Semua baris kosong pada template telah diabaikan.`);
+  let message=`Berhasil mengimpor ${accepted.length.toLocaleString("id-ID")} data asesi.`;
+  if(duplicates.length){
+   const examples=duplicates.slice(0,10).map(d=>`Baris Excel ${d.rowNumber}: ${d.row.Nama||"Tanpa nama"} — NO UJK ${d.row["NO UJK"]}`).join("\n");
+   message+=`\n\n${duplicates.length.toLocaleString("id-ID")} baris duplikat pada NO UJK yang sama dilewati agar tidak tercatat ganda.`;
+   message+=`\n\nContoh duplikat yang dilewati:\n${examples}`;
+   if(duplicates.length>10)message+=`\nDan ${duplicates.length-10} duplikat lainnya.`;
+  }
+  message+="\n\nCatatan: identitas yang sama pada NO UJK berbeda tetap diimpor.";
+  alert(message);
  }catch(err){
   console.error("Impor Data Asesi gagal:",err);
   alert("Impor gagal: "+(err.message||err));
