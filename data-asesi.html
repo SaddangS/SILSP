@@ -154,7 +154,7 @@ function render(){
  $("totalAsesi").textContent=allRows.length.toLocaleString("id-ID");
  $("totalKompeten").textContent=kompeten.toLocaleString("id-ID");
  $("totalBelum").textContent=belum.toLocaleString("id-ID");
- $("totalUjk").textContent=uniqueSorted(allRows.map(r=>r["NO UJK"])).length.toLocaleString("id-ID");
+ // Kartu statistik yang tersedia hanya Data Asesi, Kompeten, dan Belum Kompeten.
  fillSelect("programFilter",allRows.map(r=>r["Program Pelatihan"]),"Semua Program Pelatihan");
  fillSelect("classFilter",allRows.map(r=>r["Kelas"]),"Semua Kelas");
  const q=$("searchInput").value.trim().toLowerCase(), prog=$("programFilter").value, status=$("statusFilter").value, kelas=$("classFilter").value;
