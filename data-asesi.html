@@ -83,10 +83,10 @@
     <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5"/><path d="M4 14v6h16v-6"/></svg>
     <span>DOWNLOAD DATA</span>
    </button>
-   <a class="dashboard-tile action-tile template-tile" href="./Template_Upload_Data_Asesi.xlsx" download="Template_Upload_Data_Asesi.xlsx">
+   <button class="dashboard-tile action-tile template-tile" id="downloadTemplateBtn" type="button">
     <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
     <span>DOWNLOAD TEMPLATE</span>
-   </a>
+   </button>
    <input id="fileImport" type="file" accept=".xlsx,.xls,.csv">
   </section>
   <section class="card toolbar">
@@ -253,6 +253,65 @@ function deleteAsesi(index){
 ["searchInput","programFilter","statusFilter","classFilter"].forEach(id=>$(id).addEventListener(id==="searchInput"?"input":"change",render));
 $("refreshBtn").onclick=render;
 $("importBtn").onclick=()=>$("fileImport").click();
+// Membuat template XLSX langsung di browser (tidak bergantung pada file eksternal).
+const TEMPLATE_FIELDS = [
+ "NO", "NIK", "Nama", "Tempat Lahir", "Tanggal Lahir", "Pendidikan",
+ "Jenis Kelamin", "Alamat", "Desa/Kelurahan", "Kecamatan", "Kabupaten/Kota",
+ "Provinsi", "No HP", "Email", "Program Pelatihan", "Kelas", "Penyelenggara",
+ "Jenis Pelatihan", "Tanggal Mulai ujk", "Tanggal Berakhir UJK",
+ "Status Kompeten", "NO UJK", "Nomor Blanko",
+ "Nomor Sertifikat Kompetensi", "Nomor Registrasi",
+ "Tanggal Terbit Sertifikat", "Masa Berlaku Sertifikat Kompetensi"
+];
+
+function downloadAsesiTemplate(){
+ if(typeof XLSX === "undefined"){
+  alert("Library Excel belum berhasil dimuat. Periksa koneksi internet, lalu muat ulang halaman.");
+  return;
+ }
+ try{
+  const wb = XLSX.utils.book_new();
+  const ws = XLSX.utils.aoa_to_sheet([TEMPLATE_FIELDS]);
+
+  // Siapkan area input dan format teks untuk NIK serta nomor HP.
+  // Format teks membantu mempertahankan angka nol di depan.
+  const lastRow = 501;
+  for(let r=2; r<=lastRow; r++){
+   ["B", "M"].forEach(col=>{
+    const address = col + r;
+    ws[address] = { t:"s", v:"", z:"@" };
+   });
+  }
+  ws["!ref"] = `A1:AA${lastRow}`;
+  ws["!cols"] = TEMPLATE_FIELDS.map((h,i)=>({
+   wch: Math.min(Math.max(String(h).length + 4, 15), 34),
+   ...(i===1 || i===12 ? { z:"@" } : {})
+  }));
+  ws["!autofilter"] = { ref:`A1:AA${lastRow}` };
+  XLSX.utils.book_append_sheet(wb, ws, "Data Asesi");
+
+  const guide = [
+   ["PETUNJUK PENGISIAN TEMPLATE DATA ASESI"],
+   ["1. Isi data mulai dari baris 2 pada sheet Data Asesi."],
+   ["2. Jangan mengubah atau menghapus nama kolom pada baris pertama."],
+   ["3. Kolom NIK dan No HP disiapkan sebagai teks agar angka nol di depan dapat dipertahankan."],
+   ["4. Kolom Nama, NO UJK, dan Program Pelatihan wajib diisi."],
+   ["5. Untuk Status Kompeten, gunakan KOMPETEN atau BELUM KOMPETEN."],
+   ["6. Setelah selesai, simpan sebagai Excel Workbook (*.xlsx), kemudian unggah melalui tombol MASUKKAN DATA."],
+   ["7. Template menyediakan area input sampai baris 501; baris kosong boleh dibiarkan." ]
+  ];
+  const guideSheet = XLSX.utils.aoa_to_sheet(guide);
+  guideSheet["!cols"] = [{wch:110}];
+  XLSX.utils.book_append_sheet(wb, guideSheet, "Petunjuk");
+
+  XLSX.writeFile(wb, "Template_Upload_Data_Asesi.xlsx", {bookType:"xlsx", compression:true});
+ }catch(err){
+  console.error("Gagal membuat template Excel:", err);
+  alert("Template gagal dibuat: " + (err.message || err));
+ }
+}
+$("downloadTemplateBtn").addEventListener("click", downloadAsesiTemplate);
+
 $("fileImport").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;if(typeof XLSX==="undefined"){alert("Library Excel belum berhasil dimuat. Periksa koneksi internet.");return;}try{const data=await f.arrayBuffer(),book=XLSX.read(data,{type:"array",cellDates:true}),sheet=book.Sheets[book.SheetNames[0]],rows=XLSX.utils.sheet_to_json(sheet,{defval:""});if(!rows.length)throw new Error("Tidak ada baris data.");const required=["Nama","NO UJK","Program Pelatihan"];if(!required.every(k=>Object.keys(rows[0]).some(h=>h.trim().toUpperCase()===k.toUpperCase())))throw new Error("Header wajib Nama, NO UJK, dan Program Pelatihan tidak ditemukan.");writeBase(rows);render();alert(`Berhasil memuat ${rows.length} baris Data Asesi ke penyimpanan browser ini.`);}catch(err){alert("Impor gagal: "+err.message);}finally{e.target.value="";}});
 $("exportBtn").onclick=()=>{if(typeof XLSX==="undefined"){alert("Library Excel belum berhasil dimuat.");return;}const data=enrichRows().map(r=>{const o={...r};delete o._row;delete o._ujk;delete o._rencana;return o;});const ws=XLSX.utils.json_to_sheet(data);const book=XLSX.utils.book_new();XLSX.utils.book_append_sheet(book,ws,"Data Asesi");XLSX.writeFile(book,"Data_Asesi.xlsx");};
 window.addEventListener("storage",e=>{if([KEY_ASesi,KEY_UJK,KEY_RENCANA].includes(e.key))render();});
