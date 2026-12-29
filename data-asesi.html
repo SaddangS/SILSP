@@ -27,7 +27,7 @@
 .template-link{font-size:.62rem;color:#1765a8;text-decoration:none;margin:0 0 9px}
 .template-link:hover{text-decoration:underline}
 #fileImport{display:none}.card{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:14px;box-shadow:0 4px 14px #07254708;min-width:0}.stat-label{font-size:.75rem;color:var(--muted);font-weight:700}.stat-value{font-size:1.55rem;font-weight:800;margin-top:4px}.stat-note{font-size:.68rem;color:var(--muted);margin-top:2px}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.filters{display:flex;gap:8px;flex-wrap:wrap;flex:1}.field{border:1px solid var(--border);border-radius:8px;background:#fff;padding:9px 11px;font:500 .78rem "Plus Jakarta Sans",sans-serif;color:var(--text);min-width:150px}.search{min-width:240px;flex:1}.table-card{padding:0;overflow:hidden}.table-head{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px}.table-head h2{font-size:.95rem;margin:0}.muted{font-size:.72rem;color:var(--muted)}.table-wrap{overflow:auto;max-height:calc(100vh - 330px)}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:.75rem}th,td{padding:11px 12px;border-bottom:1px solid #e8eff6;text-align:left}th{position:sticky;top:0;background:#f1f6fb;color:#36516e;font-size:.69rem;text-transform:uppercase;letter-spacing:.025em;z-index:1}tbody tr:hover{background:#f8fbff}.name{font-weight:800;color:#143b63}.subcell{font-size:.68rem;color:var(--muted);margin-top:3px}.pill{display:inline-flex;padding:4px 8px;border-radius:999px;font-size:.65rem;font-weight:800}.ok{background:#e7f7ed;color:#147a37}.notok{background:#fff0f0;color:#b4232b}.neutral{background:#edf2f7;color:#53657a}.link-btn{border:0;background:#eaf3fc;color:var(--blue2);padding:7px 9px;border-radius:7px;font:700 .7rem "Plus Jakarta Sans";cursor:pointer}.empty{padding:30px;text-align:center;color:var(--muted)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.filters{display:flex;gap:8px;flex-wrap:wrap;flex:1}.field{border:1px solid var(--border);border-radius:8px;background:#fff;padding:9px 11px;font:500 .78rem "Plus Jakarta Sans",sans-serif;color:var(--text);min-width:150px}.search{min-width:240px;flex:1}.table-card{padding:0;overflow:visible}.table-head{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px}.table-head h2{font-size:.95rem;margin:0}.muted{font-size:.72rem;color:var(--muted)}.table-wrap{width:100%;overflow-x:auto;overflow-y:visible;max-height:none;height:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:.75rem}th,td{padding:11px 12px;border-bottom:1px solid #e8eff6;text-align:left}th{position:static;background:#f1f6fb;color:#36516e;font-size:.69rem;text-transform:uppercase;letter-spacing:.025em;z-index:1}tbody tr:hover{background:#f8fbff}.name{font-weight:800;color:#143b63}.subcell{font-size:.68rem;color:var(--muted);margin-top:3px}.pill{display:inline-flex;padding:4px 8px;border-radius:999px;font-size:.65rem;font-weight:800}.ok{background:#e7f7ed;color:#147a37}.notok{background:#fff0f0;color:#b4232b}.neutral{background:#edf2f7;color:#53657a}.link-btn{border:0;background:#eaf3fc;color:var(--blue2);padding:7px 9px;border-radius:7px;font:700 .7rem "Plus Jakarta Sans";cursor:pointer}.empty{padding:30px;text-align:center;color:var(--muted)}
 .note{margin-top:10px;padding:10px 12px;border:1px solid #d5e3f0;background:#f7fbff;border-radius:9px;color:#50657b;font-size:.72rem;line-height:1.55}
 .modal-backdrop{display:none;position:fixed;inset:0;background:#071b32a8;z-index:50;padding:20px;overflow:auto}.modal-backdrop.show{display:flex;align-items:flex-start;justify-content:center}.modal{background:#fff;border-radius:14px;width:min(900px,100%);margin:auto;box-shadow:0 18px 60px #00152e40;overflow:hidden}.modal-head{padding:16px 18px;background:linear-gradient(100deg,#062547,#0f5da8);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px}.modal-head h2{font-size:1rem;margin:0}.close{background:#ffffff20;border:0;color:#fff;border-radius:8px;padding:7px 10px;cursor:pointer}.detail-grid{padding:17px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.detail-item{padding:10px;background:#f5f9fd;border:1px solid #e2ebf4;border-radius:8px;min-width:0}.detail-item label{display:block;font-size:.64rem;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:5px}.detail-item div{font-size:.76rem;overflow-wrap:anywhere;font-weight:600}.modal-foot{padding:12px 17px;border-top:1px solid var(--border);display:flex;justify-content:flex-end}
 #fileImport{display:none}
@@ -127,7 +127,16 @@ const val = v => (v === null || v === undefined || String(v).trim()==="" ? "—"
 const normalize = v => String(v ?? "").trim().toUpperCase().replace(/[\s._-]/g,"");
 const readJSON = (key) => { try { const v=JSON.parse(localStorage.getItem(key)); return Array.isArray(v)?v:[]; } catch(e){ return []; } };
 function baseRows(){try{const x=JSON.parse(localStorage.getItem(KEY_ASesi));return Array.isArray(x)?x:INITIAL_DATA.map(x=>({...x}));}catch(e){return INITIAL_DATA.map(x=>({...x}));}}
-function writeBase(rows){localStorage.setItem(KEY_ASesi,JSON.stringify(rows));}
+function writeBase(rows){
+ const json=JSON.stringify(rows);
+ try{localStorage.setItem(KEY_ASesi,json);}
+ catch(e){
+  if(e && (e.name==="QuotaExceededError" || e.code===22)){
+   throw new Error("Penyimpanan browser penuh. Data belum disimpan. Kurangi ukuran file atau gunakan penyimpanan database/server untuk data dalam jumlah besar.");
+  }
+  throw e;
+ }
+}
 function enrichRows(){
  const base=baseRows(), ujk=readJSON(KEY_UJK), rencana=readJSON(KEY_RENCANA);
  const byUjk = arr => {const m=new Map();arr.forEach(r=>{const k=normalize(r.noUjk || r["NO UJK"]);if(k)m.set(k,r);});return m;};
@@ -275,7 +284,7 @@ function downloadAsesiTemplate(){
 
   // Siapkan area input dan format teks untuk NIK serta nomor HP.
   // Format teks membantu mempertahankan angka nol di depan.
-  const lastRow = 501;
+  const lastRow = 5001;
   for(let r=2; r<=lastRow; r++){
    ["B", "M"].forEach(col=>{
     const address = col + r;
@@ -298,7 +307,7 @@ function downloadAsesiTemplate(){
    ["4. Kolom Nama, NO UJK, dan Program Pelatihan wajib diisi."],
    ["5. Untuk Status Kompeten, gunakan KOMPETEN atau BELUM KOMPETEN."],
    ["6. Setelah selesai, simpan sebagai Excel Workbook (*.xlsx), kemudian unggah melalui tombol MASUKKAN DATA."],
-   ["7. Template menyediakan area input sampai baris 501; baris kosong boleh dibiarkan." ]
+   ["7. Template menyediakan area input sampai baris 5001 (5.000 data); baris kosong boleh dibiarkan." ]
   ];
   const guideSheet = XLSX.utils.aoa_to_sheet(guide);
   guideSheet["!cols"] = [{wch:110}];
@@ -312,7 +321,47 @@ function downloadAsesiTemplate(){
 }
 $("downloadTemplateBtn").addEventListener("click", downloadAsesiTemplate);
 
-$("fileImport").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;if(typeof XLSX==="undefined"){alert("Library Excel belum berhasil dimuat. Periksa koneksi internet.");return;}try{const data=await f.arrayBuffer(),book=XLSX.read(data,{type:"array",cellDates:true}),sheet=book.Sheets[book.SheetNames[0]],rows=XLSX.utils.sheet_to_json(sheet,{defval:""});if(!rows.length)throw new Error("Tidak ada baris data.");const required=["Nama","NO UJK","Program Pelatihan"];if(!required.every(k=>Object.keys(rows[0]).some(h=>h.trim().toUpperCase()===k.toUpperCase())))throw new Error("Header wajib Nama, NO UJK, dan Program Pelatihan tidak ditemukan.");writeBase(rows);render();alert(`Berhasil memuat ${rows.length} baris Data Asesi ke penyimpanan browser ini.`);}catch(err){alert("Impor gagal: "+err.message);}finally{e.target.value="";}});
+$("fileImport").addEventListener("change",async e=>{
+ const f=e.target.files[0];
+ if(!f)return;
+ if(typeof XLSX==="undefined"){
+  alert("Library Excel belum berhasil dimuat. Periksa koneksi internet.");
+  e.target.value="";
+  return;
+ }
+ try{
+  const data=await f.arrayBuffer();
+  const book=XLSX.read(data,{type:"array",cellDates:true});
+  const sheet=book.Sheets[book.SheetNames[0]];
+  if(!sheet)throw new Error("Sheet pertama tidak ditemukan.");
+  const rawRows=XLSX.utils.sheet_to_json(sheet,{defval:"",raw:false});
+  if(!rawRows.length)throw new Error("Tidak ada baris data.");
+
+  const headers=Object.keys(rawRows[0]);
+  const required=["Nama","NO UJK","Program Pelatihan"];
+  if(!required.every(k=>headers.some(h=>String(h).trim().toUpperCase()===k.toUpperCase())))
+   throw new Error("Header wajib Nama, NO UJK, dan Program Pelatihan tidak ditemukan pada baris pertama.");
+
+  // Abaikan baris kosong dari area template, tetapi pertahankan semua baris yang memiliki isi.
+  const rows=rawRows.filter(row=>Object.values(row).some(v=>String(v??"").trim()!==""));
+  if(!rows.length)throw new Error("Tidak ditemukan data peserta. Pastikan data diisi mulai baris kedua.");
+
+  // NIK dan nomor HP disimpan sebagai string untuk mencegah notasi ilmiah.
+  rows.forEach(row=>{
+   if(row.NIK!==undefined && row.NIK!==null)row.NIK=String(row.NIK).trim();
+   if(row["No HP"]!==undefined && row["No HP"]!==null)row["No HP"]=String(row["No HP"]).trim();
+  });
+
+  writeBase(rows);
+  render();
+  alert(`Berhasil mengimpor ${rows.length.toLocaleString("id-ID")} data asesi. Semua baris kosong pada template telah diabaikan.`);
+ }catch(err){
+  console.error("Impor Data Asesi gagal:",err);
+  alert("Impor gagal: "+(err.message||err));
+ }finally{
+  e.target.value="";
+ }
+});
 $("exportBtn").onclick=()=>{if(typeof XLSX==="undefined"){alert("Library Excel belum berhasil dimuat.");return;}const data=enrichRows().map(r=>{const o={...r};delete o._row;delete o._ujk;delete o._rencana;return o;});const ws=XLSX.utils.json_to_sheet(data);const book=XLSX.utils.book_new();XLSX.utils.book_append_sheet(book,ws,"Data Asesi");XLSX.writeFile(book,"Data_Asesi.xlsx");};
 window.addEventListener("storage",e=>{if([KEY_ASesi,KEY_UJK,KEY_RENCANA].includes(e.key))render();});
 window.addEventListener("focus",render);
